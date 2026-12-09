@@ -1,0 +1,1 @@
+-keepclassmembers class kr.zin3377.snsboost.** { *; }

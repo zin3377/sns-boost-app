@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "SNS부스트 v3.0",
+  "short_name": "SNS부스트",
+  "description": "사진 한 장과 한 줄 메모로 카드뉴스와 스레드·인스타그램·네이버 플레이스·블로그 원고를 만드는 소상공인 SNS 자동홍보 앱.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#FBF4E6",
+  "theme_color": "#FBF4E6",
+  "categories": ["business", "productivity", "social"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

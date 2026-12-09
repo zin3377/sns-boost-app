@@ -1,0 +1,4 @@
+// SNS부스트 v3.0 — Android WebView 앱
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}
