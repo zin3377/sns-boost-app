@@ -1817,8 +1817,8 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
         </div>
         <div class="ed-row">
           <span class="ed-lbl">크기</span>
-          <input id="edTSize" type="range" min="3" max="16" step="1" value="9" aria-label="글씨 크기">
-          <span class="ed-val" id="edTSizeVal">9%</span>
+          <input id="edTSize" type="range" min="3" max="16" step="1" value="8" aria-label="글씨 크기">
+          <span class="ed-val" id="edTSizeVal">8%</span>
         </div>
         <div class="ed-btns">
           <button class="ed-btn" id="edTAdd" type="button" style="width:100%;justify-content:center;background:var(--ink);color:var(--paper);border-color:var(--edge)">사진에 올리기</button>
@@ -8213,7 +8213,7 @@ var ED = {
   idx: -1, W: 1000, H: 1250, ratio: '4:5',
   rot: 0, zoom: 1, bright: 0, preset: 'origin', panX: 0, panY: 0,
   base: null, layers: [], sel: -1, drag: null, raf: 0, tab: 'crop',
-  draft: { value: '', color: '#FFFFFF', bg: 'none', size: 0.09 }
+  draft: { value: '', color: '#FFFFFF', bg: 'none', size: 0.08 }
 };
 var ED_PRESETS = [
   { id: 'origin', label: '원본', css: '' },
@@ -8321,6 +8321,7 @@ function edDrawLayer(ctx, L, W, H) {
   }
   /* 글씨 */
   var tfs = Math.max(8, L.size * W);
+  if (!String(L.value || '').trim()) { L._box = null; return; }
   ctx.save();
   ctx.font = '800 ' + Math.round(tfs) + 'px ' + ED_FONT;
   var lines = edWrap(ctx, L.value, W * 0.88);
@@ -8446,9 +8447,12 @@ function edSyncSelection() {
     var sv = $('#edSSizeVal'); if (sv) sv.textContent = v + '%';
   }
   var tp = $('#edTextSel'); if (tp) tp.hidden = !isTx;
-  var add = $('#edTAdd'); if (add) add.hidden = isTx;
+  var add = $('#edTAdd');
+  if (add) { add.hidden = false; add.textContent = isTx ? '새 글씨 추가' : '사진에 올리기'; }
   var hint = $('#edTextHint');
-  if (hint) hint.textContent = isTx ? '사진 위 글씨를 끌어서 옮기고, 위 설정으로 고쳐 보세요' : '올리기를 누르면 사진 가운데에 올라가요 · 끌어서 옮기세요';
+  if (hint) hint.textContent = isTx
+    ? '올린 글씨를 끌어서 옮기고, 위 설정으로 고쳐 보세요'
+    : '올리기를 누르면 사진 가운데에 올라가요 · 끌어서 옮기세요';
   edSyncText();
 }
 function edSyncControls() {
@@ -8572,7 +8576,7 @@ function openPhotoEditor(idx) {
   ED.ratio = (st && st.ratio === '1:1') ? '1:1' : '4:5';
   ED.sel = -1;
   ED.drag = null;
-  ED.draft = { value: '', color: '#FFFFFF', bg: 'none', size: 0.09 };
+  ED.draft = { value: '', color: '#FFFFFF', bg: 'none', size: 0.08 };
   var m = $('#editorModal');
   if (!m) return;
   m.classList.add('on');
@@ -8593,7 +8597,7 @@ function closePhotoEditor() {
 function edReset() {
   ED.rot = 0; ED.zoom = 1; ED.bright = 0; ED.preset = 'origin';
   ED.panX = 0; ED.panY = 0; ED.layers = []; ED.sel = -1;
-  ED.draft = { value: '', color: '#FFFFFF', bg: 'none', size: 0.09 };
+  ED.draft = { value: '', color: '#FFFFFF', bg: 'none', size: 0.08 };
   edTab('crop');
   edSyncControls();
   edRender();
@@ -8825,14 +8829,27 @@ function edAddSticker(st) {
 function edAddText() {
   var inp = $('#edText');
   var v = inp ? inp.value.trim() : '';
+  var L = ED.layers[ED.sel];
+  var editing = !!(L && L.kind === 'text');
+  if (editing && v === L.value) {
+    /* 고른 글씨와 같은 내용 → 새 글씨를 쓸 수 있게 자리를 비워 준다 */
+    ED.sel = -1;
+    ED.draft.value = '';
+    if (inp) { inp.value = ''; inp.focus(); }
+    edSyncSelection(); edRender();
+    toast('새로 쓸 글씨를 적어 주세요');
+    return;
+  }
   if (!v) { toast('사진에 올릴 글씨를 적어 주세요'); if (inp) inp.focus(); return; }
   ED.draft.value = v;
-  var L = {
+  var tn = 0;
+  ED.layers.forEach(function (l) { if (l.kind === 'text') tn += 1; });
+  var L2 = {
     kind: 'text', value: v,
-    x: 0.5, y: 0.64,
+    x: 0.5, y: 0.60 + (tn % 3) * 0.09,
     size: ED.draft.size, color: ED.draft.color, bg: ED.draft.bg
   };
-  ED.layers.push(L);
+  ED.layers.push(L2);
   edTab('text');
   edSelect(ED.layers.length - 1);
   edRender();
