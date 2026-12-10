@@ -1,4 +1,4 @@
-# SNS부스트 v3.2 — 웹앱(PWA) + 안드로이드 앱 + 자동발행 서버
+# SNS부스트 v3.2.4 — 웹앱(PWA) + 안드로이드 앱 + 자동발행 서버
 
 사진 한 장과 한 줄 메모로 카드뉴스와 스레드 · 인스타그램 · 네이버 플레이스 · 블로그 원고를 만들고,
 **계정을 연결하면 예약한 시간에 실제로 발행**되는 소상공인 SNS 자동홍보 앱입니다.
@@ -47,7 +47,7 @@
 ```
 index.html            웹앱 본체 (v3.2 단일 페이지)
 manifest.json         PWA 매니페스트 (standalone, 아이콘 192/512/maskable)
-sw.js                 Service Worker — 앱 껍데기 오프라인 캐시 (snsboost-v3.2.3)
+sw.js                 Service Worker — 앱 껍데기 오프라인 캐시 (snsboost-v3.2.4)
 icons/                아이콘 (192 · 512 · maskable 512)
 samples/              샘플 사진 3장 (따라 하기용)
 android/              Android WebView 앱 (Gradle, MainActivity)
@@ -77,6 +77,16 @@ server/test/worker.test.*   단위 테스트 34건 (node --test, 또는 test/bro
 2. `sh scripts/sync-web-to-android.sh` 로 앱 assets를 맞춥니다.
 3. 커밋 · 푸시하면 GitHub Pages는 즉시, APK는 Actions 빌드가 끝난 뒤 갱신됩니다.
    (Service Worker 캐시는 `sw.js`의 `VERSION` 값을 올리면 새로 받습니다.)
+
+## 최근 변경 (v3.2.4 · 무료 AI 키 안내 · 버전 표기 정리)
+
+- **설정 → B. AI 엔진 · Gemini** 키 입력칸 위에 **접이식 '무료 AI 키 1분 발급 안내'** 를 넣었습니다.
+  평소에는 `✨ 무료 AI 키 1분 발급 안내 · 1분 ▾` 한 줄로 접혀 있고, 누르면 ① 무료 키 받기(구글 로그인)
+  → ② API 키 만들기·`AIza…` 복사 → ③ 아래 칸에 붙여넣고 저장(무료 · 내 폰에만 저장) 3단계와
+  `무료 키 받기 ↗`(aistudio.google.com/apikey) 버튼이 펼쳐집니다. 키를 저장하면 배지가 **연결됨**으로 바뀝니다.
+- 스튜디오 화면은 그대로 두었습니다(안내 카드 없음).
+- **버전 표기 통일** — 상단 헤더 배지·설명서·"이 앱에 대해"·매니페스트를 **v3.2.4**로 맞췄습니다
+  (`sw.js` `snsboost-v3.2.4`).
 
 ## 최근 변경 (v3.2.3 · 사진 편집기 + 핵심 키워드)
 

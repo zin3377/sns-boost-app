@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBF4E6" id="themeColorMeta">
-<title>SNS부스트 v3.2</title>
+<title>SNS부스트 v3.2.4</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png" sizes="192x192">
@@ -714,7 +714,7 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
 .tabbar button.on .dot{width:12px}
 
 /* =========================================================================
-   v3.2 · SNS 자동연동(Threads · Instagram) · Gemini AI 엔진 · 로고 워터마크 · 설명서
+   v3.2.4 · SNS 자동연동(Threads · Instagram) · Gemini AI 엔진 · 로고 워터마크 · 설명서
    ========================================================================= */
 .help-btn{
   flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);
@@ -757,6 +757,32 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
 .privacy-note{display:flex;gap:7px;margin:9px 0 0;font-size:10.8px;line-height:1.55;color:var(--ink3)}
 .privacy-note em{font-style:normal;flex:0 0 auto}
 .privacy-note b{color:var(--ink2)}
+
+/* 무료 AI 키 1분 발급 안내 (설정 · Gemini · 접이식 슬림 카드) */
+.ai-guide{margin:0 0 12px;border:1.5px dashed var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+.ai-guide[open]{border-style:solid;border-color:var(--edge);background:var(--paper2)}
+.ai-guide summary{display:flex;align-items:center;gap:7px;padding:9px 11px;cursor:pointer;list-style:none;font-size:12px;font-weight:800;color:var(--ink2);letter-spacing:-.01em}
+.ai-guide summary::-webkit-details-marker{display:none}
+.ai-guide summary::marker{content:""}
+.ai-guide .ag-spark{flex:0 0 auto;font-size:12px;line-height:1;color:var(--amber)}
+.ai-guide .ag-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-guide .ag-chip{flex:0 0 auto;font-size:10px;font-weight:800;color:var(--mint);background:var(--mint-soft);border-radius:999px;padding:2px 7px;line-height:1.5}
+.ai-guide .ag-caret{flex:0 0 auto;width:7px;height:7px;border-right:1.8px solid var(--ink3);border-bottom:1.8px solid var(--ink3);transform:translateY(-2px) rotate(45deg);transition:transform .18s ease}
+.ai-guide[open] .ag-caret{transform:translateY(2px) rotate(-135deg)}
+.ai-guide[open] summary{border-bottom:1px dashed var(--line)}
+.ai-guide .ag-body{padding:10px 11px 11px}
+.ai-guide .ag-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ai-guide .ag-steps li{display:flex;gap:8px;align-items:flex-start}
+.ai-guide .ag-n{flex:0 0 auto;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:900;color:var(--paper2);background:var(--ink);margin-top:1px;font-variant-numeric:tabular-nums}
+.ai-guide .ag-step{display:block;min-width:0;font-size:11.5px;line-height:1.5;color:var(--ink3)}
+.ai-guide .ag-step b{display:block;font-size:11.8px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.ai-guide .ag-step i{font-style:normal;display:block;margin-top:1px}
+.ai-guide .ag-step code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.6px;background:var(--paper3);border-radius:4px;padding:0 3px;color:var(--ink2)}
+.ai-guide .ag-cta{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;padding:10px;border-radius:10px;border:1.5px solid var(--edge);background:var(--mint-soft);color:var(--ink);font-size:12.5px;font-weight:800;box-shadow:2px 2px 0 var(--edge);text-decoration:none;transition:transform .1s,box-shadow .1s}
+.ai-guide .ag-cta:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--edge)}
+.ai-guide .ag-cta span{color:var(--mint);font-weight:900}
+.ai-guide .ag-note{margin:8px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink3)}
+.ai-guide .ag-note b{color:var(--ink2);font-weight:800}
 
 /* ---------- SNS 자동연동 (Threads · Instagram) ---------- */
 .oauth-list{display:flex;flex-direction:column;gap:8px;margin-top:9px}
@@ -1053,7 +1079,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   <div class="brand">
     <div class="logo" aria-hidden="true">📣</div>
     <div class="brand-txt">
-      <div class="brand-name">SNS부스트<i>v3.2</i></div>
+      <div class="brand-name">SNS부스트<i>v3.2.4</i></div>
       <span class="brand-sub">사장님 원터치 SNS 스튜디오</span>
     </div>
   </div>
@@ -1448,6 +1474,24 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
           <span>사진을 읽고 다섯 채널 원고를 AI가 직접 씁니다</span>
         </div>
       </div>
+      <!-- 무료 AI 키 1분 발급 안내 · 평소엔 한 줄, 누르면 3단계 -->
+      <details class="ai-guide" id="aiGuide">
+        <summary aria-label="무료 AI 키 1분 발급 안내 펼치기">
+          <span class="ag-spark" aria-hidden="true">✨</span>
+          <span class="ag-txt">무료 AI 키 1분 발급 안내</span>
+          <span class="ag-chip" id="aiGuideChip">1분</span>
+          <span class="ag-caret" aria-hidden="true"></span>
+        </summary>
+        <div class="ag-body">
+          <ol class="ag-steps">
+            <li><span class="ag-n">1</span><span class="ag-step"><b>무료 키 받기</b><i>아래 버튼 → 구글 계정으로 로그인</i></span></li>
+            <li><span class="ag-n">2</span><span class="ag-step"><b>API 키 만들기</b><i>Create API key → <code>AIza…</code> 키 복사</i></span></li>
+            <li><span class="ag-n">3</span><span class="ag-step"><b>아래 칸에 붙여넣고 저장</b><i>무료 · 내 폰에만 저장, 외부 공유 없음</i></span></li>
+          </ol>
+          <a class="ag-cta" id="aiGuideOpen" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">무료 키 받기 <span aria-hidden="true">↗</span></a>
+          <p class="ag-note">카드 등록 없이 무료로 시작해요. 하루 무료 한도를 넘으면 앱이 <b>기본 엔진으로 자동 전환</b>해서 멈추지 않아요.</p>
+        </div>
+      </details>
       <label class="field" style="margin-top:0" for="geminiKey">
         <span class="lbl">Gemini API 키 <span class="tiny">AIza… 로 시작</span></span>
         <div class="key-row">
@@ -1462,16 +1506,6 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       </div>
       <p class="ai-state" id="geminiState"><span class="dot2"></span><span id="geminiStateText">키를 넣으면 <b>사진 인식 + AI 원고</b>로 바뀝니다. 비워두면 유지비 0원 기본 엔진으로 만들어요.</span></p>
       <p class="privacy-note"><em>🔒</em><span><b>키는 이 기기에만.</b> 저장한 키는 이 기기 브라우저 저장소(localStorage)에만 남고, 제3자 서버를 거치지 않아요. 원고를 만들 때 Google Gemini 공식 API(<b>generativelanguage.googleapis.com</b>)로만 직접 보냅니다.</span></p>
-      <details class="guide">
-        <summary>무료 키 발급 4단계 (1분)</summary>
-        <ol>
-          <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> 접속 → 구글 계정 로그인</li>
-          <li><b>API 키 만들기</b>(Create API key) 누르기</li>
-          <li>프로젝트를 고르고 <b>키 만들기</b> → <b>AIza…</b> 키가 나옵니다</li>
-          <li>키를 복사해 위 칸에 붙여넣고 <b>저장</b> → <b>연결 테스트</b>로 확인</li>
-        </ol>
-        <p style="margin:8px 0 0">카드 등록 없이 무료로 시작하고 하루 무료 한도가 넉넉해요. 한도를 넘거나 AI가 응답하지 않으면 앱이 <b>기본 엔진으로 자동 전환</b>해서 멈추지 않습니다.</p>
-      </details>
     </div>
 
     <div class="sec"><span class="num">C</span><h2>카드 디자인 · 로고</h2><span class="hint">워터마크</span></div>
@@ -1624,8 +1658,8 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
     <div class="sec"><span class="num">H</span><h2>이 앱에 대해</h2></div>
     <button class="help-link" id="helpOpen2" type="button">📖 설치·사용 설명서 열기<span>1분이면 끝나요</span></button>
     <div class="note">
-      <b>SNS부스트 v3.2</b><br>
-      사진 한 장과 한 줄 메모로 카드뉴스와 다섯 채널 원고를 만들어 드립니다. v3.2에서 Gemini 사진 인식 AI · 로고 워터마크 · SNS 자동연동 구조를 더했습니다.
+      <b>SNS부스트 v3.2.4</b><br>
+      사진 한 장과 한 줄 메모로 카드뉴스와 다섯 채널 원고를 만들어 드립니다. Gemini 사진 인식 AI · 로고 워터마크 · SNS 자동연동 구조까지 담았습니다.
     </div>
     <div class="note">
       <b>저장은 이 기기에</b><br>
@@ -1635,7 +1669,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       <b>실제 발행은 계정을 연결하면 바로</b><br>
       설정 → <b>SNS 자동연동</b>에서 Threads · Instagram을 연결하면 결과 화면의 <b>OK 바로 발행</b>과 오토파일럿 예약이 실제 게시로 이어져요. 연결하지 않으면 지금처럼 흐름만 보여 드리고, <b>바로 공유</b>로 카드와 문구를 넘길 수 있어요. 네이버 플레이스·블로그는 정해진 서식으로 복사해 붙여넣으면 됩니다.
     </div>
-    <p class="cta-note" style="margin:14px 0 6px">SNS부스트 v3.2 · 사장님의 30초 홍보 담당</p>
+    <p class="cta-note" style="margin:14px 0 6px">SNS부스트 v3.2.4 · 사장님의 30초 홍보 담당</p>
   </div>
 </main>
 
@@ -1844,7 +1878,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   <div class="sheet-card">
     <div class="help-head">
       <div>
-        <span class="soft-badge">SNS부스트 v3.2</span>
+        <span class="soft-badge">SNS부스트 v3.2.4</span>
         <h3 id="helpTitle">설치하고 바로 쓰는 방법</h3>
       </div>
       <button class="sheet-x" id="helpClose" type="button" aria-label="둘기">×</button>
@@ -8122,6 +8156,8 @@ function paintGemini() {
   var el = $('#geminiState');
   var input = $('#geminiKey');
   if (input && document.activeElement !== input) input.value = '';
+  var chip = $('#aiGuideChip');
+  if (chip) chip.textContent = S.gemini ? '연결됨' : '1분';
   if (!el) return;
   el.className = 'ai-state' + (S.gemini ? ' ok' : '');
   el.innerHTML = '<span class="dot2"></span><span id="geminiStateText">' + (S.gemini
