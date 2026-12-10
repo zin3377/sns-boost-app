@@ -103,7 +103,7 @@ b,strong{font-weight:700}
   box-shadow:2px 2px 0 rgba(222,53,80,.9);
 }
 .brand-txt{min-width:0}
-.brand-name{display:flex;align-items:center;gap:5px;font-family:Jua,Pretendard,sans-serif;font-size:19px;line-height:1.1;letter-spacing:-.01em}
+.brand-name{display:flex;align-items:center;gap:5px;font-family:Jua,Pretendard,sans-serif;font-size:19px;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
 .brand-name i{font-style:normal;font-family:Pretendard,sans-serif;font-size:10.5px;font-weight:800;color:var(--red);border:1.5px solid currentColor;border-radius:5px;padding:0 4px;line-height:1.45}
 .brand-sub{display:block;font-size:11px;color:var(--ink3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:196px}
 
@@ -744,6 +744,14 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
 @media (max-width:420px){
   .key-btns{grid-template-columns:1.15fr 1fr .8fr}
   .logo-box{width:84px;height:84px}
+}
+@media (max-width:360px){
+  .brand-name{font-size:15.5px;white-space:nowrap}
+  .brand-name i{font-size:9px;padding:0 3px}
+  .brand-sub{display:none}
+  .logo{width:32px;height:32px;font-size:15px}
+  .help-btn{width:26px;height:26px;font-size:12px}
+  .demo-pill{font-size:9.5px;padding:3px 6px}
 }
 
 /* ---------- wide ---------- */
