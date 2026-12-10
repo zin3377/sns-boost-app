@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBF4E6" id="themeColorMeta">
-<title>SNS부스트 v3.2.5</title>
+<title>SNS부스트 v3.2.6</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png" sizes="192x192">
@@ -135,7 +135,10 @@ b,strong{font-weight:700}
 main{max-width:700px;margin:0 auto;padding:6px 16px calc(var(--nav-height) + env(safe-area-inset-bottom) + 24px)}
 /* v3.2.5 · 하단 고정 내비(64px + safe-area)가 마지막 패널·제목·버튼을 가리지 않도록
    스크롤 끝에 넉넉한 여백을 둔다. (스크롤 중에도 제목이 내비에 붙어 잘리지 않게) */
-main{padding-bottom:calc(var(--nav-height) + env(safe-area-inset-bottom) + 56px);scroll-padding-bottom:calc(var(--nav-height) + env(safe-area-inset-bottom) + 24px)}
+main{padding-bottom:calc(var(--nav-height) + env(safe-area-inset-bottom) + 64px);scroll-padding-bottom:calc(var(--nav-height) + env(safe-area-inset-bottom) + 24px)}
+/* v3.2.6 · 스크롤 컨테이너는 main이 아니라 문서(html)라서, 포커스·앵커로 스크롤될 때
+   하단 고정 내비(64px + safe-area)에 입력칸·제목이 가리지 않도록 문서 쪽에 여백을 둔다. */
+html{scroll-padding-bottom:calc(var(--nav-height) + env(safe-area-inset-bottom) + 24px)}
 .view{padding-bottom:10px}
 #view-studio .screen{padding-bottom:2px}
 #view-calendar .cal-list{padding-bottom:6px}
@@ -269,7 +272,30 @@ textarea:focus,input:focus,select:focus{border-color:var(--mint);box-shadow:0 0 
 .lib-item img{width:100%;height:100%;object-fit:cover;display:block}
 .lib-item .x{position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;background:rgba(12,10,8,.62);color:#fff;font-size:11px;line-height:17px;text-align:center;font-weight:700}
 .library-empty{margin:2px 0 0;font-size:11px;color:var(--ink3);line-height:1.5}
+
+/* v3.2.6 · 초기 화면에서 '오늘의 한 줄 메모' 제목·입력칸이 하단 내비에 닿지 않도록
+   위쪽 섹션 사이 리듬만 조인다(패널 안쪽 여백·판독성은 그대로). */
+@media (max-width:899px){
+  .sec{margin:12px 2px 8px}
+  .panel{padding:12px}
+  .field{margin-top:10px}
+  textarea{min-height:66px}
+  .chips{margin-top:6px}
+  .hintline{margin-top:5px}
+  .media-box{margin-top:0}
+  .media-note{margin-top:4px}
+  .samples{margin-top:6px}
+  .library-head{margin-bottom:6px}
+  .library-empty{font-size:10.5px;line-height:1.4}
+}
 .library-empty b{color:var(--ink2)}
+/* v3.2.6 · 저장한 사진이 없을 때의 사진첩 패널은 한 단 낮게 (첫 화면 높이 확보) */
+@media (max-width:899px){
+  .panel.is-empty{padding:12px 13px}
+  .panel.is-empty .library-head{margin-bottom:6px}
+  .panel.is-empty .library-title span{display:none}
+  .panel.is-empty .library-empty{margin:0;line-height:1.35}
+}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -734,6 +760,7 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
 /* =========================================================================
    v3.2.4 · SNS 자동연동(Threads · Instagram) · Gemini AI 엔진 · 로고 워터마크 · 설명서
    v3.2.5 · 외부 검수 P0·P1·P2 — 내비 여백 · 시연 발행 표기 · 월간 자동 채우기 · 칩 페이드 · 비서 예시 질문
+   v3.2.6 · 메모 제목·입력칸이 하단 내비에 닿지 않도록 위쪽 리듬 조정 · 넓은 화면 칩 페이드 유지 · 폰트 로딩 후 페이드 재계산
    ========================================================================= */
 .help-btn{
   flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);
@@ -961,7 +988,10 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   }
   .toast{bottom:96px}
   .presets{flex-wrap:wrap;overflow:visible;gap:8px;padding-right:2px;-webkit-mask-image:none !important;mask-image:none !important}
-  .tpl-strip,.chips,.quick-chips{padding-right:2px;-webkit-mask-image:none !important;mask-image:none !important}
+  /* v3.2.6 · 넓은 화면에서도 업종 칩·비서 추천 칩은 가로 스크롤이 생기면
+     오른쪽 페이드(fade-r)를 그대로 보여 준다(예전엔 여기서 mask를 꺼 버렸다). */
+  .tpl-strip{padding-right:2px;-webkit-mask-image:none !important;mask-image:none !important}
+  .chips,.quick-chips{padding-right:24px}
   .preset{width:calc(33.333% - 6px);min-width:0}
   .sec:first-child{margin-top:2px}
   .card-holder{max-width:360px}
@@ -971,6 +1001,23 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   .modal{align-items:center}
   .modal .sheet-card{border-radius:22px;padding:22px 22px 22px;max-height:86vh}
   .cal-day{min-height:64px}
+}
+/* v3.2.6 · 넓은 화면에서도 '오늘의 한 줄 메모' 제목 줄이 하단 내비(가운데 떠 있는 바)에
+   닿지 않도록 위쪽 리듬을 조금 조인다. (좌우 2단 구성이라 세로 여백만 다듬는다) */
+@media (min-width:900px){
+  .sec{margin-top:10px;margin-bottom:8px}
+  #view-studio .panel{padding:13px}
+  .field{margin-top:10px}
+  textarea{min-height:66px}
+  .chips{margin-top:6px}
+  .hintline{margin-top:5px}
+  .media-box{margin-top:0}
+  .media-note{margin-top:5px}
+  .samples{margin-top:6px}
+  .library-head{margin-bottom:6px}
+  #libraryPanel.is-empty{padding:14px}
+  #libraryPanel.is-empty .library-title span{display:none}
+  #libraryPanel.is-empty .library-empty{margin:0;line-height:1.35;font-size:10.5px}
 }
 @media (max-width:400px){
   .top{padding-left:13px;padding-right:13px;gap:7px}
@@ -1104,7 +1151,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   <div class="brand">
     <div class="logo" aria-hidden="true">📣</div>
     <div class="brand-txt">
-      <div class="brand-name">SNS부스트<i>v3.2.5</i></div>
+      <div class="brand-name">SNS부스트<i>v3.2.6</i></div>
       <span class="brand-sub">사장님 원터치 SNS 스튜디오</span>
     </div>
   </div>
@@ -1685,7 +1732,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
     <div class="sec"><span class="num">H</span><h2>이 앱에 대해</h2></div>
     <button class="help-link" id="helpOpen2" type="button">📖 설치·사용 설명서 열기<span>1분이면 끝나요</span></button>
     <div class="note">
-      <b>SNS부스트 v3.2.5</b><br>
+      <b>SNS부스트 v3.2.6</b><br>
       사진 한 장과 한 줄 메모로 카드뉴스와 다섯 채널 원고를 만들어 드립니다. Gemini 사진 인식 AI · 로고 워터마크 · SNS 자동연동 구조까지 담았습니다.
     </div>
     <div class="note">
@@ -1696,7 +1743,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       <b>실제 발행은 계정을 연결하면 바로</b><br>
       설정 → <b>SNS 자동연동</b>에서 Threads · Instagram을 연결하면 결과 화면의 <b>OK 바로 발행</b>과 오토파일럿 예약이 실제 게시로 이어져요. 연결하지 않으면 지금처럼 흐름만 보여 드리고, <b>바로 공유</b>로 카드와 문구를 넘길 수 있어요. 네이버 플레이스·블로그는 정해진 서식으로 복사해 붙여넣으면 됩니다.
     </div>
-    <p class="cta-note" style="margin:14px 0 6px">SNS부스트 v3.2.5 · 사장님의 30초 홍보 담당</p>
+    <p class="cta-note" style="margin:14px 0 6px">SNS부스트 v3.2.6 · 사장님의 30초 홍보 담당</p>
   </div>
 </main>
 
@@ -1905,7 +1952,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   <div class="sheet-card">
     <div class="help-head">
       <div>
-        <span class="soft-badge">SNS부스트 v3.2.5</span>
+        <span class="soft-badge">SNS부스트 v3.2.6</span>
         <h3 id="helpTitle">설치하고 바로 쓰는 방법</h3>
       </div>
       <button class="sheet-x" id="helpClose" type="button" aria-label="둘기">×</button>
@@ -5200,10 +5247,23 @@ function setupHScroll() {
 }
 function bindHScroll() {
   setupHScroll();
-  window.addEventListener('resize', setupHScroll);
-  window.addEventListener('orientationchange', function () { setTimeout(setupHScroll, 180); });
   var t = null;
   var again = function () { clearTimeout(t); t = setTimeout(setupHScroll, 90); };
+  window.addEventListener('resize', function () { paintHScrollFades(); again(); });
+  window.addEventListener('orientationchange', function () { setTimeout(setupHScroll, 180); });
+  /* v3.2.6 · 웹폰트(Jua·Pretendard)가 늦게 도착하면 칩 너비가 달라져
+     페이드가 잘못 남거나 사라질 수 있어 준비된 뒤 여러 번 다시 잰다. */
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(function () {
+      paintHScrollFades();
+      setTimeout(paintHScrollFades, 120);
+      setTimeout(paintHScrollFades, 600);
+    });
+  }
+  if (document.readyState !== 'complete') {
+    window.addEventListener('load', function () { setTimeout(paintHScrollFades, 60); });
+  }
+  window.addEventListener('pageshow', function () { setTimeout(paintHScrollFades, 60); });
   if (window.MutationObserver && document.body) {
     new MutationObserver(again).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
@@ -5715,6 +5775,10 @@ function renderLibrary() {
   if (count) count.textContent = String(S.library.length);
   var empty = $('#libraryEmpty');
   if (empty) empty.hidden = S.library.length > 0;
+  /* v3.2.6 · 저장한 사진이 없을 때는 안내를 두 줄로 접어 패널을 낮춘다.
+     (첫 화면에서 아래 '오늘의 한 줄 메모'가 하단 내비에 닿지 않도록) */
+  var libPanel = $('#libraryPanel');
+  if (libPanel) libPanel.classList.toggle('is-empty', S.library.length === 0);
   S.library.forEach(function (item) {
     var box = document.createElement('div');
     box.className = 'lib-item';

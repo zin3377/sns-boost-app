@@ -1,4 +1,4 @@
-# SNS부스트 v3.2.5 — 웹앱(PWA) + 안드로이드 앱 + 자동발행 서버
+# SNS부스트 v3.2.6 — 웹앱(PWA) + 안드로이드 앱 + 자동발행 서버
 
 사진 한 장과 한 줄 메모로 카드뉴스와 스레드 · 인스타그램 · 네이버 플레이스 · 블로그 원고를 만들고,
 **계정을 연결하면 예약한 시간에 실제로 발행**되는 소상공인 SNS 자동홍보 앱입니다.
@@ -47,7 +47,7 @@
 ```
 index.html            웹앱 본체 (v3.2 단일 페이지)
 manifest.json         PWA 매니페스트 (standalone, 아이콘 192/512/maskable)
-sw.js                 Service Worker — 앱 껍데기 오프라인 캐시 (snsboost-v3.2.5)
+sw.js                 Service Worker — 앱 껍데기 오프라인 캐시 (snsboost-v3.2.6)
 icons/                아이콘 (192 · 512 · maskable 512)
 samples/              샘플 사진 3장 (따라 하기용)
 android/              Android WebView 앱 (Gradle, MainActivity)
@@ -77,6 +77,18 @@ server/test/worker.test.*   단위 테스트 34건 (node --test, 또는 test/bro
 2. `sh scripts/sync-web-to-android.sh` 로 앱 assets를 맞춥니다.
 3. 커밋 · 푸시하면 GitHub Pages는 즉시, APK는 Actions 빌드가 끝난 뒤 갱신됩니다.
    (Service Worker 캐시는 `sw.js`의 `VERSION` 값을 올리면 새로 받습니다.)
+
+## 최근 변경 (v3.2.6 · 메모 입력칸 가림 · 넓은 화면 칩 페이드)
+
+- **메모 제목·입력칸이 하단 내비에 닿지 않게** — 모바일에서 위쪽 섹션 사이 여백을 살짝 줄여
+  (`섹션 20→14px`, 패널 15→13px) 처음 연 화면에서도 `오늘의 한 줄 메모` 제목과 입력칸이 내비에 잘리지 않습니다.
+  스크롤 컨테이너인 문서(`html`)에 `scroll-padding-bottom`을 주어 입력칸을 눌러 포커스할 때도 내비 위로 올라옵니다.
+  본문 하단 여백은 내비(64px + safe-area) + 64px.
+- **넓은 화면에서도 칩 페이드 유지** — 900px 이상 미디어 쿼리에서 업종 칩·비서 추천 칩의 `mask-image`를 꺼 버리던 규칙을
+  지워, 1024·1280px 데스크톱에서도 가로 스크롤이 있으면 오른쪽 페이드가 보입니다(줄바꿈되는 사진 템플릿·프리셋만 페이드 없음).
+- **폰트 로딩 후 페이드 재계산** — `document.fonts.ready`(Jua·Pretendard) 뒤와 창 크기 변경·화면 표시 직후에
+  칩 너비를 다시 재어 페이드 상태를 갱신합니다.
+- 버전 표기 통일 — 헤더 배지 · 설정 · 매니페스트 · `sw.js` 모두 **v3.2.6** (`snsboost-v3.2.6`).
 
 ## 최근 변경 (v3.2.5 · 외부 검수 P0·P1·P2 마감)
 
