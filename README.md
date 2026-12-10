@@ -47,7 +47,7 @@
 ```
 index.html            웹앱 본체 (v3.2 단일 페이지)
 manifest.json         PWA 매니페스트 (standalone, 아이콘 192/512/maskable)
-sw.js                 Service Worker — 앱 껍데기 오프라인 캐시 (snsboost-v3.2.0)
+sw.js                 Service Worker — 앱 껍데기 오프라인 캐시 (snsboost-v3.2.3)
 icons/                아이콘 (192 · 512 · maskable 512)
 samples/              샘플 사진 3장 (따라 하기용)
 android/              Android WebView 앱 (Gradle, MainActivity)
@@ -77,6 +77,15 @@ server/test/worker.test.*   단위 테스트 34건 (node --test, 또는 test/bro
 2. `sh scripts/sync-web-to-android.sh` 로 앱 assets를 맞춥니다.
 3. 커밋 · 푸시하면 GitHub Pages는 즉시, APK는 Actions 빌드가 끝난 뒤 갱신됩니다.
    (Service Worker 캐시는 `sw.js`의 `VERSION` 값을 올리면 새로 받습니다.)
+
+## 최근 변경 (v3.2.3 · 사진 편집기 + 핵심 키워드)
+
+- **원터치 사진 편집기** — 스튜디오 2단계 사진 썸네일의 연필 버튼으로 열립니다.
+  90° 회전 · 1:1/4:5 비율 · 확대 · 위치 드래그 · 밝기 · 색감 4종(원본·화사하게·음식 따뜻하게·카페 감성),
+  홍보 스티커 10종(NEW·1+1·오늘만·추천·인기·품절임박·🔥·✨·☕·❤️), 사진 위 글쓰기(글자색 4종·배경 박스·크기).
+  `편집 완료`를 누르면 합성된 사진으로 슬롯이 바뀌고 카드뉴스 10종·바로 공유에 그대로 반영됩니다. `원본`으로 되돌리기.
+- **핵심 키워드 · 꼭 넣을 문장(선택)** — 스튜디오 메모 바로 아래 접이식 카드(설정 A 매장 정보와 동기화).
+  입력한 문장은 **다섯 채널 본문 모두**에 들어가고, 빠졌으면 생성 뒤 자동으로 보강합니다(AI 사용 시 프롬프트 포함).
 
 ## 최근 변경 (v3.2 · 자동연동)
 
