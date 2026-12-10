@@ -5,8 +5,10 @@
  *  · 앱 데이터는 브라우저 localStorage에만 있고 서버로 나가지 않습니다.
  *  · 새 버전을 올리면 예전 캐시를 지우고 다시 받습니다.
  */
-const VERSION = 'snsboost-v3.2.8';
+const VERSION = 'snsboost-v3.2.9';
 const SCOPE = new URL('./', self.location.href);
+const APP_URL = new URL('', SCOPE).href;
+const APP_INDEX = new URL('index.html', SCOPE).href;
 const SHELL = [
   '',
   'index.html',
@@ -45,19 +47,22 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   // 화면 이동: 네트워크 우선, 끊기면 캐시한 첫 화면
+  //  · 앱 첫 화면(/, /index.html)만 index.html 캐시로 갱신합니다.
+  //    다른 화면(/intro/ 등)을 열었다고 앱 껍데기가 바뀌지 않도록요.
   if (request.mode === 'navigate') {
+    const isAppShell = url.href === APP_URL || url.href === APP_INDEX;
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.ok) {
+          if (isAppShell && response && response.ok) {
             const copy = response.clone();
-            caches.open(VERSION).then((c) => c.put(new URL('index.html', SCOPE).href, copy)).catch(() => {});
+            caches.open(VERSION).then((c) => c.put(APP_INDEX, copy)).catch(() => {});
           }
           return response;
         })
         .catch(() =>
           caches
-            .match(new URL('index.html', SCOPE).href)
+            .match(APP_INDEX)
             .then((hit) => hit || caches.match(new URL('', SCOPE).href))
         )
     );
