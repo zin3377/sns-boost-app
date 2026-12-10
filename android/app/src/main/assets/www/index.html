@@ -37,6 +37,7 @@
   --shadow:0 10px 26px rgba(74,56,24,.09);
   --hard:3px 3px 0 var(--edge);
   --r:18px;
+  --nav-height:64px;
 }
 /* ---- 색감 테마 3종 (다크 · 화이트 · 크림) ---- */
 html[data-theme="cream"]{
@@ -81,7 +82,9 @@ body{
   font-size:15.5px;line-height:1.5;
   -webkit-font-smoothing:antialiased;
   min-height:100vh;
-  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+  padding-bottom:0;
+  word-break:keep-all;
+  overflow-wrap:break-word;
 }
 html[data-theme="white"] body{background-image:radial-gradient(rgba(17,24,32,.045) 1px, transparent 1px)}
 html[data-theme="dark"] body{background-image:radial-gradient(rgba(247,238,220,.055) 1px, transparent 1px)}
@@ -129,7 +132,7 @@ b,strong{font-weight:700}
 .top-right{display:flex;align-items:center;gap:7px;flex:0 0 auto}
 
 /* ---------- layout ---------- */
-main{max-width:700px;margin:0 auto;padding:6px 16px 10px}
+main{max-width:700px;margin:0 auto;padding:6px 16px calc(var(--nav-height) + env(safe-area-inset-bottom) + 24px)}
 .view{display:none}
 .view.on{display:block}
 .screen{display:none}
@@ -148,7 +151,7 @@ main{max-width:700px;margin:0 auto;padding:6px 16px 10px}
 
 /* ---------- presets ---------- */
 .presets-wrap{min-width:0}
-.presets{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.presets{display:flex;gap:10px;overflow-x:auto;padding:2px 18px 10px 2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .presets::-webkit-scrollbar{display:none}
 .preset{
   flex:0 0 auto;width:132px;scroll-snap-align:start;text-align:left;
@@ -179,15 +182,22 @@ textarea:focus,input:focus,select:focus{border-color:var(--mint);box-shadow:0 0 
 .lbl .tiny{font-size:11px;font-weight:600;color:var(--ink3)}
 .lbl button{font-size:11.5px;font-weight:700;color:var(--mint);text-decoration:underline;text-underline-offset:2px}
 .count{display:block;text-align:right;font-size:11px;color:var(--ink3);margin-top:4px;font-variant-numeric:tabular-nums}
-.hintline{display:flex;align-items:center;gap:6px;margin:8px 2px 0;font-size:11.5px;color:var(--ink3);line-height:1.45}
+.hintline{display:block;margin:8px 2px 0;font-size:11.5px;color:var(--ink3);line-height:1.45}
 .hintline b{color:var(--mint);font-weight:700}
 .guess{
   display:inline-flex;align-items:center;gap:5px;margin-top:8px;
   font-size:11.5px;font-weight:700;color:var(--amber-ink);
   background:var(--amber-soft);border-radius:999px;padding:4px 10px;
 }
-.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;margin-top:9px;scrollbar-width:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 18px 4px 2px;margin-top:9px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+/* 가로 스크롤 행: 오른쪽 끝을 살짝 흐리게 + 여백으로 "더 있음"을 보여 준다 (.hscroll.fade-r) */
+.hscroll{-webkit-mask-image:none;mask-image:none}
+.hscroll.fade-r{
+  -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 38px),rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 38px),rgba(0,0,0,0) 100%);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
 .chip{
   flex:0 0 auto;padding:7px 11px;border-radius:999px;border:1.5px solid var(--line);
   background:var(--paper);font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap;
@@ -265,6 +275,11 @@ textarea:focus,input:focus,select:focus{border-color:var(--mint);box-shadow:0 0 
 .cta.mint{background:var(--mint);color:#06281D}
 .cta .sub{font-family:Pretendard,sans-serif;font-size:11.5px;font-weight:700;opacity:.75;margin-left:2px}
 .cta-note{text-align:center;font-size:11.5px;color:var(--ink3);margin:9px 0 0;line-height:1.45}
+.cta-note.demo{
+  color:var(--amber-ink);background:var(--amber-soft);border:1px solid rgba(240,174,51,.45);
+  border-radius:9px;padding:7px 10px;font-weight:700;line-height:1.5;
+}
+html[data-theme="dark"] .cta-note.demo{color:var(--amber-ink);background:var(--amber-soft);border-color:rgba(245,196,99,.35)}
 
 /* ---------- 맞춤 세팅 · 자동화 제작 의뢰 ---------- */
 .cta-card{
@@ -397,7 +412,7 @@ html[data-theme="dark"] .card-holder{box-shadow:0 18px 40px rgba(0,0,0,.6)}
 .tpl-block .block-head{margin-bottom:8px}
 .tpl-count{font-family:Pretendard,sans-serif;font-size:10px;font-weight:800;color:var(--red);border:1.5px solid currentColor;border-radius:5px;padding:0 4px;vertical-align:2px;margin-left:3px}
 .tpl-now{font-size:11px;font-weight:700;color:var(--mint);white-space:nowrap}
-.tpl-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity}
+.tpl-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 18px 8px 1px;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity}
 .tpl-strip::-webkit-scrollbar{display:none}
 .tpl-item{flex:0 0 auto;width:66px;scroll-snap-align:start;text-align:center}
 .tpl-item .frame{position:relative;width:66px;height:82px;border-radius:8px;overflow:hidden;border:1.5px solid var(--line);background:var(--paper3);transition:border-color .12s,box-shadow .12s,transform .12s}
@@ -547,7 +562,7 @@ html[data-theme="dark"] .card-holder{box-shadow:0 18px 40px rgba(0,0,0,.6)}
 }
 .photo-only svg{width:16px;height:16px}
 .composer .note{margin:8px 2px 0;border:0;background:none;padding:0}
-.quick-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 0;scrollbar-width:none}
+.quick-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 18px 0 0;scrollbar-width:none}
 .quick-chips::-webkit-scrollbar{display:none}
 .attach-chip{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--paper3);border-radius:999px;padding:4px 8px;font-size:11px;font-weight:700;color:var(--ink2)}
 .attach-chip img{width:24px;height:24px;border-radius:6px;object-fit:cover}
@@ -869,9 +884,10 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
 
 /* ---------- wide ---------- */
 @media (min-width:900px){
-  body{padding-bottom:104px}
+  :root{--nav-height:96px}
+  body{padding-bottom:0}
   .top{padding-top:16px;padding-left:26px;padding-right:26px;max-width:1140px;margin:0 auto}
-  main{max-width:1140px;padding:16px 26px 40px}
+  main{max-width:1140px;padding:16px 26px calc(var(--nav-height) + env(safe-area-inset-bottom) + 8px)}
   #view-studio .studio-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:26px;align-items:start}
   #view-studio .screen{display:block;animation:none}
   #view-studio #screen-result{position:sticky;top:20px}
@@ -884,7 +900,8 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
     box-shadow:0 18px 40px rgba(28,20,10,.16);
   }
   .toast{bottom:108px}
-  .presets{flex-wrap:wrap;overflow:visible;gap:8px}
+  .presets{flex-wrap:wrap;overflow:visible;gap:8px;padding-right:2px;-webkit-mask-image:none !important;mask-image:none !important}
+  .tpl-strip,.chips,.quick-chips{padding-right:2px;-webkit-mask-image:none !important;mask-image:none !important}
   .preset{width:calc(33.333% - 6px);min-width:0}
   .sec:first-child{margin-top:2px}
   .card-holder{max-width:360px}
@@ -971,20 +988,21 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
           <p class="hintline">설명을 읽고 <b>업종·추천 해시태그</b>를 8~14개로 늘려 드려요.</p>
         </div>
 
-        <div class="sec"><span class="num">2</span><h2>사진 · 동영상</h2><span class="hint">여러 장 OK</span></div>
+        <div class="sec"><span class="num">2</span><h2>사진</h2><span class="hint">여러 장 OK</span></div>
         <div class="panel">
           <div class="media-box">
             <div class="media-row" id="mediaRow"></div>
-            <input id="mediaInput" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" multiple hidden>
+            <input id="mediaInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
             <div class="photo-row" style="margin-top:10px">
               <label class="btn ghost" for="mediaInput">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16.5V4.8"/><path d="M7.6 9.2L12 4.8l4.4 4.4"/><path d="M4.5 15v3.2a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8V15"/></svg>
-                사진 · 영상 올리기
+                사진 올리기
               </label>
               <button class="btn ghost" id="mediaClear" type="button">모두 빼기</button>
             </div>
             <div class="samples" id="sampleRow"></div>
-            <p class="media-note" id="mediaNote">JPG · PNG · WebP · MP4 · MOV · WEBM · 사진은 여러 장(캐러셀), 영상은 1개</p>
+            <p class="media-note" id="mediaNote">JPG · PNG · WebP · 사진은 여러 장(캐러셀)</p>
+            <p class="media-note" id="mediaNoteVideo">동영상 업로드는 준비 중이에요</p>
             <div class="vision-note" id="visionNote" hidden></div>
           </div>
         </div>
@@ -1175,8 +1193,8 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
               <div class="txt"><b>매주 반복</b><span>같은 요일·시간에 계속</span></div>
               <button class="switch" id="repeatSw" type="button" role="switch" aria-checked="false" aria-label="매주 반복"></button>
             </div>
-            <button class="cta mint" id="publishBtn" type="button">OK 바로 발행</button>
-            <p class="cta-note" id="pubNote">계정을 연결하면 지금 바로 실제로 발행돼요. 연결 전에는 발행 흐름만 보여 드려요.</p>
+            <button class="cta mint" id="publishBtn" type="button">시연 발행 보기</button>
+            <p class="cta-note demo" id="pubNote">실제 게시는 아니에요. 발행 흐름만 보여드려요</p>
           </div>
 
           <div class="posted" id="posted" hidden>
@@ -1485,7 +1503,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
     <button class="help-link" id="helpOpen2" type="button">📖 설치·사용 설명서 열기<span>1분이면 끝나요</span></button>
     <div class="note">
       <b>SNS부스트 v3.2</b><br>
-      사진 한 장과 한 줄 메모로 카드뉴스와 다섯 채널 원고를 만들고, <b>Threads · Instagram 계정을 연결하면 예약한 시간에 실제로 발행</b>됩니다. Gemini 사진 인식 AI · 로고 워터마크 · 오토파일럿까지 한 앱에 담았어요.
+      사진 한 장과 한 줄 메모로 카드뉴스와 다섯 채널 원고를 만들어 드립니다. v3.2에서 Gemini 사진 인식 AI · 로고 워터마크 · SNS 자동연동 구조를 더했습니다.
     </div>
     <div class="note">
       <b>저장은 이 기기에</b><br>
@@ -4791,10 +4809,40 @@ function show(name) {
   if (name === 'calendar') renderCalendar();
   if (name === 'assistant') { renderChat(); }
   if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(paintHScrollFades, 60);
 }
 function maybeDrawCard() {
   if (!S.result || !S.flags.card) return;
   requestAnimationFrame(function () { drawCard(); updateSaveLinks(); });
+}
+
+/* ---------------------------------------------- 가로 스크롤 행 끝 페이드 */
+/* 업종 칩·사진 썸네일 줄이 화면 오른쪽에서 똑 끊기지 않고, 뒤에 항목이 더 있음을
+   자연스럽게 보여 주도록 오른쪽 끝을 흐리게 만든다. 끝까지 스크롤하면 페이드가 꺼진다. */
+function paintHScrollFades() {
+  $$('.hscroll').forEach(function (el) {
+    var more = (el.scrollWidth - el.clientWidth - el.scrollLeft) > 4;
+    el.classList.toggle('fade-r', more && el.clientWidth > 0);
+  });
+}
+function setupHScroll() {
+  $$('.chips, .quick-chips, .presets, .tpl-strip').forEach(function (el) {
+    if (!el.classList.contains('hscroll')) {
+      el.classList.add('hscroll');
+      el.addEventListener('scroll', paintHScrollFades, { passive: true });
+    }
+  });
+  paintHScrollFades();
+}
+function bindHScroll() {
+  setupHScroll();
+  window.addEventListener('resize', setupHScroll);
+  window.addEventListener('orientationchange', function () { setTimeout(setupHScroll, 180); });
+  var t = null;
+  var again = function () { clearTimeout(t); t = setTimeout(setupHScroll, 90); };
+  if (window.MutationObserver && document.body) {
+    new MutationObserver(again).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
 }
 
 /* ---------------------------------------------------------------- 토스트 */
@@ -5062,6 +5110,8 @@ function removeTag(tg) {
 
 /* ------------------------------------------------------------------ 미디어 */
 var MAX_MEDIA = 6;
+/* 동영상 업로드는 준비 중 — 화면 문구와 같은 상태를 유지한다 (다시 켤 때 true) */
+var VIDEO_UPLOAD = false;
 function mediaUrlItem(src, name) {
   return { type: 'image', name: name || '사진', src: src, img: null, thumb: '' };
 }
@@ -5109,7 +5159,7 @@ function paintMedia() {
     var vids = S.media.length - imgs;
     if (vids) note.textContent = '영상 ' + vids + '개 · ' + (imgs ? '사진 ' + imgs + '장 · ' : '') + '첫 장면이 카드 배경이 돼요';
     else if (imgs) note.textContent = '사진 ' + imgs + '장 · 눌러서 카드 배경을 바꿀 수 있어요';
-    else note.textContent = 'JPG · PNG · WebP · MP4 · MOV · WEBM · 사진은 여러 장(캐러셀), 영상은 1개';
+    else note.textContent = 'JPG · PNG · WebP · 사진은 여러 장(캐러셀)';
   }
   var cap = $('#cardCapRight');
   if (cap) cap.textContent = S.media.length > 1 ? (S.media.length + '장 중 ' + ((S.cardIndex || 0) + 1)) : '인스타·스레드 4:5';
@@ -5124,7 +5174,9 @@ function addMediaFiles(files) {
   var finished = function () { pending -= 1; if (pending <= 0) paintMedia(); };
   list.forEach(function (file) {
     var isVideo = /^video\//.test(file.type) || /\.(mp4|mov|webm|m4v)$/i.test(file.name || '');
-    if (!isVideo && !/^image\//.test(file.type)) { toast('사진·영상 파일만 올릴 수 있어요'); return; }
+    /* 모바일 앱에서는 동영상 업로드를 아직 지원하지 않는다 (준비 중) */
+    if (isVideo && !VIDEO_UPLOAD) { toast('동영상 업로드는 준비 중이에요'); return; }
+    if (!isVideo && !/^image\//.test(file.type)) { toast('사진 파일만 올릴 수 있어요'); return; }
     if (isVideo && S.media.some(function (m) { return m.type === 'video'; })) { toast('영상은 1개만 넣을 수 있어요'); return; }
     if (isVideo) {
       pending += 1;
@@ -6105,21 +6157,31 @@ function renderSns() {
   paintPublishNote();
   paintModePill();
 }
+function publishLabel() { return snsReady() ? 'OK 바로 발행' : '시연 발행 보기'; }
 function paintModePill() {
   var pill = $('#demoPill'), label = $('#demoPillText');
   if (!pill || !label) return;
   var live = snsReady();
   pill.classList.toggle('live', live);
   label.textContent = live ? '자동발행 ON' : '시연 모드';
+  paintPublishBtn();
+}
+function paintPublishBtn() {
+  var b = $('#publishBtn');
+  if (!b || b.disabled) return;
+  var want = publishLabel();
+  if (b.textContent.trim() !== want) b.textContent = want;
 }
 function paintPublishNote() {
   var note = $('#pubNote');
   if (!note) return;
   var chans = connectedChannels();
   if (!snsReady()) {
-    note.textContent = '계정을 연결하면 지금 바로 실제로 발행돼요. 연결 전에는 발행 흐름만 보여 드려요.';
+    note.classList.add('demo');
+    note.textContent = '실제 게시는 아니에요. 발행 흐름만 보여드려요';
     return;
   }
+  note.classList.remove('demo');
   var names = chans.map(function (p) { var a = accountOf(p); return (p === 'threads' ? 'Threads' : 'Instagram') + (a && a.username ? ' @' + a.username : ''); });
   note.textContent = names.join(' · ') + ' 계정으로 실제 발행돼요';
 }
@@ -6337,7 +6399,7 @@ function setPublishBusy(on, label) {
   var b = $('#publishBtn');
   if (!b) return;
   b.disabled = !!on;
-  b.textContent = on ? (label || '발행 중…') : 'OK 바로 발행';
+  b.textContent = on ? (label || '발행 중…') : publishLabel();
   b.style.opacity = on ? '.7' : '1';
 }
 function postedFill(info) {
@@ -6680,7 +6742,12 @@ function renderCalendar() {
   var start, days = [], title;
   if (S.calRange === 'week') {
     start = mondayOf(now);
-    title = (start.getMonth() + 1) + '월 ' + Math.ceil(start.getDate() / 7) + '째 주 편성표';
+    var wEnd = new Date(start); wEnd.setDate(start.getDate() + 6);
+    var wd = ['일', '월', '화', '수', '목', '금', '토'];
+    var sameMonth = start.getMonth() === wEnd.getMonth() && start.getFullYear() === wEnd.getFullYear();
+    title = sameMonth
+      ? (start.getMonth() + 1) + '월 ' + start.getDate() + '일(' + wd[start.getDay()] + ')~' + wEnd.getDate() + '일(' + wd[wEnd.getDay()] + ') 편성표'
+      : (start.getMonth() + 1) + '월 ' + start.getDate() + '일(' + wd[start.getDay()] + ')~' + (wEnd.getMonth() + 1) + '월 ' + wEnd.getDate() + '일(' + wd[wEnd.getDay()] + ') 편성표';
     for (var i = 0; i < 7; i++) { var d = new Date(start); d.setDate(start.getDate() + i); days.push({ date: d, out: false }); }
   } else {
     var first = new Date(S.calYear, S.calMonth, 1);
@@ -7806,6 +7873,7 @@ function init() {
 
   paintShareSub();
   renderSns();
+  bindHScroll();
   consumeLinkHash();
   if (serverBase() && hasSession()) refreshAccounts(false);
   maybeWelcome();

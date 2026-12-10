@@ -5,7 +5,7 @@
  *  · 앱 데이터는 브라우저 localStorage에만 있고 서버로 나가지 않습니다.
  *  · 새 버전을 올리면 예전 캐시를 지우고 다시 받습니다.
  */
-const VERSION = 'snsboost-v3.2.0';
+const VERSION = 'snsboost-v3.2.2';
 const SCOPE = new URL('./', self.location.href);
 const SHELL = [
   '',
