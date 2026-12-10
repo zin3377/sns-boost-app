@@ -1,4 +1,4 @@
-# SNS부스트 v3.2.6 — 웹앱(PWA) + 안드로이드 앱 + 자동발행 서버
+# SNS부스트 v3.2.8 — 웹앱(PWA) + 안드로이드 앱 + 자동발행 서버
 
 사진 한 장과 한 줄 메모로 카드뉴스와 스레드 · 인스타그램 · 네이버 플레이스 · 블로그 원고를 만들고,
 **계정을 연결하면 예약한 시간에 실제로 발행**되는 소상공인 SNS 자동홍보 앱입니다.
@@ -47,7 +47,7 @@
 ```
 index.html            웹앱 본체 (v3.2 단일 페이지)
 manifest.json         PWA 매니페스트 (standalone, 아이콘 192/512/maskable)
-sw.js                 Service Worker — 앱 껍데기 오프라인 캐시 (snsboost-v3.2.6)
+sw.js                 Service Worker — 앱 껍데기 오프라인 캐시 (snsboost-v3.2.8)
 icons/                아이콘 (192 · 512 · maskable 512)
 samples/              샘플 사진 3장 (따라 하기용)
 android/              Android WebView 앱 (Gradle, MainActivity)
@@ -77,6 +77,24 @@ server/test/worker.test.*   단위 테스트 34건 (node --test, 또는 test/bro
 2. `sh scripts/sync-web-to-android.sh` 로 앱 assets를 맞춥니다.
 3. 커밋 · 푸시하면 GitHub Pages는 즉시, APK는 Actions 빌드가 끝난 뒤 갱신됩니다.
    (Service Worker 캐시는 `sw.js`의 `VERSION` 값을 올리면 새로 받습니다.)
+
+## 최근 변경 (v3.2.8 · Gemini 모델 교체)
+
+- **Gemini 모델을 최신 활성 모델로 교체** — `GEMINI_MODELS`를 `['gemini-3.5-flash', 'gemini-3.5-flash-lite']`로 바꿨습니다.
+  기존 `gemini-2.5-flash`·`gemini-2.0-flash`는 새 API 키에서 `404 NOT_FOUND`("no longer available to new users")를 돌려줘
+  `연결 테스트`와 AI 생성이 실패했습니다. 앞 모델이 실패하면 다음 모델로 자동 폴백하는 동작은 그대로입니다.
+- **사고(thinking) 토큰 처리** — `gemini-3.5-flash`는 `thinkingConfig.thinkingBudget: 0`을 보내 짧은 요청(연결 확인 32토큰)이
+  빈 응답(`MAX_TOKENS`)으로 끝나지 않게 했습니다. `gemini-3.5-flash-lite`는 `thinkingConfig`를 거절(400)하므로 보내지 않습니다.
+- **실패 사유 표시** — 연결 테스트가 알 수 없는 오류(`api`)로 끝나도 `기술 정보: gemini-3.5-flash:NOT_FOUND / …`처럼
+  화면에 사유를 함께 보여 줍니다. 키 오류·한도·네트워크 안내에도 같은 기술 정보가 붙습니다.
+- 버전 표기 통일 — 헤더 배지 · 설정 · 매니페스트 · `sw.js` 모두 **v3.2.8** (`snsboost-v3.2.8`).
+
+## 최근 변경 (v3.2.7 · AI 키 저장 UX)
+
+- **AQ.… 새 형식 키 허용** — 2026-05-28 이후 AI Studio가 발급하는 `AQ.…` 키와 기존 `AIza…` 키를 모두 받습니다.
+- **저장 상태가 보이게** — 저장해도 입력칸을 비우지 않고 placeholder에 `저장됨 (AIzaSy…tdcA)`로 남깁니다.
+  브라우저 저장소가 막힌 화면(제한 WebView)에서는 `이번 화면에서만` 유지된다고 안내합니다.
+- **연결 테스트가 먼저 저장** — 입력칸에 키가 적혀 있으면 `연결 테스트`가 저장부터 하고 바로 확인합니다.
 
 ## 최근 변경 (v3.2.6 · 메모 입력칸 가림 · 넓은 화면 칩 페이드)
 
