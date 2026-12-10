@@ -36,6 +36,13 @@ android {
     buildFeatures {
         buildConfig false
     }
+
+    // androidx 라이브러리가 끌고 오는 kotlin-stdlib-jdk7/jdk8(1.6.x)이
+    // kotlin-stdlib(1.8+)와 클래스가 겹칩니다. 1.8부터 stdlib에 합쳐졌으므로 제외합니다.
+    configurations.configureEach {
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+    }
 }
 
 dependencies {
