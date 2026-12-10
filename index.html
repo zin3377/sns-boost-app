@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBF4E6" id="themeColorMeta">
-<title>SNS부스트 v3.2.4</title>
+<title>SNS부스트 v3.2.5</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png" sizes="192x192">
@@ -133,6 +133,12 @@ b,strong{font-weight:700}
 
 /* ---------- layout ---------- */
 main{max-width:700px;margin:0 auto;padding:6px 16px calc(var(--nav-height) + env(safe-area-inset-bottom) + 24px)}
+/* v3.2.5 · 하단 고정 내비(64px + safe-area)가 마지막 패널·제목·버튼을 가리지 않도록
+   스크롤 끝에 넉넉한 여백을 둔다. (스크롤 중에도 제목이 내비에 붙어 잘리지 않게) */
+main{padding-bottom:calc(var(--nav-height) + env(safe-area-inset-bottom) + 56px);scroll-padding-bottom:calc(var(--nav-height) + env(safe-area-inset-bottom) + 24px)}
+.view{padding-bottom:10px}
+#view-studio .screen{padding-bottom:2px}
+#view-calendar .cal-list{padding-bottom:6px}
 .view{display:none}
 .view.on{display:block}
 .screen{display:none}
@@ -194,10 +200,12 @@ textarea:focus,input:focus,select:focus{border-color:var(--mint);box-shadow:0 0 
 /* 가로 스크롤 행: 오른쪽 끝을 살짝 흐리게 + 여백으로 "더 있음"을 보여 준다 (.hscroll.fade-r) */
 .hscroll{-webkit-mask-image:none;mask-image:none}
 .hscroll.fade-r{
-  -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 38px),rgba(0,0,0,0) 100%);
-  mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 38px),rgba(0,0,0,0) 100%);
+  -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 56px),rgba(0,0,0,.15) calc(100% - 14px),rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 56px),rgba(0,0,0,.15) calc(100% - 14px),rgba(0,0,0,0) 100%);
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
 }
+/* 페이드가 끝까지 보이도록 오른쪽에 숨을 둔다 */
+.chips.hscroll,.quick-chips.hscroll{padding-right:24px}
 .chip{
   flex:0 0 auto;padding:7px 11px;border-radius:999px;border:1.5px solid var(--line);
   background:var(--paper);font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap;
@@ -577,6 +585,16 @@ html[data-theme="dark"] .card-holder{box-shadow:0 18px 40px rgba(0,0,0,.6)}
 .composer .note{margin:8px 2px 0;border:0;background:none;padding:0}
 .quick-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 18px 0 0;scrollbar-width:none}
 .quick-chips::-webkit-scrollbar{display:none}
+/* v3.2.5 · 비서 첫 화면 예시 질문 카드 (첫 질문 전까지만) */
+.chat-suggest{margin-top:2px;padding:11px 11px 12px;border:1.5px dashed var(--line);border-radius:16px;background:var(--paper2);animation:fade .22s ease both}
+.chat-suggest .cs-lead{margin:0 0 8px;font-size:11px;font-weight:800;color:var(--ink3);letter-spacing:-.01em}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cs-item{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);transition:transform .12s,border-color .12s}
+.cs-item b{font-size:11.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:4px}
+.cs-item b em{font-style:normal;font-size:11px}
+.cs-item span{font-size:10.5px;color:var(--ink3);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.cs-item:active{transform:scale(.98)}
+.cs-item:hover{border-color:var(--ink3)}
 .attach-chip{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--paper3);border-radius:999px;padding:4px 8px;font-size:11px;font-weight:700;color:var(--ink2)}
 .attach-chip img{width:24px;height:24px;border-radius:6px;object-fit:cover}
 .attach-chip button{color:var(--red);font-weight:800;padding:0 2px}
@@ -687,10 +705,10 @@ html[data-theme="dark"] .card-holder{box-shadow:0 18px 40px rgba(0,0,0,.6)}
 
 /* ---------- toast ---------- */
 .toast{
-  position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
-  z-index:150;max-width:min(88vw,420px);
-  background:var(--ink);color:var(--paper);border-radius:13px;padding:11px 16px;
-  font-size:13px;font-weight:700;text-align:center;line-height:1.4;
+  position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  z-index:150;max-width:min(92vw,420px);
+  background:var(--ink);color:var(--paper);border-radius:12px;padding:9px 14px;
+  font-size:12.5px;font-weight:700;text-align:center;line-height:1.4;
   box-shadow:0 12px 28px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -715,6 +733,7 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
 
 /* =========================================================================
    v3.2.4 · SNS 자동연동(Threads · Instagram) · Gemini AI 엔진 · 로고 워터마크 · 설명서
+   v3.2.5 · 외부 검수 P0·P1·P2 — 내비 여백 · 시연 발행 표기 · 월간 자동 채우기 · 칩 페이드 · 비서 예시 질문
    ========================================================================= */
 .help-btn{
   flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);
@@ -786,7 +805,7 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
 
 /* ---------- SNS 자동연동 (Threads · Instagram) ---------- */
 .oauth-list{display:flex;flex-direction:column;gap:8px;margin-top:9px}
-.oauth-row{display:flex;align-items:center;gap:10px;padding:10px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper2)}
+.oauth-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper2)}
 .oauth-row.on{border-color:var(--mint);background:var(--mint-soft)}
 .oauth-ico{flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:14px;font-weight:900;background:var(--paper3);color:var(--ink);border:1.5px solid var(--line)}
 .oauth-row[data-p="instagram"] .oauth-ico{background:linear-gradient(140deg,#FEDA75,#D62976 58%,#4F5BD5);border-color:transparent;color:#fff}
@@ -795,6 +814,8 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
 .oauth-txt span{display:block;margin-top:1px;font-size:11px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .oauth-row.on .oauth-txt span{color:var(--mint)}
 .oauth-act{display:flex;gap:5px;flex:0 0 auto}
+/* 서버 주소가 없어 연결 버튼이 꺼져 있을 때 버튼 바로 아래 1줄 안내 */
+.oauth-hint{flex:1 0 100%;margin-top:1px;padding:6px 9px;border-radius:8px;background:var(--amber-soft);color:var(--amber-ink);font-size:10.5px;font-weight:700;line-height:1.45;word-break:keep-all}
 .link-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px}
 .link-head h4{margin:0;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
 .srv-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:var(--paper3);color:var(--ink3);font-size:10.5px;font-weight:800;white-space:nowrap}
@@ -926,7 +947,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   :root{--nav-height:96px}
   body{padding-bottom:0}
   .top{padding-top:16px;padding-left:26px;padding-right:26px;max-width:1140px;margin:0 auto}
-  main{max-width:1140px;padding:16px 26px calc(var(--nav-height) + env(safe-area-inset-bottom) + 8px)}
+  main{max-width:1140px;padding:16px 26px calc(var(--nav-height) + env(safe-area-inset-bottom) + 40px)}
   #view-studio .studio-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:26px;align-items:start}
   #view-studio .screen{display:block;animation:none}
   #view-studio #screen-result{position:sticky;top:20px}
@@ -938,7 +959,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
     padding:6px 8px calc(6px + env(safe-area-inset-bottom));
     box-shadow:0 18px 40px rgba(28,20,10,.16);
   }
-  .toast{bottom:108px}
+  .toast{bottom:96px}
   .presets{flex-wrap:wrap;overflow:visible;gap:8px;padding-right:2px;-webkit-mask-image:none !important;mask-image:none !important}
   .tpl-strip,.chips,.quick-chips{padding-right:2px;-webkit-mask-image:none !important;mask-image:none !important}
   .preset{width:calc(33.333% - 6px);min-width:0}
@@ -1054,6 +1075,10 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
 .kp-body input:focus{outline:none;border-color:var(--edge);box-shadow:0 0 0 3px var(--mint-soft)}
 .kp-note{margin:7px 0 0;font-size:10px;color:var(--ink3);line-height:1.45}
 .kp-note b{color:var(--mint);font-weight:800}
+/* v3.2.5 · 비어 있을 때의 안내 (테스트 문구 없음 — 기본값은 빈 문자열) */
+.kp-empty{margin:7px 0 0;padding:7px 9px;border-radius:8px;background:var(--paper3);font-size:10.5px;font-weight:700;color:var(--ink3);line-height:1.45}
+.kp-empty b{color:var(--ink2);font-weight:800}
+.kp-empty[hidden]{display:none !important}
 
 /* ---- 홈 화면 설치 안내 (PWA) ---- */
 #installBar{
@@ -1079,7 +1104,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   <div class="brand">
     <div class="logo" aria-hidden="true">📣</div>
     <div class="brand-txt">
-      <div class="brand-name">SNS부스트<i>v3.2.4</i></div>
+      <div class="brand-name">SNS부스트<i>v3.2.5</i></div>
       <span class="brand-sub">사장님 원터치 SNS 스튜디오</span>
     </div>
   </div>
@@ -1125,7 +1150,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
             </div>
             <div class="samples" id="sampleRow"></div>
             <p class="media-note" id="mediaNote">JPG · PNG · WebP · 사진은 여러 장(캐러셀)</p>
-            <p class="media-note" id="mediaNoteVideo">동영상 업로드는 준비 중이에요</p>
+            <p class="media-note" id="mediaNoteVideo">동영상 업로드는 준비 중이에요 · <b>웹앱 용량·변환 지원 준비 중</b></p>
             <div class="vision-note" id="visionNote" hidden></div>
           </div>
         </div>
@@ -1164,6 +1189,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
             </button>
             <div class="kp-body" id="kpBody" hidden>
               <input id="keyPhrases" type="text" maxlength="120" placeholder="주차 2시간 무료, 예약은 프로필 링크" autocomplete="off" aria-label="핵심 키워드, 꼭 넣을 문장">
+              <p class="kp-empty" id="kpEmpty">아직 넣은 문장이 없어요 — <b>비워 두면 원고에 넣지 않아요</b></p>
               <p class="kp-note">쉼표로 구분 · 스레드·인스타·플레이스·블로그·이벤트 <b>다섯 채널 모두</b>에 넣어요</p>
             </div>
           </div>
@@ -1458,6 +1484,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
             </button>
             <div class="kp-body" id="kpBodyS" hidden>
               <input id="keyPhrasesS" type="text" maxlength="120" placeholder="주차 2시간 무료, 예약은 프로필 링크" autocomplete="off" aria-label="핵심 키워드, 꼭 넣을 문장">
+              <p class="kp-empty" id="kpEmptyS">아직 넣은 문장이 없어요 — <b>비워 두면 원고에 넣지 않아요</b></p>
               <p class="kp-note">스튜디오 메모 칸과 같은 값이에요 · 다섯 채널 본문 모두에 들어갑니다</p>
             </div>
           </div>
@@ -1658,7 +1685,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
     <div class="sec"><span class="num">H</span><h2>이 앱에 대해</h2></div>
     <button class="help-link" id="helpOpen2" type="button">📖 설치·사용 설명서 열기<span>1분이면 끝나요</span></button>
     <div class="note">
-      <b>SNS부스트 v3.2.4</b><br>
+      <b>SNS부스트 v3.2.5</b><br>
       사진 한 장과 한 줄 메모로 카드뉴스와 다섯 채널 원고를 만들어 드립니다. Gemini 사진 인식 AI · 로고 워터마크 · SNS 자동연동 구조까지 담았습니다.
     </div>
     <div class="note">
@@ -1669,7 +1696,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       <b>실제 발행은 계정을 연결하면 바로</b><br>
       설정 → <b>SNS 자동연동</b>에서 Threads · Instagram을 연결하면 결과 화면의 <b>OK 바로 발행</b>과 오토파일럿 예약이 실제 게시로 이어져요. 연결하지 않으면 지금처럼 흐름만 보여 드리고, <b>바로 공유</b>로 카드와 문구를 넘길 수 있어요. 네이버 플레이스·블로그는 정해진 서식으로 복사해 붙여넣으면 됩니다.
     </div>
-    <p class="cta-note" style="margin:14px 0 6px">SNS부스트 v3.2.4 · 사장님의 30초 홍보 담당</p>
+    <p class="cta-note" style="margin:14px 0 6px">SNS부스트 v3.2.5 · 사장님의 30초 홍보 담당</p>
   </div>
 </main>
 
@@ -1878,7 +1905,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   <div class="sheet-card">
     <div class="help-head">
       <div>
-        <span class="soft-badge">SNS부스트 v3.2.4</span>
+        <span class="soft-badge">SNS부스트 v3.2.5</span>
         <h3 id="helpTitle">설치하고 바로 쓰는 방법</h3>
       </div>
       <button class="sheet-x" id="helpClose" type="button" aria-label="둘기">×</button>
@@ -5820,7 +5847,10 @@ function slotLabel(t) {
 }
 function slotTimes(industry) {
   var now = new Date();
-  var weekend = now.getDay() === 0 || now.getDay() === 6;
+  return slotTimesFor(industry, now);
+}
+function slotTimesFor(industry, d) {
+  var weekend = d.getDay() === 0 || d.getDay() === 6;
   var s = SLOTS[industry] || SLOTS['기타'];
   return weekend ? s.weekend : s.weekday;
 }
@@ -6497,6 +6527,13 @@ function renderSns() {
       el.appendChild(ico);
       el.appendChild(txt);
       el.appendChild(acts);
+      /* v3.2.5 · 서버 주소가 없어 버튼이 꺼져 있을 때 그 아래 1줄 안내 */
+      if (!acct && !base) {
+        var hint = document.createElement('p');
+        hint.className = 'oauth-hint';
+        hint.textContent = '서버 주소 저장 후 연결할 수 있어요 · 아래 서버 설정 확인';
+        el.appendChild(hint);
+      }
       list.appendChild(el);
     });
   }
@@ -6980,7 +7017,7 @@ function autoFillWeek() {
     var entry = addSchedule({
       date: key, time: pad2(hh) + ':' + pad2(mm),
       platform: 'threads · instagram',
-      text: baseText.split('\n')[0], tags: '', status: 'queued', source: 'auto',
+      text: scheduleTitle(added), tags: '', status: 'queued', source: 'auto',
       template: S.auto.tpl
     });
     made.push({ entry: entry, at: slot.getTime() });
@@ -7159,7 +7196,8 @@ function renderCalendar() {
   if (!inRange.length) {
     var e = document.createElement('div');
     e.className = 'cal-empty';
-    e.innerHTML = '아직 예약이 없어요.<br><b>이번 주 자동 채우기</b>를 누르면 추천 시간대로 채워 드려요.';
+    e.innerHTML = '아직 예약이 없어요.<br><b>' + (S.calRange === 'month' ? '이번 달 자동 채우기' : '이번 주 자동 채우기') +
+      '</b>를 누르면 추천 시간대로 채워 드려요.';
     list.appendChild(e);
     return;
   }
@@ -7181,7 +7219,10 @@ function renderCalendar() {
     acts.className = 'acts';
     if (s.status !== 'published' && !s.serverId) {
       var pub = document.createElement('button');
-      pub.type = 'button'; pub.className = 'btn tiny edge'; pub.textContent = '발행';
+      pub.type = 'button'; pub.className = 'btn tiny edge';
+      /* 연동 전(시연)에는 '시연 발행', 계정을 연결한 뒤에만 '발행' */
+      pub.textContent = snsReady() ? '발행' : '시연 발행';
+      pub.setAttribute('aria-label', snsReady() ? '지금 발행' : '시연 발행 (실제 게시 아님)');
       pub.addEventListener('click', function () { markPublished(s.id); });
       acts.appendChild(pub);
     }
@@ -7238,9 +7279,45 @@ function confirmDay() {
   var d = parseYmd(S.dayPick);
   toast((d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + slotLabel(S.daySlot) + '에 예약했어요');
 }
+/* ---------- v3.2.5 · 자동 채우기 문구: 업종 + 오늘의 한 줄 메모 기반 ---------- */
+function memoHeadline() {
+  var memo = '';
+  var el = $('#memo');
+  if (el && el.value) memo = el.value;
+  if (!memo && S.history && S.history[0] && S.history[0].memo) memo = S.history[0].memo;
+  memo = String(memo || '').replace(/\s+/g, ' ').trim();
+  if (!memo) return '';
+  var first = memo.split(/[.!?。！？\n]/)[0].trim();
+  first = first.replace(/^(?:오늘|내일|모레|이번\s*주말|이번\s*주|이번\s*달)\s*/, '');
+  /* 앞머리의 '오후 2시부터 5시까지' 같은 시간 표현은 일정 제목에서 덜어 낸다 */
+  first = first.replace(/^(?:오전|오후|아침|점심|저녁|밤|새벽)?\s*\d{1,2}\s*(?:시|:\d{2})?\s*(?:부터|~|-)\s*\d{1,2}\s*(?:시|:\d{2})?\s*(?:까지|전까지)?\s*[,·]?\s*/, '');
+  first = first.replace(/^(?:오전|오후|아침|점심|저녁|밤|새벽)?\s*\d{1,2}\s*(?:시|:\d{2})\s*(?:부터|까지|전까지)?\s*[,·]?\s*/, '');
+  first = first.replace(/^부터\s*/, '');
+  if (first.length > 34) first = first.slice(0, 33).trim() + '…';
+  return first;
+}
+function scheduleTitles() {
+  var ind = (S.industry && S.industry !== '기타') ? S.industry : (S.store || '가게');
+  var meta = industryMeta(S.industry);
+  var menu = String(S.signature || (meta && meta.menu_default) || '오늘의 소식').replace(/^오늘의\s*/, '').trim();
+  var list = [];
+  var memo = memoHeadline();
+  if (memo) {
+    list.push(ind + ' · ' + memo);
+    list.push(memo);
+  }
+  list.push(ind + ' · ' + menu + ' 소식');
+  list.push(ind + ' · 예약·방문 안내');
+  list.push(ind + ' · 주말 준비 소식');
+  return list;
+}
+function scheduleTitle(idx) {
+  var list = scheduleTitles();
+  return list[(idx || 0) % list.length];
+}
 function autofillWeek() {
   var existing = loadIndex(K.schPrefix, K.schIndex);
-  var times = slotTimes(S.industry);
+  var month = S.calRange === 'month';
   var baseText = (S.result && S.result.variants.threads) || (S.history[0] && S.history[0].variants && S.history[0].variants.threads) || '';
   if (!baseText) {
     toast('먼저 카드와 원고를 한 번 만들어 주세요');
@@ -7249,21 +7326,54 @@ function autofillWeek() {
   }
   var added = 0;
   var today = new Date();
-  for (var i = 0; i < 7 && added < 5; i++) {
-    var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+  var nowMin = today.getHours() * 60 + today.getMinutes();
+  var days = [];
+  if (month) {
+    /* 이번 달: 오늘이 속한 달의 남은 날짜 (다른 달을 보고 있으면 그 달) */
+    var y = S.calYear, m = S.calMonth;
+    var last = new Date(y, m + 1, 0).getDate();
+    var from = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    for (var dd = 1; dd <= last; dd++) {
+      var cur = new Date(y, m, dd);
+      if (cur < from) continue;
+      days.push(cur);
+    }
+  } else {
+    /* 이번 주: 오늘부터 이번 주 일요일까지 (화면의 주간 범위와 일치) */
+    var end = mondayOf(today); end.setDate(end.getDate() + 6);
+    for (var i = 0; i < 7; i++) {
+      var wd = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+      if (wd > end) break;
+      days.push(wd);
+    }
+  }
+  for (var k = 0; k < days.length && added < (month ? 14 : 5); k++) {
+    var d = days[k];
     var key = ymd(d);
     if (existing.some(function (s) { return s.date === key; })) continue;
-    var t = times[added % times.length];
-    if (i === 0) {
-      var nowMin = today.getHours() * 60 + today.getMinutes();
-      var tm = parseInt(t.split(':')[0], 10) * 60 + parseInt(t.split(':')[1], 10);
-      if (tm <= nowMin + 30) continue;
+    /* 달 채우기는 하루걸러(월·수·금) 편성 — 매일 같은 글이 반복되지 않게 */
+    if (month && (d.getDay() === 0 || d.getDay() === 2 || d.getDay() === 4 || d.getDay() === 6)) continue;
+    var times = slotTimesFor(S.industry, d);
+    var t;
+    if (ymd(d) === ymd(today)) {
+      /* 오늘은 아직 안 지난 추천 시간대만 */
+      var open = times.filter(function (x) {
+        return parseInt(x.split(':')[0], 10) * 60 + parseInt(x.split(':')[1] || '0', 10) > nowMin + 30;
+      });
+      if (!open.length) continue;
+      t = open[0];
+    } else {
+      t = times[added % times.length];
     }
-    addSchedule({ date: key, time: t, platform: 'threads · instagram', text: baseText.split('\n')[0], tags: '', status: 'queued', source: 'auto' });
+    addSchedule({
+      date: key, time: t, platform: 'threads · instagram',
+      text: scheduleTitle(added), tags: '', status: 'queued', source: 'auto'
+    });
     added += 1;
   }
   renderCalendar();
-  toast(added ? added + '건을 추천 시간대로 채웠어요' : '이번 주는 이미 채워져 있어요');
+  toast(added ? (month ? '이번 달 ' : '이번 주 ') + added + '건을 추천 시간대로 채웠어요'
+    : (month ? '이번 달은 이미 채워져 있어요' : '이번 주는 이미 채워져 있어요'));
 }
 
 /* ------------------------------------------------------------------ 대화 */
@@ -7398,7 +7508,49 @@ function renderChat() {
     wrap.appendChild(meta);
     log.appendChild(wrap);
   });
+  /* v3.2.5 · 첫 질문 전까지 예시 질문 카드를 깔아 중앙 여백을 채운다 */
+  if (!S.chat.some(function (m) { return m.role === 'user'; })) log.appendChild(chatSuggestBlock());
   log.scrollTop = log.scrollHeight;
+}
+function chatSuggestionList() {
+  var key = (S.industry && EXAMPLE_MEMO[S.industry]) ? S.industry : '기타';
+  var meta = industryMeta(S.industry);
+  var menu = String(S.signature || (meta && meta.menu_default) || '대표 메뉴').replace(/^오늘의\s*/, '').trim();
+  return [
+    { icon: '📣', label: '오늘 소식', text: EXAMPLE_MEMO[key] },
+    { icon: '🎁', label: '주말 이벤트', text: '이번 주말 방문 손님께 ' + menu + ' 작은 서비스 드려요' },
+    { icon: '🌧️', label: '날씨 메뉴', text: '비 오는 날 어울리는 ' + menu + ' 추천 글 써줘' },
+    { icon: '💌', label: '단골 감사', text: '늘 찾아주시는 단골 손님께 고마운 인사 글 써줘' }
+  ];
+}
+function chatSuggestBlock() {
+  var wrap = document.createElement('div');
+  wrap.className = 'chat-suggest';
+  var lead = document.createElement('p');
+  lead.className = 'cs-lead';
+  lead.textContent = '이렇게 바로 눌러 보세요 — 누르면 그대로 보내요';
+  wrap.appendChild(lead);
+  var grid = document.createElement('div');
+  grid.className = 'cs-grid';
+  chatSuggestionList().forEach(function (s) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cs-item';
+    var t = document.createElement('b');
+    var em = document.createElement('em'); em.textContent = s.icon;
+    t.appendChild(em);
+    t.appendChild(document.createTextNode(s.label));
+    var d = document.createElement('span'); d.textContent = s.text;
+    b.appendChild(t); b.appendChild(d);
+    b.addEventListener('click', function () {
+      if (S.chatBusy) return;
+      var inp = $('#chatInput'); if (inp) inp.value = s.text;
+      sendChat(s.text);
+    });
+    grid.appendChild(b);
+  });
+  wrap.appendChild(grid);
+  return wrap;
 }
 function greeting() {
   if (S.chat.length) return;
@@ -8151,6 +8303,12 @@ function paintRange() {
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
+  var fill = $('#calAutofill');
+  if (fill) {
+    var want = S.calRange === 'month' ? '⚡ 이번 달 자동 채우기' : '⚡ 이번 주 자동 채우기';
+    if (fill.textContent.trim() !== want) fill.textContent = want;
+    fill.setAttribute('aria-label', S.calRange === 'month' ? '이번 달 예약 자동 채우기' : '이번 주 예약 자동 채우기');
+  }
 }
 function paintGemini() {
   var el = $('#geminiState');
@@ -8715,6 +8873,8 @@ function paintKeyPhrases() {
     var card = $(p.card), txt = $(p.txt), inp = $(p.input), ed = $(p.edit);
     if (card) card.classList.toggle('has', kp.length > 0);
     if (inp && document.activeElement !== inp) inp.value = v;
+    var empty = $(p.input === '#keyPhrases' ? '#kpEmpty' : '#kpEmptyS');
+    if (empty) empty.hidden = kp.length > 0;
     if (txt) {
       if (kp.length) txt.textContent = kp.join(' · ');
       else txt.innerHTML = '핵심 키워드 · 꼭 넣을 문장 <i>선택</i>';
