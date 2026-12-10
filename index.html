@@ -8373,7 +8373,7 @@ function testGeminiKey() {
     })
     .catch(function (err) {
       var c = err && err.code;
-      if (c === 'key') setGeminiState('err', '<b>키가 올바르지 않아요</b> · 값을 다시 확인해 주세요');
+      if (c === 'key') setGeminiState('err', '<b>키가 올바르지 않아요</b> · 값을 다시 확인해 주세요. 예전 <code>AIza…</code> 키로 계속 막히면 AI Studio에서 새 <code>AQ.…</code> 키를 만들어 넣어 보세요');
       else if (c === 'quota') setGeminiState('warn', '<b>무료 한도를 넘었어요</b> · 잠시 후 다시 시도해 주세요');
       else if (c === 'network' || c === 'timeout') setGeminiState('warn', '<b>AI 서버에 닿지 못했어요</b> · 인터넷 연결을 확인해 주세요. 앱 안 화면에서 막히면 브라우저(설치한 웹앱)에서 시도해 보세요.');
       else setGeminiState('warn', '<b>응답을 받지 못했어요</b> · 잠시 뒤 다시 시도해 주세요');
