@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SNS부스트 서버 테스트</title>
+<style>
+  body{margin:0;padding:24px;background:#14110f;color:#f4efe9;font:14px/1.5 -apple-system,"Malgun Gothic",sans-serif}
+  h1{font-size:18px;margin:0 0 6px}
+  p{margin:0 0 16px;color:#b8ada4;font-size:13px}
+  pre{background:#1e1a17;border:1px solid #3a322b;border-radius:12px;padding:16px;white-space:pre-wrap;word-break:break-word}
+  .ok{color:#7ee0a2}.fail{color:#ff8f8f}
+  b.done{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:999px;background:#2c4c3a;color:#bdf5cf}
+</style>
+</head>
+<body>
+<h1>SNS부스트 자동발행 서버 — 테스트</h1>
+<p>Node 없이 브라우저에서 <code>test/worker.test.mjs</code> 를 그대로 돌립니다. Meta API는 모두 가짜 응답(mock)이라 실제 게시글은 올라가지 않아요.</p>
+<div id="sum"></div>
+<pre id="log">테스트를 시작합니다…</pre>
+
+<script type="text/plain" id="shim">
+const __tests = [];
+let __before = null;
+let __after = null;
+function test(name, fn) { __tests.push({ name, fn }); }
+test.before = (fn) => { __before = fn; };
+test.after = (fn) => { __after = fn; };
+const __fail = (msg) => { throw new Error(msg); };
+const assert = {
+  equal(a, b, m) { if (a != b) __fail((m ? m + ': ' : '') + 'expected ' + JSON.stringify(b) + ' but got ' + JSON.stringify(a)); },
+  notEqual(a, b, m) { if (a == b) __fail((m ? m + ': ' : '') + 'expected values to differ, both ' + JSON.stringify(a)); },
+  deepEqual(a, b, m) { if (JSON.stringify(a) !== JSON.stringify(b)) __fail((m ? m + ': ' : '') + 'deepEqual failed\n' + JSON.stringify(a) + '\n!==\n' + JSON.stringify(b)); },
+  ok(v, m) { if (!v) __fail((m ? m + ': ' : '') + 'expected truthy, got ' + JSON.stringify(v)); },
+  match(value, re, m) { if (!re.test(String(value))) __fail((m ? m + ': ' : '') + JSON.stringify(String(value)) + ' does not match ' + re); },
+};
+const __w = await import(new URL('../src/worker.js', window.location.href).href);
+const workerFetch = __w.fetch;
+const workerScheduled = __w.scheduled;
+const safeReturnUrl = __w.safeReturnUrl;
+const clampText = __w.clampText;
+const normalizeTargets = __w.normalizeTargets;
+const publicAccounts = __w.publicAccounts;
+const __setSleepForTests = __w.__setSleepForTests;
+</script>
+
+<script type="module">
+const out = document.getElementById('log');
+const lines = [];
+const write = (html) => { lines.push(html); out.innerHTML = lines.join('\n'); };
+
+try {
+  const src = await (await fetch('./worker.test.mjs', { cache: 'no-store' })).text();
+  const body = src.replace(/^import[\s\S]*?from\s+'[^']+';\s*$/gm, '');
+  const shim = document.getElementById('shim').textContent;
+  const runner = `
+;(async () => {
+  const results = [];
+  try { if (__before) await __before(); } catch (e) { results.push({ name: 'before', ok: false, error: String(e && e.message || e) }); }
+  for (const t of __tests) {
+    try { await t.fn(); results.push({ name: t.name, ok: true }); }
+    catch (e) { results.push({ name: t.name, ok: false, error: String(e && e.stack || e) }); }
+  }
+  try { if (__after) await __after(); } catch (e) {}
+  window.__testResults = results;
+})();
+`;
+  const blob = new Blob([shim + '\n' + body + runner], { type: 'text/javascript' });
+  await import(URL.createObjectURL(blob));
+  while (!window.__testResults) await new Promise((r) => setTimeout(r, 50));
+
+  let pass = 0;
+  for (const item of window.__testResults) {
+    if (item.ok) { pass++; write('<span class="ok">ok   ' + item.name + '</span>'); }
+    else { write('<span class="fail">FAIL ' + item.name + '\n     ' + String(item.error).split('\n')[0] + '</span>'); }
+  }
+  const total = window.__testResults.length;
+  document.getElementById('sum').innerHTML =
+    '<b class="done">' + pass + ' / ' + total + ' passed</b>';
+} catch (err) {
+  write('<span class="fail">실행 오류: ' + String(err && err.stack || err) + '</span>');
+}
+</script>
+</body>
+</html>

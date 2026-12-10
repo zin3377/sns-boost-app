@@ -1,0 +1,43 @@
+#:schema node_modules/wrangler/config-schema.json
+# SNS부스트 자동발행 서버 — Cloudflare Workers 설정
+#
+#  1) KV 네임스페이스 만들고 아래 id 채우기
+#       npx wrangler kv namespace create SB
+#  2) Meta 앱 키는 코드가 아니라 secret 으로 넣기
+#       npx wrangler secret put THREADS_APP_ID
+#       npx wrangler secret put THREADS_APP_SECRET
+#       npx wrangler secret put IG_APP_ID
+#       npx wrangler secret put IG_APP_SECRET
+#  3) 배포
+#       npx wrangler deploy
+#
+# 대시보드(Workers & Pages → Create → Worker)에서 붙여넣기로 배포할 때는
+# Settings → Variables and Secrets 에 같은 이름으로 넣고, KV·Cron 도 화면에서 연결합니다.
+
+name = "snsboost-api"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# 웹앱 주소(콤마로 여러 개). 이 주소들만 서버를 부를 수 있습니다(CORS).
+[vars]
+APP_ORIGIN = "https://zin3377.github.io,http://localhost:5173"
+# 비워 두면 요청이 들어온 주소를 그대로 씁니다(workers.dev 주소).
+# Meta 앱의 OAuth 리디렉션 URI와 반드시 같아야 하므로 보통 비워 두면 됩니다.
+PUBLIC_BASE_URL = ""
+
+[[kv_namespaces]]
+binding = "SB"
+id = "PUT_YOUR_KV_NAMESPACE_ID_HERE"
+
+# 예약 발행 — 1분마다 깨어나 시각이 된 예약만 발행합니다(무료 플랜 가능).
+[triggers]
+crons = ["* * * * *"]
+
+# 선택: 이미지 저장을 KV 대신 R2로 (무료 한도가 넉넉합니다)
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "snsboost-media"
+
+[observability]
+enabled = true

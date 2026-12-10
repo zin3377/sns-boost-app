@@ -1,0 +1,20 @@
+{
+  "name": "snsboost-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SNS부스트 자동발행 서버 — Threads · Instagram OAuth 연결과 예약 발행 (Cloudflare Worker)",
+  "type": "module",
+  "main": "src/worker.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "test": "node --test test/worker.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBF4E6" id="themeColorMeta">
-<title>SNS부스트 v3.1</title>
+<title>SNS부스트 v3.2</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png" sizes="192x192">
@@ -114,6 +114,8 @@ b,strong{font-weight:700}
   border-radius:999px;padding:5px 9px;white-space:nowrap;
 }
 .demo-pill i{width:5px;height:5px;border-radius:50%;background:currentColor;display:block}
+.demo-pill b{font-weight:700}
+.demo-pill.live{color:var(--mint);background:var(--mint-soft);border-color:rgba(14,158,116,.45)}
 .themes{display:flex;align-items:center;gap:5px;padding:3px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper2)}
 .themes button{display:grid;place-items:center;width:24px;height:24px;border-radius:50%}
 .themes button i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--line);display:block;transition:transform .15s}
@@ -684,7 +686,7 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
 .tabbar button.on .dot{width:12px}
 
 /* =========================================================================
-   v3.1 · Gemini AI 엔진 · 로고 워터마크 · 설명서
+   v3.2 · SNS 자동연동(Threads · Instagram) · Gemini AI 엔진 · 로고 워터마크 · 설명서
    ========================================================================= */
 .help-btn{
   flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);
@@ -727,6 +729,37 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
 .privacy-note{display:flex;gap:7px;margin:9px 0 0;font-size:10.8px;line-height:1.55;color:var(--ink3)}
 .privacy-note em{font-style:normal;flex:0 0 auto}
 .privacy-note b{color:var(--ink2)}
+
+/* ---------- SNS 자동연동 (Threads · Instagram) ---------- */
+.oauth-list{display:flex;flex-direction:column;gap:8px;margin-top:9px}
+.oauth-row{display:flex;align-items:center;gap:10px;padding:10px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper2)}
+.oauth-row.on{border-color:var(--mint);background:var(--mint-soft)}
+.oauth-ico{flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:14px;font-weight:900;background:var(--paper3);color:var(--ink);border:1.5px solid var(--line)}
+.oauth-row[data-p="instagram"] .oauth-ico{background:linear-gradient(140deg,#FEDA75,#D62976 58%,#4F5BD5);border-color:transparent;color:#fff}
+.oauth-txt{flex:1;min-width:0}
+.oauth-txt b{display:block;font-size:13px;font-weight:800;letter-spacing:-.01em}
+.oauth-txt span{display:block;margin-top:1px;font-size:11px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oauth-row.on .oauth-txt span{color:var(--mint)}
+.oauth-act{display:flex;gap:5px;flex:0 0 auto}
+.link-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px}
+.link-head h4{margin:0;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.srv-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:var(--paper3);color:var(--ink3);font-size:10.5px;font-weight:800;white-space:nowrap}
+.srv-badge.ok{background:var(--mint-soft);color:var(--mint)}
+.srv-badge.warn{background:var(--amber-soft);color:var(--amber-ink)}
+.srv-badge.err{background:var(--red-soft);color:var(--red)}
+.sns-note{display:flex;gap:7px;margin:2px 0 0;padding:10px 11px;border-radius:11px;background:var(--mint-soft);font-size:11px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+.sns-note em{font-style:normal;flex:0 0 auto}
+.sns-note b{color:var(--ink)}
+.posted .ch-list{display:grid;gap:6px;margin:11px 0 0}
+.ch-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:var(--paper2);border:1px solid var(--line);font-size:11.5px;line-height:1.4;word-break:keep-all}
+.ch-row.ok{border-color:var(--mint);background:#fff}
+.ch-row.err{border-color:var(--red);background:var(--red-soft)}
+.ch-row .ico{font-weight:900;flex:0 0 auto;font-size:12px}
+.ch-row b{font-weight:800}
+.ch-row span{color:var(--ink3)}
+.ch-row a{margin-left:auto;font-weight:800;color:var(--mint);text-decoration:none;white-space:nowrap}
+.token-grid{display:grid;gap:7px;margin-top:4px}
+.token-grid .field{margin:0}
 details.guide{margin-top:11px;border-top:1px dashed var(--line);padding-top:10px}
 details.guide summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--ink2);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
 details.guide summary::-webkit-details-marker{display:none}
@@ -789,8 +822,8 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
 }
 .help-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .help-head .soft-badge{margin-bottom:2px}
-.help-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--paper3);border-radius:999px;padding:3px;margin:12px 0 4px}
-.help-tabs button{padding:8px 3px;border-radius:999px;font-size:11.5px;font-weight:800;color:var(--ink3);white-space:nowrap}
+.help-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--paper3);border-radius:999px;padding:3px;margin:12px 0 4px}
+.help-tabs button{padding:8px 2px;border-radius:999px;font-size:11px;font-weight:800;color:var(--ink3);white-space:nowrap}
 .help-tabs button.on{background:var(--paper2);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .help-pane{display:none}
 .help-pane.on{display:block}
@@ -904,13 +937,13 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   <div class="brand">
     <div class="logo" aria-hidden="true">📣</div>
     <div class="brand-txt">
-      <div class="brand-name">SNS부스트<i>v3.1</i></div>
+      <div class="brand-name">SNS부스트<i>v3.2</i></div>
       <span class="brand-sub">사장님 원터치 SNS 스튜디오</span>
     </div>
   </div>
   <div class="top-right">
     <button class="help-btn" id="helpBtn" type="button" aria-label="설치·사용 설명서 열기" title="설치·사용 설명서">?</button>
-    <span class="demo-pill"><i></i>시연 모드</span>
+    <span class="demo-pill" id="demoPill"><i></i><b id="demoPillText">시연 모드</b></span>
     <div class="themes" id="themeBar" role="group" aria-label="색감 테마">
       <button type="button" data-theme="dark" aria-pressed="false" aria-label="다크 테마" title="다크"><i></i></button>
       <button type="button" data-theme="white" aria-pressed="false" aria-label="화이트 테마" title="화이트"><i></i></button>
@@ -1141,7 +1174,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
               <button class="switch" id="repeatSw" type="button" role="switch" aria-checked="false" aria-label="매주 반복"></button>
             </div>
             <button class="cta mint" id="publishBtn" type="button">OK 바로 발행</button>
-            <p class="cta-note">시연 모드예요. 실제 게시 대신 발행 흐름을 보여드려요.</p>
+            <p class="cta-note" id="pubNote">계정을 연결하면 지금 바로 실제로 발행돼요. 연결 전에는 발행 흐름만 보여 드려요.</p>
           </div>
 
           <div class="posted" id="posted" hidden>
@@ -1154,6 +1187,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
               <dt>반복</dt><dd id="postedRepeat">1회</dd>
               <dt>알림</dt><dd id="postedAlarm">발행 30분 전 알림</dd>
             </dl>
+            <div class="ch-list" id="postedResults" hidden></div>
             <div class="after">
               <a class="btn solid" id="postedSave" download="sns-boost-card.jpg" href="#">카드 저장</a>
               <button class="btn ghost" type="button" id="postedAgain">다시 발행</button>
@@ -1381,8 +1415,52 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
           <div><b id="autoNext">다음 발행 · 금요일 오전 8시 30분</b><span id="autoNextSub">클래식 다크 · 사진 1장</span></div>
         </div>
         <button class="btn solid" id="autoFill" type="button" style="width:100%;margin-top:10px">오토파일럿으로 이번 주 채우기</button>
-        <p class="tag-note">시연 모드예요. 실제 발행 대신 캘린더에 예약으로 채워 드려요.</p>
+        <p class="tag-note">계정을 연결하면 서버가 그 시각에 실제로 발행하고, 연결 전에는 캘린더에 예약만 채워요.</p>
       </div>
+    </div>
+
+    <div class="sec"><span class="num">G</span><h2>SNS 자동연동</h2><span class="hint">Threads · Instagram</span></div>
+    <div class="panel" id="snsPanel">
+      <div class="ai-head">
+        <span class="ai-mark" aria-hidden="true">🔗</span>
+        <div>
+          <b>계정을 연결하면 실제로 발행돼요</b>
+          <span>예약한 시간에 앱을 꺼 두어도 서버가 대신 올려요</span>
+        </div>
+      </div>
+
+      <p class="sns-note" id="snsPrivacyNote"><em>🔒</em><span><b>아이디·비밀번호는 저장되지 않아요.</b> 인스타그램·스레드 <b>공식 로그인 창(Meta OAuth)</b>에서 직접 로그인하기 때문에, 아이디·비밀번호는 이 앱도 서버도 운영자도 볼 수 없어요. 연결되는 건 <b>게시 권한 토큰</b>뿐이고, <b>언제든 연결을 해제</b>할 수 있어요.</span></p>
+
+      <div class="link-head"><h4>1) 자동발행 서버</h4><span class="srv-badge" id="srvBadge">미연결</span></div>
+      <label class="field" for="srvUrl" style="margin-top:8px">
+        <span class="lbl">서버 주소 <span class="tiny">Cloudflare Worker 주소</span></span>
+        <input id="srvUrl" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://snsboost-api.내주소.workers.dev">
+      </label>
+      <div class="key-btns" style="grid-template-columns:1fr 1fr">
+        <button class="btn edge" id="srvTest" type="button">연결 테스트</button>
+        <button class="btn solid" id="srvSave" type="button">저장</button>
+      </div>
+      <p class="ai-state" id="srvState"><span class="dot2"></span><span id="srvStateText">서버 주소를 넣고 저장하면 계정 연결 버튼이 켜져요.</span></p>
+
+      <div class="link-head"><h4>2) 계정 연결</h4><span class="srv-badge" id="snsCount">0 / 2</span></div>
+      <div class="oauth-list" id="oauthList"></div>
+      <p class="privacy-note"><em>🛡️</em><span>연결은 Meta 공식 창에서 이뤄져요. 이 앱과 서버는 <b>아이디·비밀번호를 묻지도 저장하지도 않습니다.</b> 연결한 토큰은 60일마다 자동 갱신되고, <b>연결 해제</b>를 누르면 서버에서 바로 지워져요.</span></p>
+
+      <details class="guide" id="tokenGuide">
+        <summary>직접 토큰으로 바로 쓰기 (테스트·개인용)</summary>
+        <p class="tag-note" style="margin-top:8px">Meta 앱 심사 전에도 내 계정 토큰을 넣으면 실제 발행을 바로 쓸 수 있어요. 토큰은 이 기기에만 저장되고, 발행할 때만 서버로 전달됩니다.</p>
+        <div class="token-grid">
+          <label class="field" for="tkThreads"><span class="lbl">Threads 액세스 토큰</span><input id="tkThreads" type="password" autocomplete="off" spellcheck="false" placeholder="THQVJ…"></label>
+          <label class="field" for="tkThreadsId"><span class="lbl">Threads 사용자 ID</span><input id="tkThreadsId" type="text" autocomplete="off" inputmode="numeric" placeholder="17841400000000000"></label>
+          <label class="field" for="tkIg"><span class="lbl">Instagram 액세스 토큰</span><input id="tkIg" type="password" autocomplete="off" spellcheck="false" placeholder="IGQVJ…"></label>
+          <label class="field" for="tkIgId"><span class="lbl">Instagram 사용자 ID</span><input id="tkIgId" type="text" autocomplete="off" inputmode="numeric" placeholder="17841400000000000"></label>
+        </div>
+        <div class="key-btns" style="grid-template-columns:1fr 1fr 1fr">
+          <button class="btn edge" id="tkVerify" type="button">연결 확인</button>
+          <button class="btn solid" id="tkSave" type="button">저장</button>
+          <button class="btn ghost" id="tkClear" type="button">삭제</button>
+        </div>
+      </details>
     </div>
 
     <div class="cta-card" id="consultCard">
@@ -1400,21 +1478,21 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       <p class="cc-foot">이 앱은 계속 무료예요 · 상담은 편한 곳으로</p>
     </div>
 
-    <div class="sec"><span class="num">G</span><h2>이 앱에 대해</h2></div>
+    <div class="sec"><span class="num">H</span><h2>이 앱에 대해</h2></div>
     <button class="help-link" id="helpOpen2" type="button">📖 설치·사용 설명서 열기<span>1분이면 끝나요</span></button>
     <div class="note">
-      <b>SNS부스트 v3.1 데모</b><br>
-      v3.0 프로그램의 문구 엔진(6가지 문장 구조 · <span id="indCount">17</span>개 업종 · 30여 개 가게 사전 · 톤앤매너)과 카드뉴스 템플릿 10종, 다섯 채널 원고를 앱에서 그대로 만져볼 수 있게 옮겼어요. v3.1에서 <b>Gemini 사진 인식 AI</b>와 <b>로고·워터마크</b>를 더했습니다.
+      <b>SNS부스트 v3.2</b><br>
+      사진 한 장과 한 줄 메모로 카드뉴스와 다섯 채널 원고를 만들고, <b>Threads · Instagram 계정을 연결하면 예약한 시간에 실제로 발행</b>됩니다. Gemini 사진 인식 AI · 로고 워터마크 · 오토파일럿까지 한 앱에 담았어요.
     </div>
     <div class="note">
       <b>저장은 이 기기에</b><br>
       매장 정보·설정·사진첩·지난 글은 이 기기에 저장돼요. <b>Gemini 키를 넣고 AI로 만들 때만</b> 그 사진과 메모가 Google Gemini로 전송되고, 키를 비우면 사진은 기기 밖으로 나가지 않아요.
     </div>
     <div class="note">
-      <b>실제 발행은 v3.0 프로그램에서</b><br>
-      인스타그램·스레드 계정을 연결하면 예약 발행까지 자동으로 돌아가요. 네이버 플레이스·블로그는 정해진 서식으로 복사해 붙여넣으면 돼요. 이 화면은 그 흐름을 미리 보여주는 시연 모드예요.
+      <b>실제 발행은 계정을 연결하면 바로</b><br>
+      설정 → <b>SNS 자동연동</b>에서 Threads · Instagram을 연결하면 결과 화면의 <b>OK 바로 발행</b>과 오토파일럿 예약이 실제 게시로 이어져요. 연결하지 않으면 지금처럼 흐름만 보여 드리고, <b>바로 공유</b>로 카드와 문구를 넘길 수 있어요. 네이버 플레이스·블로그는 정해진 서식으로 복사해 붙여넣으면 됩니다.
     </div>
-    <p class="cta-note" style="margin:14px 0 6px">SNS부스트 v3.1 · 사장님의 30초 홍보 담당</p>
+    <p class="cta-note" style="margin:14px 0 6px">SNS부스트 v3.2 · 사장님의 30초 홍보 담당</p>
   </div>
 </main>
 
@@ -1511,7 +1589,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   <div class="sheet-card">
     <div class="help-head">
       <div>
-        <span class="soft-badge">SNS부스트 v3.1</span>
+        <span class="soft-badge">SNS부스트 v3.2</span>
         <h3 id="helpTitle">설치하고 바로 쓰는 방법</h3>
       </div>
       <button class="sheet-x" id="helpClose" type="button" aria-label="둘기">×</button>
@@ -1520,6 +1598,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       <button type="button" data-hp="install" class="on" role="tab" aria-selected="true">① 설치</button>
       <button type="button" data-hp="manual" role="tab" aria-selected="false">② 사용법</button>
       <button type="button" data-hp="ai" role="tab" aria-selected="false">③ AI 키</button>
+      <button type="button" data-hp="link" role="tab" aria-selected="false">④ 연결</button>
     </div>
 
     <div class="help-pane on" data-hp-pane="install">
@@ -1567,7 +1646,11 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       </div>
       <div class="help-step">
         <span class="hs-no">4</span>
-        <div><h4>저장 · 복사 · 발행</h4><p><b>바로 공유</b>를 누르면 문구가 복사되면서 카드 사진이 인스타·스레드·카톡 공유 창에 바로 떠요. 카드 저장·문구 복사는 따로도 할 수 있고, <b>OK 바로 발행</b>으로 예약까지 적어 둘 수 있어요. 상단 배지로 <b>Gemini AI 생성</b>인지 <b>기본 엔진 생성</b>인지 알 수 있어요.</p></div>
+        <div><h4>저장 · 복사 · 발행</h4><p><b>바로 공유</b>를 누르면 문구가 복사되면서 카드 사진이 인스타·스레드·카톡 공유 창에 바로 떠요. 카드 저장·문구 복사는 따로도 할 수 있고, <b>계정을 연결했다면 OK 바로 발행</b>이 실제 게시로 이어져요. 상단 배지로 <b>Gemini AI 생성</b>인지 <b>기본 엔진 생성</b>인지 알 수 있어요.</p></div>
+      </div>
+      <div class="help-card" id="helpPrivacyManual">
+        <h4>🔒 계정을 연결해도 아이디·비밀번호는 저장되지 않아요</h4>
+        <p>인스타그램·스레드 로그인은 Meta의 <b>공식 로그인 창(OAuth)</b>에서 직접 하고, 앱·서버에는 <b>게시 권한토큰</b>만 남아요. 아이디·비밀번호는 앱도 서버도 운영자도 볼 수 없고, <b>설정 → SNS 자동연동</b>에서 언제든 연결을 해제할 수 있어요.</p>
       </div>
       <span class="help-os">② 대화형 비서 · 짧은 단어만으로</span>
       <div class="help-card">
@@ -1616,6 +1699,39 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       <a class="help-link alt" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">무료 키 만들러 가기<span>↗</span></a>
     </div>
 
+    <div class="help-pane" data-hp-pane="link">
+      <p class="lead" style="margin:10px 0 0">인스타그램·스레드를 한 번만 연결하면, 예약한 시간에 앱이 꺼져 있어도 실제로 발행돼요.</p>
+      <span class="help-os">① 자동발행 서버</span>
+      <div class="help-step">
+        <span class="hs-no">1</span>
+        <div><h4>설정 → SNS 자동연동</h4><p>서버 주소(Cloudflare Worker)를 붙여넣고 <b>연결 테스트</b> → <b>저장</b>을 누르면 상태 배지가 <b>준비됨</b>으로 바뀝니다.</p></div>
+      </div>
+      <span class="help-os">② 계정 연결</span>
+      <div class="help-step">
+        <span class="hs-no">1</span>
+        <div><h4>Threads · Instagram 계정 연결 누르기</h4><p>Meta의 <b>공식 로그인 창</b>이 열립니다. 인스타그램(프로페셔널 계정)으로 로그인하고 <b>허용</b>을 누르면 앱으로 돌아와요.</p></div>
+      </div>
+      <div class="help-step">
+        <span class="hs-no">2</span>
+        <div><h4>연결 상태 확인</h4><p>아이디(@…)와 만료일이 보이고, 토큰은 <b>60일마다 자동 갱신</b>돼요. 다른 계정으로 바꿀 때는 <b>연결 해제</b> 후 다시 연결하세요.</p></div>
+      </div>
+
+      <div class="help-card" id="helpPrivacyCard">
+        <h4>🔒 아이디·비밀번호는 저장되지 않아요</h4>
+        <p>로그인은 인스타그램·스레드(Meta)의 <b>공식 로그인 창(OAuth)</b>에서 직접 하기 때문에, 아이디·비밀번호는 <b>이 앱도 서버도 운영자도 절대 볼 수 없어요.</b> 연결되는 것은 <b>게시 권한 토큰</b>뿐입니다. 설정에서 <b>언제든 연결을 해제</b>할 수 있고, 해제하면 서버의 토큰도 바로 지워져요.</p>
+      </div>
+
+      <span class="help-os">③ 발행</span>
+      <div class="help-card">
+        <h4>결과 화면 → OK 바로 발행</h4>
+        <p>계정이 연결돼 있으면 카드 이미지와 문구가 진짜로 올라가요. 오토파일럿으로 이번 주를 채우면 서버가 그 시각에 자동 발행합니다.</p>
+      </div>
+      <div class="help-card">
+        <h4>연결이 안 될 때</h4>
+        <p>서버 <b>연결 테스트</b>가 실패하면 주소를 확인해 주세요. 앱(미니앱) 화면 안에서는 외부 서버 접속이 막혀 있어요 — 그때는 Chrome에서 <b>zin3377.github.io/sns-boost-app</b>을 열어 연결하세요.</p>
+      </div>
+    </div>
+
     <div class="foot">
       <button type="button" class="btn solid" id="helpDone">확인</button>
     </div>
@@ -1650,7 +1766,7 @@ var K = {
   cardTemplate: 'sb3.cardTemplate', blogFmt: 'sb3.blogFmt',
   autoOn: 'sb3.autoOn', autoDays: 'sb3.autoDays', autoTime: 'sb3.autoTime',
   autoRotate: 'sb3.autoRotate', autoTpl: 'sb3.autoTpl',
-  logo: 'sb3.logo', wmPos: 'sb3.wmPos', wmOpacity: 'sb3.wmOpacity'
+  logo: 'sb3.logo', wmPos: 'sb3.wmPos', wmOpacity: 'sb3.wmOpacity', link: 'sb3.link'
 };
 function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
@@ -1704,9 +1820,10 @@ var S = {
   library: [], history: [], schedule: [],
   chat: [], chatPhoto: null, chatBusy: false,
   calMonth: new Date().getMonth(), calYear: new Date().getFullYear(), calRange: 'week',
-  dayPick: null, daySlot: null
+  dayPick: null, daySlot: null, link: null
 };
 FLAGS.forEach(function (f) { S.flags[f.id] = lsGet('sb2.flag.' + f.id, f.on ? '1' : '0') === '1'; });
+S.link = loadLink();
 if (LENGTHS[S.length] === undefined) S.length = 'long';
 if (S.theme !== 'dark' && S.theme !== 'white' && S.theme !== 'cream') {
   S.theme = 'cream';
@@ -5546,6 +5663,7 @@ function renderResult() {
   S.copy = applyCardOverride(cardCopy(S.result.analysis, p, $('#memo').value || ''));
   S.posted = false;
   S.blogPick = 0;
+  paintPublishNote();
   $('#posted').hidden = true;
 
   if (S.flags.card) {
@@ -5759,34 +5877,570 @@ function reuseHistory(id) {
   show('result');
   toast('지난 글을 새 문장으로 다시 썼어요');
 }
-function doPublish() {
-  if (!S.result) { toast('먼저 카드와 문구를 만들어 주세요'); return; }
+/* --------------------------------------------------- SNS 자동연동 (서버 · OAuth)
+   · 설정 탭에서 Threads · Instagram 계정을 Meta 공식 로그인(OAuth)으로 연결합니다.
+   · 아이디·비밀번호는 이 앱에 들어오지 않아요. 서버에는 게시 권한 토큰만 저장됩니다.
+   · 서버 주소는 대표님 계정의 Cloudflare Worker (server/ 폴더) 주소입니다. */
+function emptyLink() {
+  return {
+    server: '', session: '',
+    accounts: { threads: null, instagram: null },
+    tokens: { threads: { token: '', user: '', username: '' }, instagram: { token: '', user: '', username: '' } },
+    health: null
+  };
+}
+function loadLink() {
+  var out = emptyLink();
+  var raw = lsGet(K.link, '');
+  if (!raw) return out;
+  try {
+    var v = JSON.parse(raw);
+    if (!v || typeof v !== 'object') return out;
+    out.server = typeof v.server === 'string' ? v.server : '';
+    out.session = typeof v.session === 'string' ? v.session : '';
+    out.health = v.health && v.health.ok !== undefined ? v.health : null;
+    ['threads', 'instagram'].forEach(function (p) {
+      var a = v.accounts && v.accounts[p];
+      out.accounts[p] = a && a.connected ? a : null;
+      var t = v.tokens && v.tokens[p];
+      out.tokens[p] = {
+        token: (t && t.token) || '',
+        user: (t && t.user) || '',
+        username: (t && t.username) || ''
+      };
+    });
+  } catch (e) { return emptyLink(); }
+  return out;
+}
+function saveLink() { lsSet(K.link, JSON.stringify(S.link)); }
+function serverBase() { return String((S.link && S.link.server) || '').replace(/\/+$/, ''); }
+function hasSession() { return !!(S.link && S.link.session); }
+function accountOf(provider) {
+  var a = S.link.accounts && S.link.accounts[provider];
+  if (a && a.connected) {
+    return { provider: provider, source: 'oauth', username: a.username || '', user_id: a.user_id || '', expires_at: a.expires_at || null };
+  }
+  var t = S.link.tokens && S.link.tokens[provider];
+  if (t && t.token) {
+    return { provider: provider, source: 'token', username: t.username || '', user_id: t.user || '', expires_at: null };
+  }
+  return null;
+}
+function connectedChannels() {
+  return ['threads', 'instagram'].filter(function (p) { return !!accountOf(p); });
+}
+function snsReady() { return !!serverBase() && connectedChannels().length > 0; }
+function daysLeft(ts) {
+  if (!ts) return '';
+  var d = Math.round((ts - Date.now()) / 86400000);
+  return String(Math.max(0, d));
+}
+function tokenPayload(targets) {
+  var out = {};
+  if (hasSession()) return out;
+  (targets || []).forEach(function (p) {
+    var t = S.link.tokens[p];
+    if (t && t.token) out[p] = { access_token: t.token, user_id: t.user || '' };
+  });
+  return out;
+}
+function sessionHeaders() {
+  var h = { 'content-type': 'application/json' };
+  if (hasSession()) h.authorization = 'Bearer ' + S.link.session;
+  return h;
+}
+function apiErrorMessage(e) {
+  if (!e) return '알 수 없는 오류가 발생했어요';
+  if (e.code === 'server_off' || e.name === 'TypeError') {
+    return '서버에 닿지 않았어요 · 주소를 확인해 주세요';
+  }
+  return e.message || String(e);
+}
+async function sbApi(path, opts) {
+  opts = opts || {};
+  var base = serverBase();
+  if (!base) {
+    var noBase = new Error('자동발행 서버 주소를 먼저 저장해 주세요');
+    noBase.code = 'no_server';
+    throw noBase;
+  }
+  var res = null;
+  try {
+    res = await fetch(base + path, {
+      method: opts.method || 'GET',
+      headers: sessionHeaders(),
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    });
+  } catch (e) {
+    var off = new Error('서버에 닿지 않았어요');
+      off.code = 'server_off';
+    throw off;
+  }
+  var data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (!data) {
+    var bad = new Error('서버 응답을 읽지 못했어요 (' + res.status + ')');
+    bad.code = 'bad_response';
+    throw bad;
+  }
+  if (data.ok === false && data.error !== 'no_session') {
+    var err = new Error(data.message || '요청을 처리하지 못했어요');
+    err.code = data.error || 'error';
+    err.data = data;
+    throw err;
+  }
+  return data;
+}
+function linkRow(label, kind) {
+  var row = document.createElement('div');
+  row.className = 'oauth-row';
+  return row;
+}
+function renderSns() {
+  if (!$('#snsPanel')) return;
+  var url = $('#srvUrl');
+  if (url && document.activeElement !== url) url.value = S.link.server || '';
+
+  var base = serverBase();
+  var h = S.link.health;
+  var badge = $('#srvBadge'), state = $('#srvState'), text = $('#srvStateText');
+  badge.className = 'srv-badge';
+  if (!base) {
+    badge.textContent = '미연결';
+    state.className = 'ai-state';
+    text.innerHTML = '서버 주소를 넣고 저장하면 <b>계정 연결</b>이 켜져요.';
+  } else if (!h) {
+    badge.textContent = '확인 필요';
+    badge.classList.add('warn');
+    state.className = 'ai-state warn';
+    text.innerHTML = '<b>연결 테스트</b>를 눌러 서버가 살아 있는지 확인해 주세요.';
+  } else if (h.ok) {
+    var pv = h.providers || {};
+    badge.textContent = '준비됨';
+    badge.classList.add('ok');
+    state.className = 'ai-state ok';
+    text.innerHTML = '서버 연결됨 · Threads ' + (pv.threads ? '<b>키 준비</b>' : '키 미설정') +
+      ' · Instagram ' + (pv.instagram ? '<b>키 준비</b>' : '키 미설정');
+  } else {
+    badge.textContent = '점검 필요';
+    badge.classList.add('err');
+    state.className = 'ai-state err';
+    text.textContent = '서버가 응답하지 않았어요 · 주소를 확인해 주세요.';
+  }
+
+  var connected = connectedChannels().length;
+  var count = $('#snsCount');
+  if (count) {
+    count.textContent = connected + ' / 2';
+    count.className = 'srv-badge' + (connected ? ' ok' : '');
+  }
+
+  var list = $('#oauthList');
+  if (list) {
+    list.innerHTML = '';
+    [
+      { p: 'threads', name: 'Threads', ico: '@', hint: '글·카드 발행' },
+      { p: 'instagram', name: 'Instagram', ico: '◎', hint: '카드 이미지 발행' }
+    ].forEach(function (row) {
+      var acct = accountOf(row.p);
+      var el = document.createElement('div');
+      el.className = 'oauth-row' + (acct ? ' on' : '');
+      el.setAttribute('data-p', row.p);
+
+      var ico = document.createElement('span');
+      ico.className = 'oauth-ico';
+      ico.setAttribute('aria-hidden', 'true');
+      ico.textContent = row.ico;
+
+      var txt = document.createElement('div');
+      txt.className = 'oauth-txt';
+      var b = document.createElement('b');
+      b.textContent = row.name;
+      var sub = document.createElement('span');
+      if (acct && acct.source === 'oauth') {
+        sub.textContent = (acct.username ? '@' + acct.username : '연결됨') +
+          (acct.expires_at ? ' · ' + daysLeft(acct.expires_at) + '일 뒤 만료' : '');
+      } else if (acct) {
+        sub.textContent = (acct.username ? '@' + acct.username : '직접 토큰') + ' · 직접 토큰';
+      } else {
+        sub.textContent = base ? (row.hint + ' · 연결하기') : '서버 주소를 먼저 저장해 주세요';
+      }
+      txt.appendChild(b);
+      txt.appendChild(sub);
+
+      var acts = document.createElement('div');
+      acts.className = 'oauth-act';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn sm ' + (acct ? 'ghost' : 'edge');
+      btn.textContent = acct ? '연결 해제' : '계정 연결';
+      btn.id = acct ? ('unlink-' + row.p) : ('link-' + row.p);
+      if (!acct && !base) {
+        btn.disabled = true;
+        btn.style.opacity = '.5';
+      }
+      btn.addEventListener('click', function () {
+        if (acct) unlinkAccount(row.p);
+        else startLink(row.p);
+      });
+      acts.appendChild(btn);
+
+      el.appendChild(ico);
+      el.appendChild(txt);
+      el.appendChild(acts);
+      list.appendChild(el);
+    });
+  }
+
+  var tk = S.link.tokens;
+  var map = { tkThreads: tk.threads.token, tkThreadsId: tk.threads.user, tkIg: tk.instagram.token, tkIgId: tk.instagram.user };
+  Object.keys(map).forEach(function (id) {
+    var input = $('#' + id);
+    if (input && document.activeElement !== input && input.value !== map[id]) input.value = map[id] || '';
+  });
+
+  paintPublishNote();
+  paintModePill();
+}
+function paintModePill() {
+  var pill = $('#demoPill'), label = $('#demoPillText');
+  if (!pill || !label) return;
+  var live = snsReady();
+  pill.classList.toggle('live', live);
+  label.textContent = live ? '자동발행 ON' : '시연 모드';
+}
+function paintPublishNote() {
+  var note = $('#pubNote');
+  if (!note) return;
+  var chans = connectedChannels();
+  if (!snsReady()) {
+    note.textContent = '계정을 연결하면 지금 바로 실제로 발행돼요. 연결 전에는 발행 흐름만 보여 드려요.';
+    return;
+  }
+  var names = chans.map(function (p) { var a = accountOf(p); return (p === 'threads' ? 'Threads' : 'Instagram') + (a && a.username ? ' @' + a.username : ''); });
+  note.textContent = names.join(' · ') + ' 계정으로 실제 발행돼요';
+}
+async function srvTest() {
+  var base = serverBase();
+  if (!base) { toast('서버 주소를 먼저 넣어 주세요'); $('#srvUrl').focus(); return; }
+  var btn = $('#srvTest');
+  btn.disabled = true; btn.textContent = '확인 중…';
+  try {
+    var res = await fetch(base + '/health', { headers: { } });
+    var data = await res.json();
+    if (!data || data.ok !== true) throw new Error('서버 응답이 올바르지 않아요');
+    S.link.health = data;
+    saveLink();
+    renderSns();
+    var pv = data.providers || {};
+    if (!pv.threads && !pv.instagram) {
+      toast('서버는 연결됐어요 · Meta 앱 키가 아직 없어요');
+    } else {
+      toast('서버 연결 OK · ' + (pv.threads ? 'Threads ' : '') + (pv.instagram ? 'Instagram ' : '') + '준비됨');
+    }
+    if (hasSession()) refreshAccounts(false);
+  } catch (e) {
+    S.link.health = { ok: false, at: Date.now() };
+    saveLink();
+    renderSns();
+    toast(apiErrorMessage(e));
+  } finally {
+    btn.disabled = false; btn.textContent = '연결 테스트';
+  }
+}
+function saveServer() {
+  var v = ($('#srvUrl').value || '').trim();
+  if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v;
+  v = v.replace(/\/+$/, '');
+  S.link.server = v;
+  var field = $('#srvUrl');
+  if (field) field.value = v;
+  if (S.link.health && S.link.health.url && S.link.health.url !== v) S.link.health = null;
+  saveLink();
+  renderSns();
+  toast(v ? '서버 주소를 저장했어요' : '서버 주소를 지웠어요');
+  if (v) srvTest();
+}
+function startLink(provider) {
+  var base = serverBase();
+  if (!base) { toast('1) 자동발행 서버 주소를 먼저 저장해 주세요'); $('#srvUrl').focus(); return; }
+  if (!S.link.health || !S.link.health.ok) {
+    toast('먼저 연결 테스트로 서버를 확인해 주세요');
+    return;
+  }
+  var back = location.href.split('#')[0];
+  toast('Meta 공식 로그인 창으로 이동해요');
+  location.href = base + '/auth/' + provider + '/start?return=' + encodeURIComponent(back);
+}
+async function unlinkAccount(provider) {
+  var acct = accountOf(provider);
+  if (!acct) return;
+  if (acct.source === 'token') {
+    S.link.tokens[provider] = { token: '', user: '', username: '' };
+    saveLink(); renderSns();
+    toast('직접 토큰을 지웠어요');
+    return;
+  }
+  try {
+    await sbApi('/api/unlink', { method: 'POST', body: { provider: provider } });
+    S.link.accounts[provider] = null;
+    saveLink(); renderSns();
+    toast('연결을 해제했어요 · 서버에서 토큰도 지웠어요');
+  } catch (e) {
+    toast(apiErrorMessage(e));
+  }
+}
+async function refreshAccounts(notify) {
+  if (!serverBase() || !hasSession()) return;
+  try {
+    var data = await sbApi('/api/session');
+    var acc = (data && data.accounts) || {};
+    ['threads', 'instagram'].forEach(function (p) {
+      var a = acc[p];
+      S.link.accounts[p] = a && a.connected ? a : null;
+    });
+    saveLink(); renderSns();
+    if (notify) toast('계정 상태를 새로 고쳤어요');
+  } catch (e) {
+    if (notify) toast(apiErrorMessage(e));
+  }
+}
+function saveTokens() {
+  function val(id) { var el = $('#' + id); return el ? el.value.trim() : ''; }
+  var before = connectedChannels().length;
+  S.link.tokens.threads = { token: val('tkThreads'), user: val('tkThreadsId'), username: S.link.tokens.threads.username || '' };
+  S.link.tokens.instagram = { token: val('tkIg'), user: val('tkIgId'), username: S.link.tokens.instagram.username || '' };
+  if (!S.link.tokens.threads.token) S.link.tokens.threads.username = '';
+  if (!S.link.tokens.instagram.token) S.link.tokens.instagram.username = '';
+  saveLink(); renderSns();
+  var after = connectedChannels().length;
+  toast(after > before ? '토큰을 저장했어요 · 이제 바로 발행할 수 있어요' : '토큰 설정을 저장했어요');
+}
+async function verifyTokens() {
+  saveTokens();
+  var tokens = tokenPayload(['threads', 'instagram']);
+  if (!Object.keys(tokens).length && !hasSession()) { toast('토큰을 먼저 넣어 주세요'); return; }
+  var btn = $('#tkVerify');
+  btn.disabled = true; btn.textContent = '확인 중…';
+  try {
+    var data = await sbApi('/api/accounts', { method: 'POST', body: { targets: ['threads', 'instagram'], tokens: tokens } });
+    var acc = (data && data.accounts) || {};
+    var okList = [];
+    ['threads', 'instagram'].forEach(function (p) {
+      var a = acc[p] || {};
+      if (a.connected) {
+        okList.push((p === 'threads' ? 'Threads' : 'Instagram') + (a.username ? ' @' + a.username : ''));
+        if (S.link.tokens[p].token) {
+          S.link.tokens[p].username = a.username || '';
+          if (a.user_id) S.link.tokens[p].user = a.user_id;
+        }
+      }
+    });
+    saveLink(); renderSns();
+    toast(okList.length ? '연결 확인: ' + okList.join(' · ') : '토큰을 확인하지 못했어요');
+  } catch (e) {
+    toast(apiErrorMessage(e));
+  } finally {
+    btn.disabled = false; btn.textContent = '연결 확인';
+  }
+}
+function clearTokens() {
+  S.link.tokens = { threads: { token: '', user: '', username: '' }, instagram: { token: '', user: '', username: '' } };
+  saveLink(); renderSns();
+  toast('직접 토큰을 모두 지웠어요');
+}
+function consumeLinkHash() {
+  var raw = String(location.hash || '').replace(/^#/, '');
+  if (!raw || raw.indexOf('sb_') < 0) return false;
+  var q;
+  try { q = new URLSearchParams(raw); } catch (e) { return false; }
+  var token = q.get('sb_link');
+  var err = q.get('sb_error');
+  var provider = q.get('sb_provider') || '';
+  if (!token && !err) return false;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  show('setup');
+  if (err) { toast(err); return true; }
+  S.link.session = token || '';
+  if (provider === 'threads' || provider === 'instagram') {
+    S.link.accounts[provider] = { connected: true, username: q.get('sb_user') || '' };
+  }
+  S.link.health = S.link.health && S.link.health.ok ? S.link.health : { ok: true };
+  saveLink(); renderSns();
+  toast((provider === 'instagram' ? 'Instagram' : 'Threads') + ' 계정을 연결했어요');
+  refreshAccounts(false);
+  return true;
+}
+
+/* 카드 이미지 → 서버 업로드 → Meta가 읽을 수 있는 공개 주소 */
+function cardPngData() {
+  var cv = $('#cardCanvas');
+  if (!cv || !S.copy) return '';
+  try { return cv.toDataURL('image/png'); } catch (e) { return ''; }
+}
+async function uploadCardImage() {
+  var data = cardPngData();
+  if (!data) return '';
+  var res = await sbApi('/api/media', { method: 'POST', body: { data: data } });
+  return (res && res.url) || '';
+}
+function channelTexts(fallback) {
+  var v = (S.result && S.result.variants) || {};
+  var tags = (S.result && S.result.hashtags) || {};
+  var base = String(fallback || '').trim();
+  function build(p) {
+    var body = (v[p] || v.threads || base || '').trim();
+    var line = (tags[p] || []).slice(0, 12).join(' ');
+    return (body + (line ? '\n\n' + line : '')).trim();
+  }
+  return { threads: build('threads'), instagram: build('instagram') };
+}
+function renderPostedResults(results) {
+  var box = $('#postedResults');
+  if (!box) return;
+  box.innerHTML = '';
+  if (!results || !results.length) { box.hidden = true; return; }
+  results.forEach(function (r) {
+    var row = document.createElement('div');
+    row.className = 'ch-row' + (r.ok ? ' ok' : ' err');
+    var ico = document.createElement('span');
+    ico.className = 'ico';
+    ico.textContent = r.ok ? '✓' : '!'
+    var name = document.createElement('b');
+    name.textContent = r.channel === 'threads' ? 'Threads' : r.channel === 'instagram' ? 'Instagram' : String(r.channel || '');
+    var msg = document.createElement('span');
+    msg.textContent = r.ok ? '발행 완료' + (r.id ? ' · ' + r.id : '') : (r.message || '발행하지 못했어요');
+    row.appendChild(ico); row.appendChild(name); row.appendChild(msg);
+    if (r.ok && r.url) {
+      var a = document.createElement('a');
+      a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = '보기 ↗';
+      row.appendChild(a);
+    }
+    box.appendChild(row);
+  });
+  box.hidden = false;
+}
+function setPublishBusy(on, label) {
+  var b = $('#publishBtn');
+  if (!b) return;
+  b.disabled = !!on;
+  b.textContent = on ? (label || '발행 중…') : 'OK 바로 발행';
+  b.style.opacity = on ? '.7' : '1';
+}
+function postedFill(info) {
   var now = new Date();
   var wd = ['일', '월', '화', '수', '목', '금', '토'];
   var repeatOn = $('#repeatSw').getAttribute('aria-checked') === 'true';
-  var nowTime = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  var nowTime = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
   $('#posted').hidden = false;
   $('#postedTime').textContent = '지금 (' + nowTime + ')';
   $('#postedRepeat').textContent = repeatOn ? '매주 ' + wd[now.getDay()] + '요일' : '1회';
   $('#postedAlarm').textContent = S.flags.alarm ? '발행 30분 전' : '알림 끔';
+  $('#postedChannel').textContent = info.channel;
+  $('#postedLead').textContent = info.lead;
+  var h3 = $('#posted h3');
+  if (h3) h3.textContent = info.title || '발행 준비가 끝났어요';
+  var stamp = $('#posted .stamp');
+  if (stamp) stamp.textContent = info.stamp || '발행 OK';
+  return nowTime;
+}
+
+/* 결과 화면 → 실제 발행 */
+async function publishLive(targets) {
+  var texts = channelTexts('');
+  var list = targets.slice();
+  setPublishBusy(true);
+  var results = [];
+  var imageUrl = '';
+  try {
+    try { imageUrl = await uploadCardImage(); } catch (e) { imageUrl = ''; }
+    if (list.indexOf('instagram') >= 0 && !imageUrl) {
+      list = list.filter(function (p) { return p !== 'instagram'; });
+      results.push({ channel: 'instagram', ok: false, message: '카드 이미지를 올리지 못했어요' });
+    }
+    if (!list.length) throw new Error('발행할 채널이 없어요. 카드를 먼저 만들어 주세요');
+    var data = await sbApi('/api/publish', {
+      method: 'POST',
+      body: {
+        targets: list,
+        text: texts.threads || texts.instagram,
+        text_threads: texts.threads,
+        text_instagram: texts.instagram,
+        image_url: imageUrl,
+        tokens: tokenPayload(list)
+      }
+    });
+    results = results.concat((data && data.results) || []);
+  } catch (e) {
+    toast(apiErrorMessage(e));
+    if (!results.length) {
+      results = list.map(function (p) { return { channel: p, ok: false, message: apiErrorMessage(e) }; });
+    }
+  } finally {
+    setPublishBusy(false);
+  }
+  finishPublish(results);
+}
+function finishPublish(results) {
+  var okList = results.filter(function (r) { return r.ok; });
+  var failList = results.filter(function (r) { return !r.ok; });
+  var nowTime = postedFill({
+    channel: results.map(function (r) { return r.channel === 'threads' ? '스레드' : r.channel === 'instagram' ? '인스타그램' : r.channel; }).join(' · '),
+    lead: okList.length ? (okList.length + '곳에 실제로 올렸어요' + (failList.length ? ' · ' + failList.length + '곳은 실패했어요' : '')) : '발행하지 못했어요',
+    title: okList.length ? '발행 완료' : '발행하지 못했어요',
+    stamp: okList.length ? '발행 OK' : '실패'
+  });
+  renderPostedResults(results);
+  S.posted = true;
+  if (okList.length) addHistory(historyEntry());
+  addSchedule({
+    date: ymd(new Date()),
+    time: nowTime,
+    platform: results.map(function (r) { return r.channel; }).join(' · '),
+    text: ((S.result && S.result.variants.threads) || '').split('\n')[0],
+    tags: '',
+    status: okList.length ? 'published' : 'queued',
+    source: 'live'
+  });
+  renderCalendar();
+  $('#posted').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (okList.length) toast(okList.length + '곳에 발행했어요');
+}
+
+function doPublish() {
+  if (!S.result) { toast('먼저 카드와 문구를 만들어 주세요'); return; }
+  if (snsReady()) {
+    var targets = connectedChannels();
+    if (targets.length) { publishLive(targets); return; }
+  }
+  demoPublish();
+}
+function demoPublish() {
   var ch = S.platform === 'place' ? '네이버 플레이스 (복사해서 붙여넣기)'
     : S.platform === 'blog' ? '네이버 블로그 (복사해서 붙여넣기)'
     : '스레드 · 인스타그램';
-  $('#postedChannel').textContent = ch;
+  var nowTime = postedFill({
+    channel: ch,
+    lead: '아직 계정이 연결되지 않아 실제로 올라가지는 않았어요. 설정 → SNS 자동연동에서 계정을 연결하거나 아래 ‘바로 공유’를 이용해 주세요.',
+    title: '발행 준비만 마쳤어요',
+    stamp: '시연'
+  });
+  renderPostedResults(null);
   S.posted = true;
   addHistory(historyEntry());
   addSchedule({
-    date: ymd(now),
+    date: ymd(new Date()),
     time: nowTime,
     platform: 'threads · instagram',
     text: (S.result.variants.threads || '').split('\n')[0],
     tags: (S.result.hashtags.threads || []).slice(0, 4).join(' '),
     status: 'published',
-    source: 'studio'
+    source: 'demo'
   });
   renderCalendar();
   $('#posted').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  toast('시연 발행 완료 · 실제 게시는 되지 않아요');
+  toast('시연 모드 · 계정을 연결하면 실제로 발행돼요');
 }
 
 /* ------------------------------------------------------------------ 오토파일럿 */
@@ -5883,6 +6537,7 @@ function autoFillWeek() {
   var existing = loadIndex(K.schPrefix, K.schIndex);
   var now = new Date();
   var added = 0;
+  var made = [];
   var tplName = S.auto.tpl === 'auto' ? '자동' : (TEMPLATE_LABELS[S.auto.tpl] || '자동');
   for (var i = 0; i < 8 && added < 4; i++) {
     var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
@@ -5892,20 +6547,65 @@ function autoFillWeek() {
     var parts = String(S.auto.time || '08:30').split(':');
     var hh = parseInt(parts[0], 10); if (isNaN(hh)) hh = 8;
     var mm = parseInt(parts[1], 10); if (isNaN(mm)) mm = 30;
-    if (i === 0) {
-      var slot = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hh, mm, 0, 0);
-      if (slot.getTime() <= now.getTime() + 1800000) continue;
-    }
-    addSchedule({
+    var slot = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hh, mm, 0, 0);
+    if (i === 0 && slot.getTime() <= now.getTime() + 1800000) continue;
+    var entry = addSchedule({
       date: key, time: pad2(hh) + ':' + pad2(mm),
       platform: 'threads · instagram',
       text: baseText.split('\n')[0], tags: '', status: 'queued', source: 'auto',
       template: S.auto.tpl
     });
+    made.push({ entry: entry, at: slot.getTime() });
     added += 1;
   }
   renderCalendar();
+  if (added && snsReady() && made.length) {
+    syncSchedulesToServer(made, baseText, tplName);
+    return;
+  }
   toast(added ? '오토파일럿으로 ' + added + '건을 채웠어요 · ' + tplName + ' 템플릿' : '이번 주는 이미 채워져 있어요');
+}
+
+/* 오토파일럿 예약을 서버에 등록 → 앱을 꺼도 그 시각에 자동 발행 */
+async function syncSchedulesToServer(made, baseText, tplName) {
+  var targets = connectedChannels();
+  var texts = channelTexts(baseText);
+  toast('서버에 예약을 등록하는 중…');
+  var imageUrl = '';
+  try { imageUrl = await uploadCardImage(); } catch (e) { imageUrl = ''; }
+  if (targets.indexOf('instagram') >= 0 && !imageUrl) {
+    targets = targets.filter(function (p) { return p !== 'instagram'; });
+  }
+  var ok = 0, fail = 0;
+  for (var i = 0; i < made.length; i++) {
+    try {
+      var data = await sbApi('/api/schedule', {
+        method: 'POST',
+        body: {
+          targets: targets,
+          when: made[i].at,
+          text: texts.threads || texts.instagram,
+          text_threads: texts.threads,
+          text_instagram: texts.instagram,
+          image_url: imageUrl,
+          repeat_days: 0,
+          tokens: tokenPayload(targets)
+        }
+      });
+      var entry = made[i].entry;
+      entry.serverId = (data && data.id) || '';
+      entry.serverKey = (data && data.manage_key) || '';
+      entry.platform = targets.join(' · ');
+      lsSet(K.schPrefix + entry.id, JSON.stringify(entry));
+      ok++;
+    } catch (e) {
+      fail++;
+    }
+  }
+  S.schedule = loadIndex(K.schPrefix, K.schIndex);
+  renderCalendar();
+  if (ok) toast('서버 예약 ' + ok + '건 등록 · 그 시각에 실제로 발행돼요' + (fail ? ' (' + fail + '건 실패)' : ''));
+  else toast('예약을 만들었지만 서버 등록은 실패했어요 · 서버 연결을 확인해 주세요');
 }
 
 /* ------------------------------------------------------------------ 캘린더 */
@@ -5927,10 +6627,19 @@ function addSchedule(entry) {
   return entry;
 }
 function removeSchedule(id) {
+  var entry = null;
+  for (var i = 0; i < S.schedule.length; i++) if (S.schedule[i].id === id) { entry = S.schedule[i]; break; }
   lsDel(K.schPrefix + id);
   S.schedule = loadIndex(K.schPrefix, K.schIndex);
   renderCalendar();
   toast('예약을 취소했어요');
+  if (entry && entry.serverId && serverBase()) {
+    var url = serverBase() + '/api/schedule/' + encodeURIComponent(entry.serverId) +
+      (entry.serverKey ? '?key=' + encodeURIComponent(entry.serverKey) : '');
+    try {
+      fetch(url, { method: 'DELETE', headers: sessionHeaders() }).catch(function () {});
+    } catch (e) {}
+  }
 }
 function markPublished(id) {
   var list = loadIndex(K.schPrefix, K.schIndex);
@@ -6027,7 +6736,9 @@ function renderCalendar() {
     var when = document.createElement('div');
     when.className = 'when';
     var d3 = parseYmd(s.date);
-    when.innerHTML = (d3.getMonth() + 1) + '/' + d3.getDate() + ' (' + '월화수목금토일'.charAt((d3.getDay() + 6) % 7) + ')<em>' + s.time + ' · ' + (s.status === 'published' ? '발행 완료' : '예약') + '</em>';
+    var statusLabel = s.status === 'published' ? (s.source === 'demo' ? '시연 완료' : '발행 완료')
+      : (s.serverId ? '서버 예약' : '예약');
+    when.innerHTML = (d3.getMonth() + 1) + '/' + d3.getDate() + ' (' + '월화수목금토일'.charAt((d3.getDay() + 6) % 7) + ')<em>' + s.time + ' · ' + statusLabel + '</em>';
     var what = document.createElement('div');
     what.className = 'what';
     var b = document.createElement('b'); b.textContent = s.text || '오늘의 소식';
@@ -6035,7 +6746,7 @@ function renderCalendar() {
     what.appendChild(b); what.appendChild(span);
     var acts = document.createElement('div');
     acts.className = 'acts';
-    if (s.status !== 'published') {
+    if (s.status !== 'published' && !s.serverId) {
       var pub = document.createElement('button');
       pub.type = 'button'; pub.className = 'btn tiny edge'; pub.textContent = '발행';
       pub.addEventListener('click', function () { markPublished(s.id); });
@@ -6384,7 +7095,10 @@ function publishFromBot(m) {
     status: 'published', source: 'bot'
   });
   renderCalendar();
-  pushMsg({ role: 'bot', ts: Date.now(), text: '발행 OK ✅ 시연 모드라 실제 게시는 되지 않았어요. 캘린더에 기록해 두었어요.' });
+  var live = snsReady();
+  pushMsg({ role: 'bot', ts: Date.now(), text: live
+    ? '발행 OK ✅ 캘린더에 기록했어요. 실제 계정 발행은 결과 화면의 <b>OK 바로 발행</b>에서 할 수 있어요.'
+    : '발행 OK ✅ 시연 모드라 실제 게시는 되지 않았어요. 캘린더에 기록해 두었어요.' });
   toast('발행 완료 · 캘린더에 기록했어요');
 }
 function loadFromBot(m) {
@@ -6823,6 +7537,16 @@ function bind() {
   $('#autoFill').addEventListener('click', autoFillWeek);
   $('#shareNow').addEventListener('click', shareNow);
 
+  /* SNS 자동연동 */
+  $('#srvSave').addEventListener('click', saveServer);
+  $('#srvTest').addEventListener('click', srvTest);
+  $('#srvUrl').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); saveServer(); }
+  });
+  $('#tkSave').addEventListener('click', saveTokens);
+  $('#tkVerify').addEventListener('click', verifyTokens);
+  $('#tkClear').addEventListener('click', clearTokens);
+
   /* 첫 실행 · 10초 세팅 */
   $('#obSave').addEventListener('click', saveWelcome);
   $('#obSkip').addEventListener('click', function () { closeWelcome(true); toast('나중에 설정 탭에서 넣을 수 있어요'); });
@@ -7069,6 +7793,9 @@ function init() {
   $('#features').addEventListener('input', function () { ssSet('sb2.draft.features', $('#features').value); });
 
   paintShareSub();
+  renderSns();
+  consumeLinkHash();
+  if (serverBase() && hasSession()) refreshAccounts(false);
   maybeWelcome();
 }
 
