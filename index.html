@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBF4E6" id="themeColorMeta">
-<title>SNS부스트 v3.2.6</title>
+<title>SNS부스트 v3.2.7</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png" sizes="192x192">
@@ -761,6 +761,7 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
    v3.2.4 · SNS 자동연동(Threads · Instagram) · Gemini AI 엔진 · 로고 워터마크 · 설명서
    v3.2.5 · 외부 검수 P0·P1·P2 — 내비 여백 · 시연 발행 표기 · 월간 자동 채우기 · 칩 페이드 · 비서 예시 질문
    v3.2.6 · 메모 제목·입력칸이 하단 내비에 닿지 않도록 위쪽 리듬 조정 · 넓은 화면 칩 페이드 유지 · 폰트 로딩 후 페이드 재계산
+   v3.2.7 · AI 키 저장 UX — AQ.… 새 형식 키 허용 · 저장 후에도 '저장됨 (…끝4자리)'로 표시 · 입력칸에 키가 있으면 연결 테스트가 먼저 저장
    ========================================================================= */
 .help-btn{
   flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);
@@ -1151,7 +1152,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   <div class="brand">
     <div class="logo" aria-hidden="true">📣</div>
     <div class="brand-txt">
-      <div class="brand-name">SNS부스트<i>v3.2.6</i></div>
+      <div class="brand-name">SNS부스트<i>v3.2.7</i></div>
       <span class="brand-sub">사장님 원터치 SNS 스튜디오</span>
     </div>
   </div>
@@ -1559,7 +1560,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
         <div class="ag-body">
           <ol class="ag-steps">
             <li><span class="ag-n">1</span><span class="ag-step"><b>무료 키 받기</b><i>아래 버튼 → 구글 계정으로 로그인</i></span></li>
-            <li><span class="ag-n">2</span><span class="ag-step"><b>API 키 만들기</b><i>Create API key → <code>AIza…</code> 키 복사</i></span></li>
+            <li><span class="ag-n">2</span><span class="ag-step"><b>API 키 만들기</b><i>Create API key → <code>AIza…</code> 또는 <code>AQ.…</code> 키 복사</i></span></li>
             <li><span class="ag-n">3</span><span class="ag-step"><b>아래 칸에 붙여넣고 저장</b><i>무료 · 내 폰에만 저장, 외부 공유 없음</i></span></li>
           </ol>
           <a class="ag-cta" id="aiGuideOpen" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">무료 키 받기 <span aria-hidden="true">↗</span></a>
@@ -1567,9 +1568,9 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
         </div>
       </details>
       <label class="field" style="margin-top:0" for="geminiKey">
-        <span class="lbl">Gemini API 키 <span class="tiny">AIza… 로 시작</span></span>
+        <span class="lbl">Gemini API 키 <span class="tiny">AIza… 또는 AQ.… 로 시작</span></span>
         <div class="key-row">
-          <input id="geminiKey" type="password" autocomplete="new-password" spellcheck="false" placeholder="AIzaSy…">
+          <input id="geminiKey" type="password" autocomplete="new-password" spellcheck="false" placeholder="AIza… 또는 AQ.…">
           <button class="key-eye" id="geminiEye" type="button" aria-label="키 보기" aria-pressed="false">보기</button>
         </div>
       </label>
@@ -1732,7 +1733,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
     <div class="sec"><span class="num">H</span><h2>이 앱에 대해</h2></div>
     <button class="help-link" id="helpOpen2" type="button">📖 설치·사용 설명서 열기<span>1분이면 끝나요</span></button>
     <div class="note">
-      <b>SNS부스트 v3.2.6</b><br>
+      <b>SNS부스트 v3.2.7</b><br>
       사진 한 장과 한 줄 메모로 카드뉴스와 다섯 채널 원고를 만들어 드립니다. Gemini 사진 인식 AI · 로고 워터마크 · SNS 자동연동 구조까지 담았습니다.
     </div>
     <div class="note">
@@ -1743,7 +1744,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       <b>실제 발행은 계정을 연결하면 바로</b><br>
       설정 → <b>SNS 자동연동</b>에서 Threads · Instagram을 연결하면 결과 화면의 <b>OK 바로 발행</b>과 오토파일럿 예약이 실제 게시로 이어져요. 연결하지 않으면 지금처럼 흐름만 보여 드리고, <b>바로 공유</b>로 카드와 문구를 넘길 수 있어요. 네이버 플레이스·블로그는 정해진 서식으로 복사해 붙여넣으면 됩니다.
     </div>
-    <p class="cta-note" style="margin:14px 0 6px">SNS부스트 v3.2.6 · 사장님의 30초 홍보 담당</p>
+    <p class="cta-note" style="margin:14px 0 6px">SNS부스트 v3.2.7 · 사장님의 30초 홍보 담당</p>
   </div>
 </main>
 
@@ -1952,7 +1953,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   <div class="sheet-card">
     <div class="help-head">
       <div>
-        <span class="soft-badge">SNS부스트 v3.2.6</span>
+        <span class="soft-badge">SNS부스트 v3.2.7</span>
         <h3 id="helpTitle">설치하고 바로 쓰는 방법</h3>
       </div>
       <button class="sheet-x" id="helpClose" type="button" aria-label="둘기">×</button>
@@ -2045,7 +2046,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       </div>
       <div class="help-step">
         <span class="hs-no">2</span>
-        <div><h4>API 키 만들기</h4><p><b>Create API key</b> → 프로젝트를 고르고 <b>키 만들기</b>를 누르면 <span class="kbd">AIza…</span> 키가 나와요.</p></div>
+        <div><h4>API 키 만들기</h4><p><b>Create API key</b> → 프로젝트를 고르고 <b>키 만들기</b>를 누르면 <span class="kbd">AIza…</span> 또는 <span class="kbd">AQ.…</span> 키가 나와요. 2026년 5월 이후 새로 만든 키는 <b>AQ.…</b> 형식이에요 — 둘 다 그대로 붙여넣으면 돼요.</p></div>
       </div>
       <div class="help-step">
         <span class="hs-no">3</span>
@@ -8217,7 +8218,15 @@ function bind() {
     var input = $('#geminiKey'), btn = $('#geminiEye');
     if (!input || !btn) return;
     var show = input.type === 'password';
-    input.type = show ? 'text' : 'password';
+    if (show) {
+      /* 입력칸이 비어 있어도 저장된 키가 있으면 실제 값을 보여 준다 */
+      if (!input.value && S.gemini) input.value = S.gemini;
+      input.type = 'text';
+    } else {
+      input.type = 'password';
+      /* 저장된 키는 다시 가리고 placeholder로 돌린다 (입력 중인 새 키는 지우지 않음) */
+      if (input.value && input.value === S.gemini) input.value = '';
+    }
     btn.setAttribute('aria-pressed', show ? 'true' : 'false');
     btn.textContent = show ? '숨기기' : '보기';
     btn.setAttribute('aria-label', show ? '키 숨기기' : '키 보기');
@@ -8281,40 +8290,78 @@ function bind() {
 }
 
 /* ------------------------------------------------------------ AI 키 · 설명서 */
+/* ---- v3.2.7 · AI 키 저장·표시
+ *  · 2026-05-28 이후 AI Studio가 발급하는 키는 AIza… 가 아니라 AQ.…(auth 키) 형식이라 둘 다 받는다.
+ *  · 저장해도 입력칸을 빈칸으로 두지 않고 placeholder에 '저장됨 (AIzaSy…tdcA)'로 남겨 저장 여부가 한눈에 보이게 한다.
+ *  · 브라우저 저장소가 막힌 화면(미니앱·제한 WebView)에서도 이번 화면에서는 바로 쓸 수 있게 S.gemini에 보관한다.
+ */
+var geminiStoreBlocked = false;
+function geminiTail(v) { return String(v || '').slice(-4); }
+function geminiMask(v) {
+  var k = String(v || '');
+  if (!k) return '';
+  return k.slice(0, 6) + '…' + k.slice(-4);
+}
+function geminiPlaceholder() {
+  return S.gemini ? '저장됨 (' + geminiMask(S.gemini) + ')' : 'AIza… 또는 AQ.…';
+}
 function setGeminiState(kind, html) {
   var el = $('#geminiState');
   if (!el) return;
   el.className = 'ai-state' + (kind ? ' ' + kind : '');
   el.innerHTML = '<span class="dot2"></span><span id="geminiStateText">' + html + '</span>';
 }
-function saveGeminiKey() {
+function cleanGeminiKey(v) {
+  /* 붙여넣기할 때 딸려오는 공백·줄바꿈·따옴표 제거 */
+  return String(v == null ? '' : v).replace(/[\s'"]+/g, '');
+}
+function geminiKeyShapeOk(v) {
+  /* AIza…(표준 키) · AQ.…(2026-05-28 이후 발급 auth 키) 모두 허용. 점·하이픈·밑줄 포함 20자 이상 */
+  return /^[0-9A-Za-z._\-]{20,}$/.test(v);
+}
+function saveGeminiKey(silent) {
   var input = $('#geminiKey');
-  if (!input) return;
-  var v = (input.value || '').trim();
-  if (!v) { toast('키를 입력해 주세요'); input.focus(); return; }
-  if (!/^AIza[0-9A-Za-z_\-]{20,}$/.test(v)) { toast('AIza… 형태의 키인지 확인해 주세요'); input.focus(); return; }
-  if (!lsSet(K.gemini, v)) { toast('이 기기에 저장하지 못했어요'); return; }
-  S.gemini = v;
+  if (!input) return false;
+  var v = cleanGeminiKey(input.value);
+  if (!v) { toast('키를 입력해 주세요'); input.focus(); return false; }
+  if (!geminiKeyShapeOk(v)) { toast('AIza… 또는 AQ.… 형태의 키인지 확인해 주세요'); input.focus(); return false; }
+  S.gemini = v;                     /* 저장소가 막혀도 이번 화면에서는 바로 쓸 수 있게 */
+  var saved = lsSet(K.gemini, v);
+  geminiStoreBlocked = !saved;
   input.value = '';
   input.type = 'password';
   var eye = $('#geminiEye');
-  if (eye) { eye.textContent = '보기'; eye.setAttribute('aria-pressed', 'false'); }
+  if (eye) { eye.textContent = '보기'; eye.setAttribute('aria-pressed', 'false'); eye.setAttribute('aria-label', '키 보기'); }
   paintGemini();
-  setGeminiState('ok', '<b>이 기기에만 저장했어요</b> · 아래 <b>연결 테스트</b>로 확인해 보세요');
-  toast('키를 저장했어요 · 이 기기에만 있습니다');
+  if (saved) {
+    setGeminiState('ok', '<b>저장됨 (…' + escHtml(geminiTail(v)) + ')</b> · 이 기기에만 저장했어요 · 아래 <b>연결 테스트</b>로 확인해 보세요');
+    if (!silent) toast('키를 저장했어요 · ' + geminiMask(v));
+  } else {
+    setGeminiState('warn', '<b>저장됨 (…' + escHtml(geminiTail(v)) + ')</b> · 브라우저 저장소가 제한돼 <b>이번 화면에서만</b> 유지됩니다 (크롬에서 열면 영구 저장)');
+    if (!silent) toast('이번 화면에서만 쓸 수 있어요 · 크롬에서 열면 저장돼요');
+  }
+  return true;
 }
 function deleteGeminiKey() {
   if (!S.gemini) { toast('저장된 키가 없어요'); return; }
   lsDel(K.gemini);
   S.gemini = '';
+  geminiStoreBlocked = false;
   var input = $('#geminiKey');
-  if (input) input.value = '';
+  if (input) { input.value = ''; input.type = 'password'; }
+  var eye = $('#geminiEye');
+  if (eye) { eye.textContent = '보기'; eye.setAttribute('aria-pressed', 'false'); eye.setAttribute('aria-label', '키 보기'); }
   paintGemini();
   toast('키를 지웠어요 · 기본 엔진으로 만듭니다');
 }
 function testGeminiKey() {
   var btn = $('#geminiTest');
-  if (!geminiHasKey()) { toast('먼저 키를 저장해 주세요'); return; }
+  var input = $('#geminiKey');
+  /* 입력칸에 새 키가 적혀 있는데 저장을 안 눌렀으면, 먼저 저장하고 바로 테스트한다 */
+  if (input && cleanGeminiKey(input.value)) {
+    if (!saveGeminiKey(true)) return;
+  }
+  if (!geminiHasKey()) { toast('먼저 키를 저장해 주세요'); if (input) input.focus(); return; }
   if (btn && btn.disabled) return;
   var old = btn ? btn.textContent : '';
   if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
@@ -8377,13 +8424,14 @@ function paintRange() {
 function paintGemini() {
   var el = $('#geminiState');
   var input = $('#geminiKey');
-  if (input && document.activeElement !== input) input.value = '';
+  /* 입력 중인 값은 건드리지 않고, 빈 칸에는 '저장됨 (…)' 안내를 placeholder로 남긴다 */
+  if (input) input.placeholder = geminiPlaceholder();
   var chip = $('#aiGuideChip');
   if (chip) chip.textContent = S.gemini ? '연결됨' : '1분';
   if (!el) return;
-  el.className = 'ai-state' + (S.gemini ? ' ok' : '');
+  el.className = 'ai-state' + (S.gemini ? (geminiStoreBlocked ? ' warn' : ' ok') : '');
   el.innerHTML = '<span class="dot2"></span><span id="geminiStateText">' + (S.gemini
-    ? '<b>키 저장됨</b> — 사진 인식 + Gemini 원고로 만들어요. 키는 이 기기에만 있고, 원고를 만들 때만 Google로 갑니다.'
+    ? '<b>저장됨 (…' + escHtml(geminiTail(S.gemini)) + ')</b> — 사진 인식 + Gemini 원고로 만들어요.' + (geminiStoreBlocked ? ' 지금은 <b>이번 화면에서만</b> 유지됩니다(브라우저 저장소 제한 · 크롬에서 열면 영구 저장).' : ' 키는 이 기기에만 있고, 원고를 만들 때만 Google로 갑니다.')
     : '키를 넣으면 <b>사진 인식 + AI 원고</b>로 바뀝니다. 비워두면 유지비 0원 기본 엔진으로 만들어요.') + '</span>';
 }
 
