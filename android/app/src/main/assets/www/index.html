@@ -750,6 +750,8 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
 .sns-note{display:flex;gap:7px;margin:2px 0 0;padding:10px 11px;border-radius:11px;background:var(--mint-soft);font-size:11px;line-height:1.55;color:var(--ink2);word-break:keep-all}
 .sns-note em{font-style:normal;flex:0 0 auto}
 .sns-note b{color:var(--ink)}
+.sns-note.warn{background:var(--amber-soft);color:var(--amber-ink)}
+.sns-note a{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:2px}
 .posted .ch-list{display:grid;gap:6px;margin:11px 0 0}
 .ch-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:var(--paper2);border:1px solid var(--line);font-size:11.5px;line-height:1.4;word-break:keep-all}
 .ch-row.ok{border-color:var(--mint);background:#fff}
@@ -1445,6 +1447,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       <div class="link-head"><h4>2) 계정 연결</h4><span class="srv-badge" id="snsCount">0 / 2</span></div>
       <div class="oauth-list" id="oauthList"></div>
       <p class="privacy-note"><em>🛡️</em><span>연결은 Meta 공식 창에서 이뤄져요. 이 앱과 서버는 <b>아이디·비밀번호를 묻지도 저장하지도 않습니다.</b> 연결한 토큰은 60일마다 자동 갱신되고, <b>연결 해제</b>를 누르면 서버에서 바로 지워져요.</span></p>
+      <p class="sns-note warn" id="snsExternalHint" hidden><em>↗</em><span><b>이 화면에서는 공식 로그인 창이 열리지 않아요.</b> Chrome에서 앱 주소를 열어 연결해 주세요 — <a href="https://zin3377.github.io/sns-boost-app/" target="_blank" rel="noopener">웹앱 열기</a></span></p>
 
       <details class="guide" id="tokenGuide">
         <summary>직접 토큰으로 바로 쓰기 (테스트·개인용)</summary>
@@ -6143,6 +6146,10 @@ async function srvTest() {
     S.link.health = { ok: false, at: Date.now() };
     saveLink();
     renderSns();
+    if (e && (e.code === 'server_off' || e.name === 'TypeError')) {
+      var hint = $('#snsExternalHint');
+      if (hint) hint.hidden = false;
+    }
     toast(apiErrorMessage(e));
   } finally {
     btn.disabled = false; btn.textContent = '연결 테스트';
@@ -6171,6 +6178,11 @@ function startLink(provider) {
   var back = location.href.split('#')[0];
   toast('Meta 공식 로그인 창으로 이동해요');
   location.href = base + '/auth/' + provider + '/start?return=' + encodeURIComponent(back);
+  // 앱(미니앱) 안처럼 외부 이동이 막힌 곳에서는 화면이 그대로다 → 대신 열 수 있는 길을 알려 준다
+  setTimeout(function () {
+    var hint = $('#snsExternalHint');
+    if (hint) hint.hidden = false;
+  }, 1800);
 }
 async function unlinkAccount(provider) {
   var acct = accountOf(provider);
