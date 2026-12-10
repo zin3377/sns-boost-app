@@ -264,6 +264,55 @@ textarea:focus,input:focus,select:focus{border-color:var(--mint);box-shadow:0 0 
 .cta .sub{font-family:Pretendard,sans-serif;font-size:11.5px;font-weight:700;opacity:.75;margin-left:2px}
 .cta-note{text-align:center;font-size:11.5px;color:var(--ink3);margin:9px 0 0;line-height:1.45}
 
+/* ---------- 맞춤 세팅 · 자동화 제작 의뢰 ---------- */
+.cta-card{
+  position:relative;margin:16px 0 6px;padding:16px 16px 15px;overflow:hidden;
+  background:#1C1710;color:#FFF7EA;border:2px solid #1C1710;border-radius:18px;
+  box-shadow:4px 4px 0 rgba(222,53,80,.85);
+}
+html[data-theme="dark"] .cta-card{background:#2A2317;border-color:var(--line);box-shadow:4px 4px 0 rgba(255,107,127,.5)}
+.cc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cc-tag{
+  display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;
+  color:#06281D;background:#3ED9A3;border-radius:999px;padding:4px 10px;letter-spacing:-.01em;
+}
+.cc-head span.cc-opt{font-size:10.5px;font-weight:700;opacity:.55}
+.cta-card h3{
+  margin:9px 0 0;font-family:Jua,Pretendard,sans-serif;font-size:17.5px;font-weight:400;
+  line-height:1.38;letter-spacing:-.01em;
+}
+.cta-card p{margin:6px 0 0;font-size:12px;line-height:1.55;opacity:.72}
+.cc-links{
+  position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;
+  margin-top:15px;padding-top:15px;border-top:1px dashed rgba(255,247,234,.26);
+}
+.cc-links::before,.cc-links::after{
+  content:"";position:absolute;top:-7px;width:13px;height:13px;border-radius:50%;background:var(--paper);
+}
+.cc-links::before{left:-23px}
+.cc-links::after{right:-23px}
+.cc-links a{
+  display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:9px 4px;
+  border-radius:11px;border:1.5px solid rgba(255,247,234,.2);background:rgba(255,247,234,.08);
+  font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
+  transition:transform .1s,background .12s;
+}
+.cc-links a:active{transform:translateY(1px)}
+.cc-links a:first-child{background:#DE3550;border-color:#0F0C07;color:#fff;box-shadow:2px 2px 0 rgba(0,0,0,.35)}
+html[data-theme="dark"] .cc-links a:first-child{background:#FF6B7F;color:#2A0C12;border-color:#0F0C07}
+.cc-foot{margin:10px 0 0;font-size:10.5px;line-height:1.45;opacity:.5;text-align:center}
+
+.mini-cta{margin:18px 0 2px;padding:13px 14px;background:var(--paper2);border:1.5px dashed var(--line);border-radius:14px}
+.mini-cta p{margin:0;font-size:12px;line-height:1.5;color:var(--ink2)}
+.mini-cta p b{color:var(--ink)}
+.mc-links{display:flex;gap:6px;margin-top:10px}
+.mc-links a{
+  flex:1 1 0;min-width:0;min-height:40px;display:flex;align-items:center;justify-content:center;
+  padding:8px 4px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);
+  font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink2);white-space:nowrap;
+}
+.mc-links a:first-child{border-color:var(--edge);color:var(--ink);box-shadow:2px 2px 0 var(--edge)}
+
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .seg button{
   background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:9px 4px;
@@ -308,7 +357,19 @@ html[data-theme="dark"] .card-holder{box-shadow:0 18px 40px rgba(0,0,0,.6)}
   box-shadow:0 5px 9px rgba(120,10,30,.35),inset 0 -2px 4px rgba(0,0,0,.25);
 }
 .pin::after{content:"";position:absolute;left:50%;top:20px;transform:translateX(-50%);width:2px;height:16px;background:linear-gradient(rgba(120,10,30,.5),rgba(120,10,30,0))}
-.card-actions{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.card-actions{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.card-actions .sub-actions{display:flex;gap:8px;justify-content:center}
+.card-actions .sub-actions .btn{flex:1}
+.share-now{
+  width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:10px 12px 11px;border-radius:15px;background:var(--red);color:var(--paper2);
+  border:2px solid var(--edge);box-shadow:3px 3px 0 var(--edge);line-height:1.2;
+  transition:transform .09s,box-shadow .09s;
+}
+.share-now .sn-main{display:flex;align-items:center;gap:7px;font-family:Jua,Pretendard,sans-serif;font-size:17px}
+.share-now svg{width:18px;height:18px;flex:0 0 auto}
+.share-now i{font-style:normal;font-family:Pretendard,sans-serif;font-size:10.5px;font-weight:800;opacity:.82;letter-spacing:-.01em}
+.share-now:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
 
 .copy-card{margin-top:16px;background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
 .copy-tabs{display:flex;gap:4px;padding:10px 10px 0;border-bottom:1px solid var(--line)}
@@ -548,11 +609,6 @@ html[data-theme="dark"] .card-holder{box-shadow:0 18px 40px rgba(0,0,0,.6)}
 @media (max-width:360px){.form-grid{grid-template-columns:1fr}}
 .key-row{display:flex;gap:7px}
 .key-row input{flex:1;min-width:0}
-.check-line{display:flex;align-items:flex-start;gap:9px;padding:12px 14px;background:var(--paper2);border:1px solid var(--line);border-radius:13px;font-size:12px;line-height:1.5;color:var(--ink2)}
-.check-line b{display:block;font-size:12.5px;margin-bottom:2px;color:var(--ink)}
-.check-box{flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);background:var(--paper);display:grid;place-items:center;margin-top:1px}
-.check-box.on{background:var(--mint);border-color:var(--mint);color:#fff}
-.check-box svg{width:12px;height:12px}
 
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center}
@@ -566,13 +622,35 @@ html[data-theme="dark"] .card-holder{box-shadow:0 18px 40px rgba(0,0,0,.6)}
 @keyframes up{from{transform:translateY(28px);opacity:.7}to{transform:none;opacity:1}}
 .modal h3{margin:6px 0 6px;font-family:Jua,Pretendard,sans-serif;font-size:18px;font-weight:400;line-height:1.35}
 .modal .lead{margin:0 0 14px;font-size:12.5px;color:var(--ink3);line-height:1.55}
-.consent-badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:var(--mint);background:var(--mint-soft);border-radius:999px;padding:4px 9px}
-.consent-block{display:flex;gap:9px;padding:10px 0;border-top:1px solid var(--line)}
-.consent-block:first-of-type{border-top:0}
-.consent-ico{flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:13px;background:var(--paper3)}
-.consent-text{min-width:0;font-size:12px;line-height:1.55;color:var(--ink2)}
-.consent-text strong{display:block;font-size:12.5px;color:var(--ink);margin-bottom:2px}
-.consent-text ul{margin:2px 0 0;padding-left:15px}
+.soft-badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:var(--mint);background:var(--mint-soft);border-radius:999px;padding:4px 9px}
+
+/* ---------- 첫 실행 · 10초 세팅 ---------- */
+.ob-card{max-width:470px}
+.ob-hero{display:flex;align-items:flex-start;gap:11px}
+.ob-clock{
+  flex:0 0 auto;width:52px;height:52px;border-radius:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--red);color:#fff;border:2px solid var(--edge);
+  box-shadow:2.5px 2.5px 0 var(--edge);transform:rotate(-3deg);
+}
+.ob-clock b{font-family:Jua,Pretendard,sans-serif;font-size:20px;line-height:1;font-weight:400}
+.ob-clock i{font-style:normal;font-size:9.5px;font-weight:800;opacity:.9;margin-top:2px;letter-spacing:.06em}
+.ob-hero-txt{min-width:0;flex:1;padding-top:1px}
+.ob-hero-txt h3{margin:4px 0 0;font-size:17.5px}
+.ob-steps{display:flex;gap:4px;margin:14px 0 2px}
+.ob-steps i{flex:1;height:4px;border-radius:999px;background:var(--paper3);transition:background .18s}
+.ob-steps i.on{background:var(--mint)}
+.ob-field{display:block;margin-top:13px}
+.ob-field .lbl{margin-bottom:5px}
+.ob-field input{padding:11px 13px;font-size:14.5px}
+.ob-field .chips{margin-top:7px}
+.ob-error{
+  display:flex;align-items:center;gap:5px;margin:11px 0 0;padding:7px 10px;
+  font-size:11.5px;font-weight:800;color:var(--red);background:var(--red-soft);border-radius:9px;
+}
+.ob-error[hidden]{display:none !important}
+@keyframes obShake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ob-card.shake{animation:obShake .16s ease-in-out 2}
 .modal .foot{display:flex;gap:8px;margin-top:14px}
 .modal .foot .btn{flex:1;padding:13px 8px}
 .modal .tiny-note{margin:10px 0 0;font-size:10.5px;color:var(--ink3);line-height:1.5;text-align:center}
@@ -710,7 +788,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   background:var(--paper);display:grid;place-items:center;font-size:17px;line-height:1;color:var(--ink2);
 }
 .help-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.help-head .consent-badge{margin-bottom:2px}
+.help-head .soft-badge{margin-bottom:2px}
 .help-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--paper3);border-radius:999px;padding:3px;margin:12px 0 4px}
 .help-tabs button{padding:8px 3px;border-radius:999px;font-size:11.5px;font-weight:800;color:var(--ink3);white-space:nowrap}
 .help-tabs button.on{background:var(--paper2);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -994,11 +1072,20 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
             <p class="tpl-note" id="tplNote">눌러서 바로 바꿔 보세요. 자동은 사진과 메모에 어울리는 디자인을 골라요.</p>
           </div>
           <div class="card-actions">
-            <a class="btn solid" id="cardSave" download="sns-boost-card.jpg" href="#">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v10.8"/><path d="M7.8 11.4L12 15.6l4.2-4.2"/><path d="M4.8 19.2h14.4"/></svg>
-              카드뉴스 저장
-            </a>
-            <button class="btn ghost" id="copyCardBtn" type="button">문구 복사</button>
+            <button class="share-now" id="shareNow" type="button">
+              <span class="sn-main">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.4V4.6"/><path d="M7.9 8.5L12 4.4l4.1 4.1"/><path d="M5.2 13.2v4.6a1.8 1.8 0 0 0 1.8 1.8h10a1.8 1.8 0 0 0 1.8-1.8v-4.6"/></svg>
+                바로 공유
+              </span>
+              <i id="shareNowSub">문구 복사 + 카드 사진</i>
+            </button>
+            <div class="sub-actions">
+              <a class="btn solid" id="cardSave" download="sns-boost-card.jpg" href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v10.8"/><path d="M7.8 11.4L12 15.6l4.2-4.2"/><path d="M4.8 19.2h14.4"/></svg>
+                카드뉴스 저장
+              </a>
+              <button class="btn ghost" id="copyCardBtn" type="button">문구 복사</button>
+            </div>
           </div>
 
           <div class="copy-card">
@@ -1075,6 +1162,15 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
 
           <div class="sec"><span class="num">↺</span><h2>지난 글</h2><span class="hint">1클릭 다시 쓰기</span></div>
           <div class="hist-list" id="histList"></div>
+
+          <div class="mini-cta" id="resultCta">
+            <p>우리 가게 전용 <b>자동 발행·맞춤 세팅</b>이 필요하신가요?</p>
+            <div class="mc-links">
+              <a href="https://kmong.com/@AI실무자동화연구소" target="_blank" rel="noopener">크몽 의뢰</a>
+              <a href="https://soomgo.com/profile/users/4171184" target="_blank" rel="noopener">숨고 문의</a>
+              <a href="https://www.threads.com/@ai_silmu_lab" target="_blank" rel="noopener">스레드 DM</a>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -1154,7 +1250,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       <div class="form-grid">
         <label class="field full" style="margin-top:0" for="store">
           <span class="lbl">상호</span>
-          <input id="store" type="text" placeholder="예) 달콤한 오후" autocomplete="off">
+          <input id="store" type="text" placeholder="예) 연제동 딸기라떼" autocomplete="organization">
         </label>
         <label class="field" for="hours">
           <span class="lbl">영업시간</span>
@@ -1167,18 +1263,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       </div>
     </div>
 
-    <div class="sec"><span class="num">B</span><h2>해시태그 수집 동의</h2></div>
-    <div class="check-line" id="consentRow" role="button" tabindex="0">
-      <span class="check-box" id="consentBox" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.4 4.2L19 7.2"/></svg>
-      </span>
-      <div>
-        <b>사용하신 해시태그 저장·수집에 동의</b>
-        업종과 직접 적은 해시태그만 익명으로 모읍니다. 매장명·전화번호·주소·사진은 보내지 않아요. 끄면 아무것도 모으지 않습니다.
-      </div>
-    </div>
-
-    <div class="sec"><span class="num">C</span><h2>AI 엔진 · Gemini</h2><span class="hint">무료 · 선택</span></div>
+    <div class="sec"><span class="num">B</span><h2>AI 엔진 · Gemini</h2><span class="hint">무료 · 선택</span></div>
     <div class="panel">
       <div class="ai-head">
         <span class="ai-mark" aria-hidden="true">✦</span>
@@ -1213,7 +1298,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       </details>
     </div>
 
-    <div class="sec"><span class="num">D</span><h2>카드 디자인 · 로고</h2><span class="hint">워터마크</span></div>
+    <div class="sec"><span class="num">C</span><h2>카드 디자인 · 로고</h2><span class="hint">워터마크</span></div>
     <div class="panel">
       <div class="logo-panel-row">
         <div class="logo-box" id="logoBox"><span>로고 없음</span></div>
@@ -1250,7 +1335,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       <p class="tag-note" id="wmState">카드를 저장할 때 로고가 함께 합성돼요.</p>
     </div>
 
-    <div class="sec"><span class="num">E</span><h2>색감 테마</h2><span class="hint">다크 · 화이트 · 크림</span></div>
+    <div class="sec"><span class="num">D</span><h2>색감 테마</h2><span class="hint">다크 · 화이트 · 크림</span></div>
     <div class="panel" style="padding:12px">
       <div class="seg" id="themeSeg" role="group" aria-label="색감 테마">
         <button type="button" data-theme="dark">🌙 다크</button>
@@ -1259,10 +1344,10 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       </div>
     </div>
 
-    <div class="sec"><span class="num">F</span><h2>기능 켜고 끄기</h2></div>
+    <div class="sec"><span class="num">E</span><h2>기능 켜고 끄기</h2></div>
     <div class="set-list" id="setList"></div>
 
-    <div class="sec"><span class="num">G</span><h2>오토파일럿</h2><span class="hint">정해 둔 시간에 자동</span></div>
+    <div class="sec"><span class="num">F</span><h2>오토파일럿</h2><span class="hint">정해 둔 시간에 자동</span></div>
     <div class="panel auto-panel">
       <div class="row-switch auto-top">
         <div class="txt"><b>오토파일럿 켜기</b><span>사진첩 사진을 돌려 쓰며 예약 발행해요</span></div>
@@ -1300,7 +1385,22 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       </div>
     </div>
 
-    <div class="sec"><span class="num">H</span><h2>이 앱에 대해</h2></div>
+    <div class="cta-card" id="consultCard">
+      <div class="cc-head">
+        <span class="cc-tag">1:1 맞춤 세팅</span>
+        <span class="cc-opt">선택 사항</span>
+      </div>
+      <h3>우리 가게 전용으로<br>더 붙이고 싶다면</h3>
+      <p>예약 자동 발행 연동 · 엑셀·정산 자동화 · 우리 가게 말투로 원고 다듬기까지 직접 만들어 드려요.</p>
+      <div class="cc-links">
+        <a href="https://kmong.com/@AI실무자동화연구소" target="_blank" rel="noopener">크몽 의뢰</a>
+        <a href="https://soomgo.com/profile/users/4171184" target="_blank" rel="noopener">숨고 문의</a>
+        <a href="https://www.threads.com/@ai_silmu_lab" target="_blank" rel="noopener">스레드 DM</a>
+      </div>
+      <p class="cc-foot">이 앱은 계속 무료예요 · 상담은 편한 곳으로</p>
+    </div>
+
+    <div class="sec"><span class="num">G</span><h2>이 앱에 대해</h2></div>
     <button class="help-link" id="helpOpen2" type="button">📖 설치·사용 설명서 열기<span>1분이면 끝나요</span></button>
     <div class="note">
       <b>SNS부스트 v3.1 데모</b><br>
@@ -1341,46 +1441,44 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   </button>
 </nav>
 
-<!-- 첫 실행 1회 — 익명 해시태그 안내 -->
-<div class="modal" id="consentModal" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
-  <div class="backdrop"></div>
-  <div class="sheet-card">
-    <span class="consent-badge">🛡 익명 해시태그 안내</span>
-    <h3 id="consentTitle">사용하신 해시태그를 저장 또는 수집에 동의하십니까?</h3>
-    <p class="lead">입력하신 업종과 해시태그만 익명으로 모아 업종별 추천 품질을 높이는 데 씁니다.</p>
-    <div class="consent-block">
-      <span class="consent-ico">✅</span>
-      <div class="consent-text">
-        <strong>보내는 정보는 딱 두 가지</strong>
-        <ul><li>선택하신 <b>업종</b> (예: 카페, 피부관리실)</li><li>직접 적으신 <b>고정 추가 해시태그</b></li></ul>
+<!-- 첫 실행 · 10초 내 가게 세팅 (가게 이름을 아직 저장하지 않았을 때) -->
+<div class="modal" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="obTitle">
+  <div class="backdrop" id="obBackdrop"></div>
+  <div class="sheet-card ob-card">
+    <div class="ob-hero">
+      <span class="ob-clock" aria-hidden="true"><b>10</b><i>초</i></span>
+      <div class="ob-hero-txt">
+        <span class="soft-badge">빠른 시작</span>
+        <h3 id="obTitle">내 가게 이름부터 넣을까요?</h3>
       </div>
+      <button class="sheet-x" id="obSkipX" type="button" aria-label="건너뛰기">×</button>
     </div>
-    <div class="consent-block">
-      <span class="consent-ico">🚫</span>
-      <div class="consent-text">
-        <strong>절대 보내지 않는 정보</strong>
-        매장명 · 전화번호 · 주소 · 사진 · API 키는 밖으로 나가지 않습니다. 누가 보냈는지도 알 수 없어요.
-      </div>
+    <p class="lead">세 칸만 채우면 카드뉴스와 원고에 <b>우리 가게</b>가 들어갑니다. 나중에 <b>설정</b>에서 언제든 바꿀 수 있어요.</p>
+    <div class="ob-steps" aria-hidden="true"><i id="obStep1"></i><i id="obStep2"></i><i id="obStep3"></i></div>
+
+    <label class="ob-field" for="obStore">
+      <span class="lbl">가게 이름 <span class="tiny">꼭 넣어 주세요</span></span>
+      <input id="obStore" type="text" maxlength="24" autocomplete="organization" placeholder="예) 연제동 딸기라떼">
+    </label>
+
+    <div class="ob-field">
+      <span class="lbl">어떤 가게인가요? <span class="tiny">한 줄이면 돼요</span></span>
+      <input id="obDesc" type="text" maxlength="60" autocomplete="off" placeholder="예) 매일 원두 갈아 내리는 동네 카페">
+      <div class="chips" id="obChips" role="group" aria-label="업종 빠른 선택"></div>
     </div>
-    <div class="consent-block">
-      <span class="consent-ico">✨</span>
-      <div class="consent-text">
-        <strong>어디에 쓰나요?</strong>
-        업종별 추천 해시태그를 더 정확하게 만드는 데만 씁니다. 광고나 영업에는 쓰지 않아요.
-      </div>
-    </div>
-    <div class="consent-block">
-      <span class="consent-ico">⚙️</span>
-      <div class="consent-text">
-        <strong>나중에 언제든 바꿀 수 있어요</strong>
-        <b>설정 → 해시태그 수집 동의</b>에서 켜고 끌 수 있습니다. 체크하지 않으면 아무것도 보내지 않아요.
-      </div>
-    </div>
+
+    <label class="ob-field" for="obHours">
+      <span class="lbl">영업시간 <span class="tiny">선택</span></span>
+      <input id="obHours" type="text" maxlength="32" autocomplete="off" placeholder="예) 매일 10:00 - 21:00">
+    </label>
+
+    <p class="ob-error" id="obError" hidden>가게 이름을 넣어야 시작할 수 있어요</p>
+
     <div class="foot">
-      <button type="button" class="btn ghost" id="consentNo">동의 안 함</button>
-      <button type="button" class="btn solid" id="consentYes">동의하고 시작</button>
+      <button type="button" class="btn ghost" id="obSkip">나중에</button>
+      <button type="button" class="btn solid" id="obSave">내 가게로 시작</button>
     </div>
-    <p class="tiny-note">동의하지 않아도 카드뉴스·원고·예약 기능은 모두 그대로 쓸 수 있어요.</p>
+    <p class="tiny-note">건너뛰어도 카드뉴스·원고·예약 기능은 그대로 쓸 수 있어요.</p>
   </div>
 </div>
 
@@ -1413,7 +1511,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
   <div class="sheet-card">
     <div class="help-head">
       <div>
-        <span class="consent-badge">SNS부스트 v3.1</span>
+        <span class="soft-badge">SNS부스트 v3.1</span>
         <h3 id="helpTitle">설치하고 바로 쓰는 방법</h3>
       </div>
       <button class="sheet-x" id="helpClose" type="button" aria-label="둘기">×</button>
@@ -1469,7 +1567,7 @@ input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
       </div>
       <div class="help-step">
         <span class="hs-no">4</span>
-        <div><h4>저장 · 복사 · 발행</h4><p>카드 저장, 문구 복사로 바로 올리고, <b>OK 바로 발행</b>으로 예약까지 적어 둘 수 있어요. 상단 배지로 <b>Gemini AI 생성</b>인지 <b>기본 엔진 생성</b>인지 알 수 있어요.</p></div>
+        <div><h4>저장 · 복사 · 발행</h4><p><b>바로 공유</b>를 누르면 문구가 복사되면서 카드 사진이 인스타·스레드·카톡 공유 창에 바로 떠요. 카드 저장·문구 복사는 따로도 할 수 있고, <b>OK 바로 발행</b>으로 예약까지 적어 둘 수 있어요. 상단 배지로 <b>Gemini AI 생성</b>인지 <b>기본 엔진 생성</b>인지 알 수 있어요.</p></div>
       </div>
       <span class="help-os">② 대화형 비서 · 짧은 단어만으로</span>
       <div class="help-card">
@@ -1545,7 +1643,8 @@ var $$ = function (s, r) { return Array.prototype.slice.call((r || document).que
 var K = {
   store: 'sb2.store', hours: 'sb2.hours', signature: 'sb2.signature',
   industry: 'sb2.industry', tone: 'sb2.tone', tags: 'sb2.tags', shopdesc: 'sb2.shopdesc',
-  theme: 'sb2.theme', length: 'sb2.length', consent: 'sb2.consent', gemini: 'sb2.gemini',
+  theme: 'sb2.theme', length: 'sb2.length', gemini: 'sb2.gemini',
+  obSkip: 'sb3.obSkip', storeOwned: 'sb3.storeOwned',
   libIndex: 'sb2.libIndex', libPrefix: 'sb2.lib.', histIndex: 'sb2.histIndex', histPrefix: 'sb2.hist.',
   schIndex: 'sb2.schIndex', schPrefix: 'sb2.sch.', media: 'sb2.media',
   cardTemplate: 'sb3.cardTemplate', blogFmt: 'sb3.blogFmt',
@@ -1577,7 +1676,8 @@ var S = {
   tone: lsGet(K.tone, 'friendly') || 'friendly', tags: lsGet(K.tags, ''),
   shopdesc: lsGet(K.shopdesc, ''),
   theme: lsGet(K.theme, ''), length: lsGet(K.length, 'long'),
-  consent: lsGet(K.consent, null), gemini: lsGet(K.gemini, ''),
+  gemini: lsGet(K.gemini, ''),
+  storeOwned: lsGet(K.storeOwned, '') === '1', cardFile: null,
   flags: {},
   presetId: '', seed: 0, platform: 'threads', result: null, copy: null,
   cardTemplate: lsGet('sb3.cardTemplate', 'auto') || 'auto',
@@ -4448,6 +4548,7 @@ function drawCard() {
 
   var cap = $('#cardCapRight');
   if (cap) cap.textContent = ((S.cardTemplate || 'auto') === 'auto' ? '자동 · ' : '') + TEMPLATE_LABELS[key];
+  cacheCardFile();
 
   if (!fontHook && document.fonts && document.fonts.ready) {
     fontHook = true;
@@ -4597,18 +4698,7 @@ function selectNode(node) {
 }
 function copyText(text, msg, node) {
   if (!text) { toast('복사할 내용이 없어요'); return; }
-  var ok = false;
-  try {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    ok = document.execCommand('copy');
-    document.body.removeChild(ta);
-  } catch (e) { ok = false; }
-  if (ok) { toast(msg || '복사했어요'); return; }
+  if (legacyCopy(text)) { toast(msg || '복사했어요'); return; }
   if (node) selectNode(node);
   toast('길게 누르면 복사할 수 있어요');
 }
@@ -5330,6 +5420,124 @@ function updateSaveLinks() {
   var cap = $('#cardCapLeft');
   if (cap) cap.textContent = '카드뉴스 · ' + (S.media.length ? (S.media[S.cardIndex || 0].type === 'video' ? '영상 첫 장면' : '사진 + 문구') : '글자 포스터');
 }
+
+/* ------------------------------------------------------ 결과 → 원터치 바로 공유 */
+function cardFileName(ext) {
+  var d = new Date();
+  var base = (S.store || 'sns-boost').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '').slice(0, 20) || 'sns-boost';
+  return base + '_' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '.' + ext;
+}
+function legacyCopy(text) {
+  var ok = false;
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+  } catch (e) { ok = false; }
+  return ok;
+}
+function hasCardNow() {
+  return !!(S.flags.card && S.copy && $('#cardCanvas'));
+}
+function canShareFiles(file) {
+  try {
+    return !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+  } catch (e) { return false; }
+}
+function cacheCardFile() {
+  S.cardFile = null;
+  var cv = $('#cardCanvas');
+  if (!cv || !S.copy || typeof File !== 'function' || !cv.toBlob) return;
+  var name = cardFileName('png');
+  try {
+    cv.toBlob(function (blob) {
+      if (!blob) return;
+      try { S.cardFile = new File([blob], name, { type: 'image/png' }); } catch (e) { S.cardFile = null; }
+    }, 'image/png');
+  } catch (e) { S.cardFile = null; }
+}
+function shareTitle() {
+  var d = new Date();
+  return (S.store ? S.store + ' · ' : '') + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 소식';
+}
+function paintShareSub() {
+  var el = $('#shareNowSub');
+  if (!el) return;
+  var canShare = !!(navigator.share);
+  el.textContent = canShare ? '문구 복사 + 카드 사진' : '카드 저장 + 문구 복사';
+}
+function downloadCardPng() {
+  var cv = $('#cardCanvas');
+  if (!cv || !S.copy) return false;
+  var url = '';
+  try { url = cv.toDataURL('image/png'); } catch (e) { return false; }
+  try {
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = cardFileName('png');
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
+    return true;
+  } catch (e) { return false; }
+}
+function fallbackShare(text, node) {
+  var saved = downloadCardPng();
+  if (saved) { toast('문구를 복사했어요 · 카드 이미지를 저장했어요'); return; }
+  if (node) selectNode(node);
+  toast('문구를 복사했어요');
+}
+function shareFileNow(file, text, title, node) {
+  try {
+    navigator.share({ files: [file], text: text, title: title }).then(function () {
+      toast('공유 창을 열었어요 · 문구도 복사해 뒀어요');
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') { toast('공유를 취소했어요'); return; }
+      fallbackShare(text, node);
+    });
+  } catch (e) { fallbackShare(text, node); }
+}
+function shareNow() {
+  if (!S.result) { toast('카드와 문구를 먼저 만들어 주세요'); return; }
+  var text = currentCopyText();
+  var node = $('#copyText');
+  var title = shareTitle();
+  legacyCopy(text);
+  if (!hasCardNow()) {
+    if (navigator.share && text) {
+      try {
+        navigator.share({ title: title, text: text }).then(function () {
+          toast('공유 창을 열었어요');
+        }).catch(function (err) { if (!err || err.name !== 'AbortError') fallbackShare(text, node); });
+        return;
+      } catch (e) {}
+    }
+    fallbackShare(text, node);
+    return;
+  }
+  var file = S.cardFile;
+  if (canShareFiles(file)) { shareFileNow(file, text, title, node); return; }
+  var cv = $('#cardCanvas');
+  if (cv && cv.toBlob && typeof File === 'function') {
+    try {
+      cv.toBlob(function (blob) {
+        var made = null;
+        if (blob) { try { made = new File([blob], cardFileName('png'), { type: 'image/png' }); } catch (e) {} }
+        if (canShareFiles(made)) shareFileNow(made, text, title, node);
+        else fallbackShare(text, node);
+      }, 'image/png');
+      return;
+    } catch (e) {}
+  }
+  fallbackShare(text, node);
+}
+
 function renderResult() {
   if (!S.result) return;
   $('#resultEmpty').hidden = true;
@@ -6247,24 +6455,99 @@ function photoOnly() {
   if (inp) inp.click();
 }
 
-/* ------------------------------------------------------------------ 동의 */
-function paintConsent() {
-  var box = $('#consentBox');
+/* ------------------------------------------------------ 첫 실행 · 10초 세팅 */
+var obIndustry = '';
+function needWelcome() {
+  return !S.store && lsGet(K.obSkip, '0') !== '1';
+}
+function paintObChips() {
+  var box = $('#obChips');
   if (!box) return;
-  var on = S.consent === 'yes';
-  box.classList.toggle('on', on);
-  box.style.background = on ? 'var(--mint)' : 'var(--paper)';
-  box.style.color = on ? '#fff' : 'transparent';
-  var row = $('#consentRow');
-  if (row) row.setAttribute('aria-pressed', on ? 'true' : 'false');
+  box.innerHTML = '';
+  INDUSTRY_CHIPS.forEach(function (name) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (name === obIndustry ? ' on' : '');
+    b.textContent = name;
+    b.addEventListener('click', function () {
+      obIndustry = (obIndustry === name) ? '' : name;
+      paintObChips();
+      paintObSteps();
+    });
+    box.appendChild(b);
+  });
 }
-function setConsent(value) {
-  S.consent = value;
-  lsSet(K.consent, value);
-  paintConsent();
+function paintObSteps() {
+  var store = ($('#obStore') && $('#obStore').value || '').trim();
+  var desc = ($('#obDesc') && $('#obDesc').value || '').trim();
+  var hours = ($('#obHours') && $('#obHours').value || '').trim();
+  [['#obStep1', !!store], ['#obStep2', !!desc], ['#obStep3', !!hours]].forEach(function (p) {
+    var el = $(p[0]);
+    if (el) el.classList.toggle('on', p[1]);
+  });
 }
-function showConsent() { $('#consentModal').classList.add('on'); }
-function hideConsent() { $('#consentModal').classList.remove('on'); }
+function openWelcome() {
+  var m = $('#welcomeModal');
+  if (!m) return;
+  $('#obStore').value = S.store || '';
+  $('#obDesc').value = S.shopdesc || '';
+  $('#obHours').value = S.hours || '';
+  obIndustry = '';
+  paintObChips();
+  paintObSteps();
+  $('#obError').hidden = true;
+  m.classList.add('on');
+  setTimeout(function () {
+    var el = $('#obStore');
+    if (el) { try { el.focus({ preventScroll: true }); } catch (e) {} }
+  }, 280);
+}
+function closeWelcome(skipped) {
+  var m = $('#welcomeModal');
+  if (!m) return;
+  m.classList.remove('on');
+  $('#obError').hidden = true;
+  if (skipped) lsSet(K.obSkip, '1');
+}
+function saveWelcome() {
+  var store = ($('#obStore').value || '').trim();
+  var desc = ($('#obDesc').value || '').trim();
+  var hours = ($('#obHours').value || '').trim();
+  if (!store) {
+    $('#obError').hidden = false;
+    var card = $('#welcomeModal .sheet-card');
+    if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
+    try { $('#obStore').focus({ preventScroll: true }); } catch (e) {}
+    return;
+  }
+  S.store = store;
+  S.hours = hours;
+  S.shopdesc = desc;
+  S.effective = null;
+  if (obIndustry) { S.industry = obIndustry; S.manualIndustry = true; }
+  else {
+    var guessed = guessIndustry(desc);
+    if (guessed) S.industry = guessed;
+  }
+  S.storeOwned = true;
+  S.presetId = '';
+  lsSet(K.storeOwned, '1');
+  lsSet(K.obSkip, '1');
+  saveProfile();
+  lsSet(K.industry, S.industry);
+  $('#store').value = S.store;
+  $('#hours').value = S.hours;
+  $('#signature').value = S.signature;
+  $('#shopDesc').value = S.shopdesc;
+  paintIndustry(); paintStoreChip(); paintDescGuess(); paintTagSuggest(); paintWmPreview();
+  if (S.result && S.flags.card) { drawCard(); updateSaveLinks(); }
+  closeWelcome(false);
+  toast(store + ' · 내 가게로 시작합니다');
+}
+function maybeWelcome() {
+  if (!needWelcome()) return;
+  setTimeout(openWelcome, 420);
+}
 
 /* ------------------------------------------------------------------ 설정 */
 function renderFlags() {
@@ -6327,13 +6610,13 @@ function paintMemoCount() {
 function applyPreset(p) {
   S.presetId = p.id;
   S.industry = p.industry; S.tone = p.tone;
-  S.store = p.store; S.hours = p.hours; S.signature = p.signature;
+  if (!S.storeOwned) { S.store = p.store; S.hours = p.hours; S.signature = p.signature; }
   S.shopdesc = p.desc || '';
   S.tags = p.tags;
   S.effective = null;
   $('#industry').value = p.industry;
-  $('#store').value = p.store;
-  $('#hours').value = p.hours; $('#signature').value = p.signature;
+  $('#store').value = S.store;
+  $('#hours').value = S.hours; $('#signature').value = S.signature;
   $('#shopDesc').value = S.shopdesc;
   $('#tags').value = p.tags;
   $('#memo').value = p.memo;
@@ -6456,8 +6739,14 @@ function bind() {
     $('#' + id).addEventListener('input', function () {
       S[id] = $('#' + id).value;
       S.effective = null;
+      if (id === 'store' && $('#' + id).value.trim()) {
+        S.storeOwned = true;
+        lsSet(K.storeOwned, '1');
+        lsSet(K.obSkip, '1');
+      }
       saveProfile(); paintStoreChip();
       if (id === 'store') paintWmPreview();
+      if (S.result && S.flags.card && (id === 'store' || id === 'hours')) { drawCard(); updateSaveLinks(); }
     });
   });
   $('#tags').addEventListener('input', function () {
@@ -6532,15 +6821,21 @@ function bind() {
     autoSave(); renderAuto();
   });
   $('#autoFill').addEventListener('click', autoFillWeek);
-  $('#consentRow').addEventListener('click', function () {
-    setConsent(S.consent === 'yes' ? 'no' : 'yes');
-    toast(S.consent === 'yes' ? '익명 수집에 동의했어요' : '수집하지 않아요');
+  $('#shareNow').addEventListener('click', shareNow);
+
+  /* 첫 실행 · 10초 세팅 */
+  $('#obSave').addEventListener('click', saveWelcome);
+  $('#obSkip').addEventListener('click', function () { closeWelcome(true); toast('나중에 설정 탭에서 넣을 수 있어요'); });
+  $('#obSkipX').addEventListener('click', function () { closeWelcome(true); });
+  $('#obBackdrop').addEventListener('click', function () { closeWelcome(true); });
+  ['#obStore', '#obDesc', '#obHours'].forEach(function (sel) {
+    var el = $(sel);
+    if (!el) return;
+    el.addEventListener('input', function () { $('#obError').hidden = true; paintObSteps(); });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); saveWelcome(); }
+    });
   });
-  $('#consentRow').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#consentRow').click(); }
-  });
-  $('#consentYes').addEventListener('click', function () { setConsent('yes'); hideConsent(); toast('동의하고 시작합니다'); });
-  $('#consentNo').addEventListener('click', function () { setConsent('no'); hideConsent(); toast('동의하지 않아도 모든 기능을 쓸 수 있어요'); });
 
   $('#geminiSave').addEventListener('click', saveGeminiKey);
   $('#geminiTest').addEventListener('click', testGeminiKey);
@@ -6755,7 +7050,6 @@ function init() {
   paintTagSuggest();
   paintDescGuess();
   paintStoreChip();
-  paintConsent();
   paintGemini();
   var wmSel = $('#wmPos');
   if (wmSel) wmSel.value = S.wmPos || 'auto';
@@ -6774,7 +7068,8 @@ function init() {
   $('#memo').addEventListener('input', function () { ssSet('sb2.draft.memo', $('#memo').value); });
   $('#features').addEventListener('input', function () { ssSet('sb2.draft.features', $('#features').value); });
 
-  if (S.consent === null) setTimeout(showConsent, 600);
+  paintShareSub();
+  maybeWelcome();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
