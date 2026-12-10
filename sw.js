@@ -1,11 +1,11 @@
-/* SNS부스트 v3.0 — 서비스 워커 (오프라인 캐시)
+/* SNS부스트 v3.1 — 서비스 워커 (오프라인 캐시)
  *
  * 원칙
  *  · 앱 껍데기(HTML·아이콘·샘플 사진)만 캐시합니다.
  *  · 앱 데이터는 브라우저 localStorage에만 있고 서버로 나가지 않습니다.
  *  · 새 버전을 올리면 예전 캐시를 지우고 다시 받습니다.
  */
-const VERSION = 'snsboost-v3.0.1';
+const VERSION = 'snsboost-v3.1.0';
 const SCOPE = new URL('./', self.location.href);
 const SHELL = [
   '',

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBF4E6" id="themeColorMeta">
-<title>SNS부스트 v3.0</title>
+<title>SNS부스트 v3.1</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png" sizes="192x192">
@@ -605,6 +605,147 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
 .tabbar .dot{width:0;height:3px;border-radius:2px;background:var(--red);transition:width .18s}
 .tabbar button.on .dot{width:12px}
 
+/* =========================================================================
+   v3.1 · Gemini AI 엔진 · 로고 워터마크 · 설명서
+   ========================================================================= */
+.help-btn{
+  flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--paper2);display:grid;place-items:center;font-size:13px;font-weight:800;
+  color:var(--ink2);line-height:1;transition:border-color .12s,color .12s;
+}
+.help-btn:hover,.help-btn:focus-visible{border-color:var(--ink);color:var(--ink)}
+
+.ai-head{display:flex;align-items:center;gap:10px;padding:1px 0 11px}
+.ai-mark{
+  flex:0 0 auto;width:35px;height:35px;border-radius:11px;display:grid;place-items:center;
+  font-size:17px;line-height:1;color:#fff;background:linear-gradient(135deg,#7C6BFF,#DE3550 58%,#F0AE33);
+  box-shadow:2px 2px 0 var(--edge);
+}
+.ai-head b{display:flex;align-items:center;gap:5px;font-size:13.5px;letter-spacing:-.01em}
+.ai-head b i{font-style:normal;font-size:9.5px;font-weight:800;color:var(--mint);border:1px solid currentColor;border-radius:4px;padding:0 4px;line-height:1.5}
+.ai-head span{display:block;font-size:11px;color:var(--ink3);margin-top:2px;line-height:1.4}
+.key-row{display:flex;gap:6px;align-items:stretch}
+.key-row input{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;letter-spacing:.02em}
+.key-eye{
+  flex:0 0 auto;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--paper2);font-size:11.5px;font-weight:800;color:var(--ink2);
+}
+.key-eye[aria-pressed="true"]{border-color:var(--edge);background:var(--paper3);color:var(--ink)}
+.key-btns{display:grid;grid-template-columns:1.2fr 1fr .85fr;gap:6px;margin-top:8px}
+.key-btns .btn{padding:9px 4px;font-size:12px;border-radius:10px}
+.key-btns .btn[disabled]{opacity:.6;cursor:progress}
+.ai-state{
+  display:flex;align-items:flex-start;gap:7px;margin:10px 0 0;padding:9px 11px;border-radius:11px;
+  font-size:11.5px;line-height:1.5;background:var(--paper3);color:var(--ink2);
+}
+.ai-state .dot2{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--ink3);margin-top:5px}
+.ai-state b{font-weight:800}
+.ai-state.ok{background:var(--mint-soft);color:var(--ink)}
+.ai-state.ok .dot2{background:var(--mint);box-shadow:0 0 0 3px rgba(14,158,116,.16)}
+.ai-state.warn{background:var(--amber-soft);color:var(--amber-ink)}
+.ai-state.warn .dot2{background:var(--amber)}
+.ai-state.err{background:var(--red-soft);color:var(--red)}
+.ai-state.err .dot2{background:var(--red)}
+.privacy-note{display:flex;gap:7px;margin:9px 0 0;font-size:10.8px;line-height:1.55;color:var(--ink3)}
+.privacy-note em{font-style:normal;flex:0 0 auto}
+.privacy-note b{color:var(--ink2)}
+details.guide{margin-top:11px;border-top:1px dashed var(--line);padding-top:10px}
+details.guide summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--ink2);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.guide summary::-webkit-details-marker{display:none}
+details.guide summary::after{content:"+";color:var(--ink3);font-weight:800;font-size:15px;line-height:1}
+details.guide[open] summary::after{content:"−"}
+details.guide ol{margin:9px 0 0;padding-left:18px;font-size:11.5px;line-height:1.6;color:var(--ink2)}
+details.guide li{margin-top:4px}
+details.guide li b{color:var(--ink)}
+details.guide a{color:var(--mint);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+/* 로고 · 워터마크 */
+.logo-panel-row{display:flex;gap:11px;align-items:flex-start}
+.logo-box{
+  flex:0 0 auto;width:94px;height:94px;border-radius:14px;border:1.5px dashed var(--line);
+  background:var(--paper3);display:grid;place-items:center;overflow:hidden;padding:6px;
+}
+.logo-box img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.logo-box span{font-size:10.5px;color:var(--ink3);text-align:center;line-height:1.3}
+.logo-side{flex:1;min-width:0}
+.logo-btns{display:flex;gap:6px;flex-wrap:wrap}
+.logo-side p{margin:8px 0 0;font-size:10.8px;line-height:1.5;color:var(--ink3)}
+.wm-preview{position:relative;margin-top:11px;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);background:#2a231d}
+.wm-preview canvas{display:block;width:100%;height:auto}
+.wm-preview .cap{position:absolute;left:10px;top:8px;font-size:9px;font-weight:800;color:rgba(255,255,255,.7);letter-spacing:.08em}
+.range-row{display:flex;align-items:center;gap:10px;margin-top:2px}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:var(--line);outline:none;padding:0;border:0;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--red);
+  border:2px solid var(--paper2);box-shadow:0 1px 4px rgba(0,0,0,.28);cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--red);border:2px solid var(--paper2);cursor:pointer}
+input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-soft)}
+.range-val{flex:0 0 auto;min-width:44px;text-align:right;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* 결과 배지 · 사진 인식 */
+.engine-badge{
+  display:flex;align-items:center;gap:7px;margin:0 0 12px;padding:9px 12px;border-radius:12px;
+  font-size:11.5px;font-weight:800;line-height:1.4;border:1.5px solid var(--line);
+  background:var(--paper2);color:var(--ink2);
+}
+.engine-badge .eb-ico{flex:0 0 auto;font-size:13px;line-height:1}
+.engine-badge.ai{background:linear-gradient(100deg,var(--red-soft),var(--amber-soft));border-color:rgba(222,53,80,.34);color:var(--ink)}
+.engine-badge .eb-sub{margin-left:auto;font-weight:600;color:var(--ink3);font-size:10.5px;text-align:right;line-height:1.35}
+.vision-note{
+  display:flex;align-items:flex-start;gap:7px;margin:9px 0 0;padding:9px 11px;border-radius:11px;
+  background:var(--mint-soft);font-size:11.5px;line-height:1.5;color:var(--ink2);
+}
+.vision-note .vn-ico{flex:0 0 auto}
+.vision-note b{color:var(--ink);font-weight:800}
+.cta[disabled]{cursor:progress;opacity:.9}
+.cta.busy{background:var(--ink)}
+
+/* 설명서 시트 */
+.sheet-x{
+  flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--paper);display:grid;place-items:center;font-size:17px;line-height:1;color:var(--ink2);
+}
+.help-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.help-head .consent-badge{margin-bottom:2px}
+.help-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--paper3);border-radius:999px;padding:3px;margin:12px 0 4px}
+.help-tabs button{padding:8px 3px;border-radius:999px;font-size:11.5px;font-weight:800;color:var(--ink3);white-space:nowrap}
+.help-tabs button.on{background:var(--paper2);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.help-pane{display:none}
+.help-pane.on{display:block}
+.help-pane p,.help-pane h4,.help-pane .lead,.help-card p,.help-step p,.vision-note,.ai-state,.privacy-note,.tag-note,#wmState{word-break:keep-all}
+.help-os{display:block;font-size:10.5px;font-weight:800;color:var(--ink3);letter-spacing:.03em;margin:14px 0 2px}
+.help-step{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--line)}
+.help-os + .help-step{border-top:0;padding-top:4px}
+.help-step .hs-no{
+  flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+  background:var(--red);color:#fff;font-size:11.5px;font-weight:800;box-shadow:1.5px 1.5px 0 var(--edge);
+}
+.help-step h4{margin:1px 0 3px;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.help-step p{margin:0;font-size:11.8px;line-height:1.62;color:var(--ink2)}
+.help-step p + p{margin-top:4px}
+.help-step .kbd{display:inline-block;padding:1px 5px;border-radius:5px;background:var(--paper3);border:1px solid var(--line);font-size:10.8px;font-weight:700}
+.help-card{padding:12px 14px;border-radius:13px;background:var(--paper);border:1px solid var(--line);margin-top:10px}
+.help-card h4{margin:0 0 3px;font-size:12.5px;font-weight:800}
+.help-card p{margin:0;font-size:11.8px;line-height:1.6;color:var(--ink2)}
+.help-link{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:10px;
+  padding:12px 14px;border-radius:12px;background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:800;
+  text-align:left;
+}
+.help-link span{opacity:.68;font-weight:600;font-size:10.5px;white-space:nowrap}
+.help-link.alt{background:var(--paper2);color:var(--ink);border:1.5px solid var(--edge);box-shadow:2px 2px 0 var(--edge)}
+.help-link.alt span{color:var(--ink3);opacity:1}
+.modal .sheet-card{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+@media (max-width:420px){
+  .key-btns{grid-template-columns:1.15fr 1fr .8fr}
+  .logo-box{width:84px;height:84px}
+}
+
 /* ---------- wide ---------- */
 @media (min-width:900px){
   body{padding-bottom:104px}
@@ -652,6 +793,7 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important}
 }
+
 /* ---- 홈 화면 설치 안내 (PWA) ---- */
 #installBar{
   position:fixed;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;
@@ -676,11 +818,12 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
   <div class="brand">
     <div class="logo" aria-hidden="true">📣</div>
     <div class="brand-txt">
-      <div class="brand-name">SNS부스트<i>v3.0</i></div>
+      <div class="brand-name">SNS부스트<i>v3.1</i></div>
       <span class="brand-sub">사장님 원터치 SNS 스튜디오</span>
     </div>
   </div>
   <div class="top-right">
+    <button class="help-btn" id="helpBtn" type="button" aria-label="설치·사용 설명서 열기" title="설치·사용 설명서">?</button>
     <span class="demo-pill"><i></i>시연 모드</span>
     <div class="themes" id="themeBar" role="group" aria-label="색감 테마">
       <button type="button" data-theme="dark" aria-pressed="false" aria-label="다크 테마" title="다크"><i></i></button>
@@ -721,6 +864,7 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
             </div>
             <div class="samples" id="sampleRow"></div>
             <p class="media-note" id="mediaNote">JPG · PNG · WebP · MP4 · MOV · WEBM · 사진은 여러 장(캐러셀), 영상은 1개</p>
+            <div class="vision-note" id="visionNote" hidden></div>
           </div>
         </div>
 
@@ -821,6 +965,11 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
         </div>
 
         <div id="resultBody" hidden>
+          <div class="engine-badge" id="engineBadge" hidden>
+            <span class="eb-ico" id="engineBadgeIco" aria-hidden="true">✦</span>
+            <span id="engineBadgeText">기본 엔진 생성</span>
+            <span class="eb-sub" id="engineBadgeSub">내장 문구 엔진</span>
+          </div>
           <div class="pin-board">
             <div class="card-holder">
               <span class="pin" aria-hidden="true"></span>
@@ -1021,28 +1170,79 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
       </div>
     </div>
 
-    <div class="sec"><span class="num">C</span><h2>AI 엔진 (선택)</h2><span class="hint">무료 키</span></div>
+    <div class="sec"><span class="num">C</span><h2>AI 엔진 · Gemini</h2><span class="hint">무료 · 선택</span></div>
     <div class="panel">
-      <div class="field" style="margin-top:0">
-        <span class="lbl">Google Gemini API 키 <span class="tiny">무료 티어</span></span>
-        <div class="key-row">
-          <input id="geminiKey" type="password" autocomplete="new-password" placeholder="AIza...">
-          <button class="btn sm edge" id="geminiSave" type="button">저장</button>
+      <div class="ai-head">
+        <span class="ai-mark" aria-hidden="true">✦</span>
+        <div>
+          <b>Google Gemini <i>무료</i></b>
+          <span>사진을 읽고 다섯 채널 원고를 AI가 직접 씁니다</span>
         </div>
-        <p class="hintline" id="geminiState">비워두면 유지비 0원 기본 엔진으로 씁니다.</p>
       </div>
-      <div class="note" style="margin-top:10px">
-        <b>무료 키 발급 3단계</b>
+      <label class="field" style="margin-top:0" for="geminiKey">
+        <span class="lbl">Gemini API 키 <span class="tiny">AIza… 로 시작</span></span>
+        <div class="key-row">
+          <input id="geminiKey" type="password" autocomplete="new-password" spellcheck="false" placeholder="AIzaSy…">
+          <button class="key-eye" id="geminiEye" type="button" aria-label="키 보기" aria-pressed="false">보기</button>
+        </div>
+      </label>
+      <div class="key-btns">
+        <button class="btn edge" id="geminiTest" type="button">연결 테스트</button>
+        <button class="btn solid" id="geminiSave" type="button">저장</button>
+        <button class="btn ghost" id="geminiDel" type="button">삭제</button>
+      </div>
+      <p class="ai-state" id="geminiState"><span class="dot2"></span><span id="geminiStateText">키를 넣으면 <b>사진 인식 + AI 원고</b>로 바뀝니다. 비워두면 유지비 0원 기본 엔진으로 만들어요.</span></p>
+      <p class="privacy-note"><em>🔒</em><span><b>키는 이 기기에만.</b> 저장한 키는 이 기기 브라우저 저장소(localStorage)에만 남고, 제3자 서버를 거치지 않아요. 원고를 만들 때 Google Gemini 공식 API(<b>generativelanguage.googleapis.com</b>)로만 직접 보냅니다.</span></p>
+      <details class="guide">
+        <summary>무료 키 발급 4단계 (1분)</summary>
         <ol>
-          <li><b>aistudio.google.com</b> 접속 → 구글 계정 로그인</li>
-          <li><b>Get API key</b> → <b>Create API key</b></li>
-          <li>만들어진 <b>AIza...</b> 키를 위 칸에 붙여넣고 저장</li>
+          <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> 접속 → 구글 계정 로그인</li>
+          <li><b>API 키 만들기</b>(Create API key) 누르기</li>
+          <li>프로젝트를 고르고 <b>키 만들기</b> → <b>AIza…</b> 키가 나옵니다</li>
+          <li>키를 복사해 위 칸에 붙여넣고 <b>저장</b> → <b>연결 테스트</b>로 확인</li>
         </ol>
-        카드 등록 없이 무료로 시작해요. 이 데모는 오프라인이라 키를 밖으로 보내지 않고, PC 프로그램에서 사진 인식·장문 원고에 씁니다.
-      </div>
+        <p style="margin:8px 0 0">카드 등록 없이 무료로 시작하고 하루 무료 한도가 넉넉해요. 한도를 넘거나 AI가 응답하지 않으면 앱이 <b>기본 엔진으로 자동 전환</b>해서 멈추지 않습니다.</p>
+      </details>
     </div>
 
-    <div class="sec"><span class="num">D</span><h2>색감 테마</h2><span class="hint">다크 · 화이트 · 크림</span></div>
+    <div class="sec"><span class="num">D</span><h2>카드 디자인 · 로고</h2><span class="hint">워터마크</span></div>
+    <div class="panel">
+      <div class="logo-panel-row">
+        <div class="logo-box" id="logoBox"><span>로고 없음</span></div>
+        <div class="logo-side">
+          <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" hidden>
+          <div class="logo-btns">
+            <button class="btn sm edge" id="logoUpload" type="button">로고 올리기</button>
+            <button class="btn sm ghost" id="logoDel" type="button">지우기</button>
+          </div>
+          <p>배경이 투명한 PNG를 권장해요. 로고가 없으면 <b>매장명</b>이 워터마크로 들어갑니다.</p>
+        </div>
+      </div>
+      <label class="field" for="wmPos">
+        <span class="lbl">워터마크 위치</span>
+        <div class="select-wrap"><select id="wmPos">
+          <option value="auto">템플릿 추천 (자동)</option>
+          <option value="top_left">좌상단</option>
+          <option value="top_right">우상단</option>
+          <option value="bottom_right">우하단</option>
+          <option value="bottom_left">좌하단</option>
+          <option value="off">끔</option>
+        </select></div>
+      </label>
+      <div class="field">
+        <span class="lbl">투명도 <b id="wmOpacityVal">55%</b></span>
+        <div class="range-row">
+          <input id="wmOpacity" type="range" min="0" max="100" step="5" value="55" aria-label="워터마크 투명도">
+        </div>
+      </div>
+      <div class="wm-preview">
+        <canvas id="wmPreview" width="660" height="300"></canvas>
+        <span class="cap">워터마크 미리보기</span>
+      </div>
+      <p class="tag-note" id="wmState">카드를 저장할 때 로고가 함께 합성돼요.</p>
+    </div>
+
+    <div class="sec"><span class="num">E</span><h2>색감 테마</h2><span class="hint">다크 · 화이트 · 크림</span></div>
     <div class="panel" style="padding:12px">
       <div class="seg" id="themeSeg" role="group" aria-label="색감 테마">
         <button type="button" data-theme="dark">🌙 다크</button>
@@ -1051,10 +1251,10 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
       </div>
     </div>
 
-    <div class="sec"><span class="num">E</span><h2>기능 켜고 끄기</h2></div>
+    <div class="sec"><span class="num">F</span><h2>기능 켜고 끄기</h2></div>
     <div class="set-list" id="setList"></div>
 
-    <div class="sec"><span class="num">F</span><h2>오토파일럿</h2><span class="hint">정해 둔 시간에 자동</span></div>
+    <div class="sec"><span class="num">G</span><h2>오토파일럿</h2><span class="hint">정해 둔 시간에 자동</span></div>
     <div class="panel auto-panel">
       <div class="row-switch auto-top">
         <div class="txt"><b>오토파일럿 켜기</b><span>사진첩 사진을 돌려 쓰며 예약 발행해요</span></div>
@@ -1092,20 +1292,21 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
       </div>
     </div>
 
-    <div class="sec"><span class="num">G</span><h2>이 앱에 대해</h2></div>
+    <div class="sec"><span class="num">H</span><h2>이 앱에 대해</h2></div>
+    <button class="help-link" id="helpOpen2" type="button">📖 설치·사용 설명서 열기<span>1분이면 끝나요</span></button>
     <div class="note">
-      <b>SNS부스트 v3.0 데모</b><br>
-      v3.0 프로그램의 문구 엔진(6가지 문장 구조 · <span id="indCount">17</span>개 업종 · 30여 개 가게 사전 · 톤앤매너)과 카드뉴스 템플릿 10종, 다섯 채널 원고를 앱에서 그대로 만져볼 수 있게 옮겼어요.
+      <b>SNS부스트 v3.1 데모</b><br>
+      v3.0 프로그램의 문구 엔진(6가지 문장 구조 · <span id="indCount">17</span>개 업종 · 30여 개 가게 사전 · 톤앤매너)과 카드뉴스 템플릿 10종, 다섯 채널 원고를 앱에서 그대로 만져볼 수 있게 옮겼어요. v3.1에서 <b>Gemini 사진 인식 AI</b>와 <b>로고·워터마크</b>를 더했습니다.
     </div>
     <div class="note">
       <b>저장은 이 기기에</b><br>
-      매장 정보·설정·사진첩·지난 글은 이 기기에 저장돼요. 사진은 앱 밖으로 나가지 않아요.
+      매장 정보·설정·사진첩·지난 글은 이 기기에 저장돼요. <b>Gemini 키를 넣고 AI로 만들 때만</b> 그 사진과 메모가 Google Gemini로 전송되고, 키를 비우면 사진은 기기 밖으로 나가지 않아요.
     </div>
     <div class="note">
       <b>실제 발행은 v3.0 프로그램에서</b><br>
       인스타그램·스레드 계정을 연결하면 예약 발행까지 자동으로 돌아가요. 네이버 플레이스·블로그는 정해진 서식으로 복사해 붙여넣으면 돼요. 이 화면은 그 흐름을 미리 보여주는 시연 모드예요.
     </div>
-    <p class="cta-note" style="margin:14px 0 6px">SNS부스트 v3.0 · 사장님의 30초 홍보 담당</p>
+    <p class="cta-note" style="margin:14px 0 6px">SNS부스트 v3.1 · 사장님의 30초 홍보 담당</p>
   </div>
 </main>
 
@@ -1198,6 +1399,124 @@ html[data-theme="dark"] .toast{background:var(--paper3);color:var(--ink);border:
   </div>
 </div>
 
+<!-- 설치 · 사용 설명서 -->
+<div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="backdrop" id="helpBackdrop"></div>
+  <div class="sheet-card">
+    <div class="help-head">
+      <div>
+        <span class="consent-badge">SNS부스트 v3.1</span>
+        <h3 id="helpTitle">설치하고 바로 쓰는 방법</h3>
+      </div>
+      <button class="sheet-x" id="helpClose" type="button" aria-label="둘기">×</button>
+    </div>
+    <div class="help-tabs" id="helpTabs" role="tablist" aria-label="설명서 목록">
+      <button type="button" data-hp="install" class="on" role="tab" aria-selected="true">① 설치</button>
+      <button type="button" data-hp="manual" role="tab" aria-selected="false">② 사용법</button>
+      <button type="button" data-hp="ai" role="tab" aria-selected="false">③ AI 키</button>
+    </div>
+
+    <div class="help-pane on" data-hp-pane="install">
+      <p class="lead" style="margin:10px 0 0">홈 화면에 넣으면 주소칸 없이 앱처럼 열려요. 한 번 열면 오프라인에서도 열립니다.</p>
+      <span class="help-os">🌈 안드로이드 · Chrome</span>
+      <div class="help-step">
+        <span class="hs-no">1</span>
+        <div><h4>Chrome으로 링크 열기</h4><p>아래 <b>앱 주소 복사</b>를 눌러 Chrome 주소칸에 붙여넣어요.</p></div>
+      </div>
+      <div class="help-step">
+        <span class="hs-no">2</span>
+        <div><h4>설치 버튼 또는 ⋮ → 홈 화면에 추가</h4><p>주소칸 오른쪽 <b>설치</b> 아이콘을 누르거나, 오른쪽 위 <span class="kbd">⋮</span> → <b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)를 고르고 <b>설치</b>를 누르면 끝나요.</p></div>
+      </div>
+      <span class="help-os">🍎 아이폰 · Safari</span>
+      <div class="help-step">
+        <span class="hs-no">1</span>
+        <div><h4>Safari로 링크 열기</h4><p>아이폰은 Chrome이 아니라 <b>Safari</b>로 열어야 홈 화면에 넣을 수 있어요.</p></div>
+      </div>
+      <div class="help-step">
+        <span class="hs-no">2</span>
+        <div><h4>공유 ↑ → 홈 화면에 추가</h4><p>아래쪽 <b>공유</b>(↑) 버튼 → 목록에서 <b>홈 화면에 추가</b> → <b>추가</b>를 누르면 돼요.</p></div>
+      </div>
+      <div class="help-card">
+        <h4>이미 설치되어 있다면</h4>
+        <p>이 화면 상단의 <b>설치·사용 설명서</b>는 언제든 <b>설정 → 이 앱에 대해</b>에서도 열 수 있어요.</p>
+      </div>
+      <button class="help-link" id="helpCopyLink" type="button">🔗 앱 주소 복사<span>zin3377.github.io/sns-boost-app</span></button>
+      <a class="help-link alt" href="https://zin3377.github.io/sns-boost-app/" target="_blank" rel="noopener">브라우저로 바로 열기<span>↗</span></a>
+    </div>
+
+    <div class="help-pane" data-hp-pane="manual">
+      <p class="lead" style="margin:10px 0 0">사진 한 장과 한 줄 메모면 충분해요. 네 단계만 알면 끝납니다.</p>
+      <span class="help-os">① 스튜디오 · 사진 + 메모 → 카드 + 원고</span>
+      <div class="help-step">
+        <span class="hs-no">1</span>
+        <div><h4>가게 설명과 사진</h4><p>가게 설명을 한 줄 적고 사진을 올려요. Gemini 키를 넣었다면 <b>사진 속 상품·색감·분위기</b>를 읽어 <b>제품 특징</b>을 자동으로 채워 줍니다.</p></div>
+      </div>
+      <div class="help-step">
+        <span class="hs-no">2</span>
+        <div><h4>오늘의 한 줄 메모</h4><p>오늘 알릴 사실만 적어요. 예) <span class="kbd">오후 2시~5시 딸기라떼 1+1</span></p></div>
+      </div>
+      <div class="help-step">
+        <span class="hs-no">3</span>
+        <div><h4>카드뉴스 + 원고 만들기</h4><p>카드 디자인 <b>10종</b>과 <b>스레드·인스타·플레이스·블로그(제목 3안)·이벤트</b> 다섯 채널 원고가 한 번에 나와요. 카드를 누르면 디자인이 바로 바뀝니다.</p></div>
+      </div>
+      <div class="help-step">
+        <span class="hs-no">4</span>
+        <div><h4>저장 · 복사 · 발행</h4><p>카드 저장, 문구 복사로 바로 올리고, <b>OK 바로 발행</b>으로 예약까지 적어 둘 수 있어요. 상단 배지로 <b>Gemini AI 생성</b>인지 <b>기본 엔진 생성</b>인지 알 수 있어요.</p></div>
+      </div>
+      <span class="help-os">② 대화형 비서 · 짧은 단어만으로</span>
+      <div class="help-card">
+        <h4>“컨디션 파는 편의점”처럼 한 마디만</h4>
+        <p>사진과 짧은 단어만 보내면 카드와 원고를 만들어요. 이전에 입력한 다른 매장 정보는 섮이지 않고 <b>이번에 적은 단어(+사진)</b>만으로 씁니다.</p>
+      </div>
+      <div class="help-card">
+        <h4>사진만 보내기</h4>
+        <p>메모 없이 사진만 보내면 요일·시간대·가게 설명으로 한 줄 메모를 만들어 드려요.</p>
+      </div>
+      <span class="help-os">③ 로고 · 워터마크</span>
+      <div class="help-card">
+        <h4>설정 → 카드 디자인 · 로고</h4>
+        <p>로고(PNG)를 올리고 <b>위치(좌·우상단, 좌·우하단, 끔)</b>와 <b>투명도(0~100%)</b>를 정하면 카드마다 자동으로 합성됩니다. 로고가 없으면 <b>매장명</b>이 워터마크로 들어가요.</p>
+      </div>
+      <span class="help-os">④ 오토파일럿</span>
+      <div class="help-card">
+        <h4>설정 → 오토파일럿</h4>
+        <p>발행 요일과 시각, 사진 순환 방식을 정하고 <b>오토파일럿으로 이번 주 채우기</b>를 누르면 캘린더에 예약이 차요.</p>
+      </div>
+    </div>
+
+    <div class="help-pane" data-hp-pane="ai">
+      <p class="lead" style="margin:10px 0 0">구글 계정만 있으면 1분, 카드 등록 없이 무료로 쓸 수 있어요.</p>
+      <span class="help-os">제미나이 무료 키 3단계</span>
+      <div class="help-step">
+        <span class="hs-no">1</span>
+        <div><h4>aistudio.google.com/apikey 접속</h4><p>구글 계정으로 로그인해요.</p></div>
+      </div>
+      <div class="help-step">
+        <span class="hs-no">2</span>
+        <div><h4>API 키 만들기</h4><p><b>Create API key</b> → 프로젝트를 고르고 <b>키 만들기</b>를 누르면 <span class="kbd">AIza…</span> 키가 나와요.</p></div>
+      </div>
+      <div class="help-step">
+        <span class="hs-no">3</span>
+        <div><h4>설정에 붙여넣고 저장</h4><p><b>설정 → AI 엔진 · Gemini</b> 칸에 붙여넣고 <b>저장</b> → <b>연결 테스트</b>. 이제 사진 인식과 AI 원고가 켜집니다.</p></div>
+      </div>
+      <div class="help-card">
+        <h4>키는 내 폰에만 저장돼요</h4>
+        <p>키는 이 기기 저장소에만 남고, 원고를 만들 때 <b>Google Gemini 공식 API</b>로만 직접 전송됩니다. 끄고 싶으면 같은 화면에서 <b>삭제</b>를 누르면 돼요.</p>
+      </div>
+      <div class="help-card">
+        <h4>한도를 넘으면?</h4>
+        <p>앱이 멈추지 않고 <b>기본 엔진으로 자동 전환</b>해 원고를 만들어 드려요. 결과 배지에 표시됩니다.</p>
+      </div>
+      <a class="help-link alt" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">무료 키 만들러 가기<span>↗</span></a>
+    </div>
+
+    <div class="foot">
+      <button type="button" class="btn solid" id="helpDone">확인</button>
+    </div>
+    <p class="tiny-note">설정 → 이 앱에 대해에서 언제든 다시 열 수 있어요.</p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1223,7 +1542,8 @@ var K = {
   schIndex: 'sb2.schIndex', schPrefix: 'sb2.sch.', media: 'sb2.media',
   cardTemplate: 'sb3.cardTemplate', blogFmt: 'sb3.blogFmt',
   autoOn: 'sb3.autoOn', autoDays: 'sb3.autoDays', autoTime: 'sb3.autoTime',
-  autoRotate: 'sb3.autoRotate', autoTpl: 'sb3.autoTpl'
+  autoRotate: 'sb3.autoRotate', autoTpl: 'sb3.autoTpl',
+  logo: 'sb3.logo', wmPos: 'sb3.wmPos', wmOpacity: 'sb3.wmOpacity'
 };
 function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
@@ -1264,6 +1584,14 @@ var S = {
     tpl: lsGet('sb3.autoTpl', 'auto') || 'auto'
   },
   media: [], effective: null,
+  logo: lsGet(K.logo, ''), logoImg: null,
+  wmPos: lsGet(K.wmPos, 'auto') || 'auto',
+  wmOpacity: (function () {
+    var v = parseFloat(lsGet(K.wmOpacity, '55'));
+    if (isNaN(v)) v = 55;
+    return Math.max(0, Math.min(100, v)) / 100;
+  })(),
+  vision: null, visionBusy: false, visionAuto: '',
   view: 'make', mode: 'studio', slot: null, posted: false,
   library: [], history: [], schedule: [],
   chat: [], chatPhoto: null, chatBusy: false,
@@ -2873,6 +3201,591 @@ function escapeHtml(s) {
 }
 
 
+/* =========================================================================
+   Gemini AI (BYOK) — 사진 인식 + 다섯 채널 원고
+   · 키는 이 기기 localStorage 에만 있고, Google 공식 API 로만 직접 보냅니다.
+   · 실패·한도 초과·오프라인은 모두 내장 엔진으로 자동 폴백합니다.
+   ========================================================================= */
+var GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+var GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+
+function geminiErr(code, detail) { var e = new Error(code); e.code = code; e.detail = detail || ''; return e; }
+function geminiHasKey() { return !!(S.gemini && String(S.gemini).trim().length > 12); }
+function escHtml(s) { return escapeHtml(s); }
+function cleanLine(v, max) {
+  var t = String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+  return max ? t.slice(0, max) : t;
+}
+function cleanList(v, maxItems, maxLen) {
+  if (!v) return [];
+  var arr = Array.isArray(v) ? v : String(v).split(/[,、·\n]/);
+  var out = [];
+  arr.forEach(function (x) {
+    var t = cleanLine(x, maxLen);
+    if (t && out.indexOf(t) < 0) out.push(t);
+  });
+  return out.slice(0, maxItems || 5);
+}
+function clip(s, n) {
+  var t = String(s || '').trim();
+  if (t.length <= n) return t;
+  var cut = t.slice(0, n);
+  var sp = cut.lastIndexOf('\n');
+  if (sp > n * 0.6) cut = cut.slice(0, sp);
+  return cut.trim();
+}
+function fetchTimeout(url, opts, ms) {
+  return new Promise(function (resolve, reject) {
+    var done = false;
+    var ctrl = null;
+    try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+    var timer = setTimeout(function () {
+      if (done) return; done = true;
+      try { if (ctrl) ctrl.abort(); } catch (e) {}
+      reject(geminiErr('timeout'));
+    }, ms || 30000);
+    var o = {};
+    if (opts) Object.keys(opts).forEach(function (k) { o[k] = opts[k]; });
+    if (ctrl) o.signal = ctrl.signal;
+    fetch(url, o).then(function (r) {
+      if (done) return; done = true; clearTimeout(timer); resolve(r);
+    }, function (e) {
+      if (done) return; done = true; clearTimeout(timer);
+      reject(geminiErr('network', String((e && e.message) || e)));
+    });
+  });
+}
+function geminiText(data) {
+  var cands = (data && data.candidates) || [];
+  for (var i = 0; i < cands.length; i++) {
+    var parts = (cands[i].content && cands[i].content.parts) || [];
+    var t = '';
+    for (var j = 0; j < parts.length; j++) { if (parts[j] && parts[j].text) t += parts[j].text; }
+    if (t.trim()) return t;
+  }
+  if (data && data.promptFeedback && data.promptFeedback.blockReason) throw geminiErr('blocked');
+  return '';
+}
+function geminiFail(reasons) {
+  var all429 = reasons.length && reasons.every(function (r) { return /429|quota/i.test(r); });
+  var allNet = reasons.length && reasons.every(function (r) { return /network|timeout/i.test(r); });
+  var code = all429 ? 'quota' : (allNet ? 'network' : 'api');
+  return geminiErr(code, reasons.join(' / '));
+}
+function geminiCall(parts, cfg, ms) {
+  var key = String(S.gemini || '').trim();
+  if (!key) return Promise.reject(geminiErr('nokey'));
+  var tried = [];
+  function attempt(i) {
+    if (i >= GEMINI_MODELS.length) return Promise.reject(geminiFail(tried));
+    var model = GEMINI_MODELS[i];
+    var gen = { temperature: 1.0 };
+    if (cfg) Object.keys(cfg).forEach(function (k) { gen[k] = cfg[k]; });
+    var body = { contents: [{ role: 'user', parts: parts }], generationConfig: gen };
+    var url = GEMINI_BASE + model + ':generateContent?key=' + encodeURIComponent(key);
+    return fetchTimeout(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }, ms || 30000).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok) {
+          var st = (data && data.error && (data.error.status || '')) || '';
+          var msg = (data && data.error && data.error.message) || '';
+          if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED/i.test(msg + ' ' + st) || res.status === 401 || res.status === 403) {
+            throw geminiErr('key', msg || st);
+          }
+          tried.push(model + ':' + (st || res.status));
+          return attempt(i + 1);
+        }
+        var text = geminiText(data);
+        if (!text) { tried.push(model + ':empty'); return attempt(i + 1); }
+        return { text: text, model: model };
+      });
+    }, function (err) {
+      if (err && err.code === 'key') throw err;
+      tried.push(model + ':' + ((err && err.code) || 'x'));
+      return attempt(i + 1);
+    });
+  }
+  return attempt(0);
+}
+function parseJsonLoose(text) {
+  var t = String(text || '').trim();
+  t = t.replace(/^\s*```(?:json)?/i, '').replace(/```\s*$/, '').trim();
+  var s = t.indexOf('{'), e = t.lastIndexOf('}');
+  if (s >= 0 && e > s) t = t.slice(s, e + 1);
+  return JSON.parse(t);
+}
+function imageToInline(img, max, quality) {
+  try {
+    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return '';
+    var s = Math.min(1, (max || 1024) / Math.max(iw, ih));
+    var cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(iw * s));
+    cv.height = Math.max(1, Math.round(ih * s));
+    var c = cv.getContext('2d');
+    c.fillStyle = '#FFFFFF';
+    c.fillRect(0, 0, cv.width, cv.height);
+    c.drawImage(img, 0, 0, cv.width, cv.height);
+    var url = cv.toDataURL('image/jpeg', quality || 0.82);
+    return url.split(',')[1] || '';
+  } catch (e) { return ''; }
+}
+function visionPrompt(p) {
+  return [
+    '너는 사장님이 올린 홍보 사진을 읽는 도우미다. 사진에 실제로 보이는 것만 적고 없는 것은 지어내지 않는다.',
+    '업종 힌트: ' + (p.industry || '기타'),
+    '',
+    '아래 JSON 하나만 출력한다. 설명 문장이나 코드블록 없이 JSON만.',
+    '{"summary":"사진 한 줄 요약(20자 이내)","product":"사진 속 주인공 상품·메뉴 이름(보이면)","features":["눈에 보이는 특징 3~4개, 각 6~16자"],"colors":["주요 색감 2~3개"],"mood":"분위기 2~8자","keywords":["검색에 쓸 만한 단어 3~5개"]}',
+    '',
+    '규칙: 상표·로고 글자를 읽어 추측하지 않는다. 사람 얼굴은 설명하지 않는다. 가격·할인·영업시간·수상은 사진에 적혀 있지 않으면 쓰지 않는다. 특징은 실제로 보이는 재료·식감·질감·색·상태로 쓴다.'
+  ].join('\n');
+}
+function analyzePhotoVision(img, p) {
+  var b64 = imageToInline(img, 1024, 0.82);
+  if (!b64) return Promise.reject(geminiErr('image'));
+  return geminiCall([
+    { text: visionPrompt(p) },
+    { inline_data: { mime_type: 'image/jpeg', data: b64 } }
+  ], { temperature: 0.35, maxOutputTokens: 700, responseMimeType: 'application/json' }, 30000).then(function (res) {
+    var data = {};
+    try { data = parseJsonLoose(res.text); } catch (e) { data = { summary: cleanLine(res.text, 40) }; }
+    return {
+      summary: cleanLine(data.summary, 40),
+      product: cleanLine(data.product, 24),
+      features: cleanList(data.features, 4, 18),
+      colors: cleanList(data.colors, 3, 10),
+      mood: cleanLine(data.mood, 12),
+      keywords: cleanList(data.keywords, 5, 12),
+      model: res.model
+    };
+  });
+}
+function paintVisionNote(data) {
+  var box = $('#visionNote');
+  if (!box) return;
+  if (!data) { box.hidden = true; box.innerHTML = ''; return; }
+  var bits = [];
+  if (data.product) bits.push(data.product);
+  if (data.colors && data.colors.length) bits.push(data.colors.join('·'));
+  if (data.mood) bits.push(data.mood);
+  box.innerHTML = '<span class="vn-ico">🔍</span><div><b>사진 인식</b> · ' + escHtml(data.summary || '특징을 읽었어요') +
+    (bits.length ? '<br>' + escHtml(bits.join(' · ')) : '') + '</div>';
+  box.hidden = false;
+}
+function applyVision(data) {
+  if (!data) return;
+  var f = $('#features');
+  if (f) {
+    var auto = (data.features || []).join(', ').slice(0, 120);
+    if (auto && (!f.value.trim() || f.value.trim() === (S.visionAuto || ''))) {
+      f.value = auto;
+      S.visionAuto = auto;
+      ssSet('sb2.draft.features', auto);
+    }
+  }
+  paintVisionNote(data);
+}
+/* 사진에서 채운 특징은 그 사진을 뗄 때 함께 지웁니다(다른 사진·글에 섮이지 않게) */
+function clearAutoFeatures() {
+  var f = $('#features');
+  if (f && S.visionAuto && f.value.trim() === S.visionAuto) {
+    f.value = '';
+    ssSet('sb2.draft.features', '');
+  }
+  S.visionAuto = '';
+}
+function ensureVision(p) {
+  var item = S.media[S.cardIndex || 0];
+  if (!item || item.type !== 'image' || !item.img) return Promise.resolve(null);
+  if (S.vision && S.vision.src === item.src) return Promise.resolve(S.vision.data);
+  return analyzePhotoVision(item.img, p).then(function (data) {
+    S.vision = { src: item.src, data: data };
+    applyVision(data);
+    return data;
+  });
+}
+function maybeVision() {
+  if (!geminiHasKey() || S.visionBusy) return;
+  var item = S.media[S.cardIndex || 0];
+  if (!item || item.type !== 'image' || !item.img) return;
+  if (S.vision && S.vision.src === item.src) return;
+  S.visionBusy = true;
+  analyzePhotoVision(item.img, profile()).then(function (data) {
+    S.vision = { src: item.src, data: data };
+    applyVision(data);
+    toast('사진을 읽었어요 · ' + (data.summary || '특징을 채웠어요'));
+  }).catch(function () {
+    /* 사진 인식은 부가 기능 — 원고 만들 때 다시 시도합니다 */
+  }).then(function () { S.visionBusy = false; });
+}
+function copyPrompt(p, memo, tone, seed, vision) {
+  var toneLabel = TONE_LABEL[tone] || '친근';
+  var lenKey = LENGTHS[S.length] ? S.length : 'long';
+  var lenLabel = LENGTHS[lenKey];
+  var feat = (p.features || '').trim();
+  if (!feat && vision && vision.features && vision.features.length) feat = vision.features.join(', ');
+  var L = [
+    '너는 동네 소상공인의 SNS 홍보 원고를 쓰는 한국어 카피라이터다. 사장님이 준 메모와 사진 인식 결과에 있는 사실만 쓴다.',
+    '',
+    '[매장]',
+    '- 업종: ' + (p.industry || '기타'),
+    '- 상호: ' + (p.store ? p.store : '(없음 — 상호를 지어내지 말 것)'),
+    '- 가게 설명: ' + (p.desc ? p.desc : '(없음)'),
+    '- 영업시간: ' + (p.hours ? p.hours : '(없음 — 쓰지 말 것)'),
+    '- 대표 메뉴: ' + (p.signature ? p.signature : '(없음)'),
+    '- 오늘의 한 줄 메모: ' + (memo ? memo : '(없음)'),
+    '- 제품 특징: ' + (feat ? feat : '(없음)'),
+    '- 톤앤매너: ' + toneLabel,
+    '- 원고 길이: ' + lenLabel + (lenKey === 'long' ? ' (문단 5~7개)' : (lenKey === 'normal' ? ' (문단 4~5개)' : ' (2~3줄)')),
+    '- 이번 문장 조합 번호: ' + (seed + 1) + ' (같은 요청에서도 표현이 겹치지 않게)'
+  ];
+  if (vision) {
+    L.push('- 사진에서 읽은 것: ' + [vision.summary, vision.product, (vision.features || []).join(', '), vision.mood].filter(Boolean).join(' / '));
+    if (vision.colors && vision.colors.length) L.push('  → 색감(' + vision.colors.join('·') + ')과 분위기를 원고에 자연스럽게 녹여라. 사진에 없는 재료·가격·수상은 쓰지 마라.');
+  }
+  L.push('',
+    '[채널별 규칙]',
+    '1. threads: 500자 이내. 줄바꿈으로 끊은 3~6줄. 이모지 1~3개. 해시태그 금지.',
+    '2. instagram: 2200자 이내. 문단 5~7개, 문단 사이 빈 줄. 첫 문단은 스크롤을 멈추는 한 줄. 해시태그 금지(따로 붙임).',
+    '3. place: 네이버 플레이스 "소식" 형식. 첫 줄은 제목(상품·혜택·기간), 둘째 줄은 한 문장 요약, 그다음 "· 내용", "· 기간", "· 방문 팁" 같은 불릿 2~4개, 마지막 줄 방문 안내. 700자 이내.',
+    '4. blog: 제목 3안 + 본문. 제목은 검색에 걸리는 20~32자, 서로 다른 각도. 본문은 ① ② ③ 소제목으로 나눈 900~1600자 정보형. 마지막에 한 줄 마무리. 해시태그 금지.',
+    '5. event: 이벤트·할인 공지. 첫 줄 "[기간] 상품 · 혜택", 빈 줄, "✔" 불릿 2~4개, 마지막 줄 "→ 상호". 900자 이내.',
+    '',
+    '[말투]',
+    '- 사장님이 손님에게 말하듯 담백하게. 과장·감탄사 남발 금지.',
+    '- 아래 상투어는 절대 쓰지 말 것: ' + BANNED_PHRASES.join(', ') + '.',
+    '- "최고", "완벽", "특별한" 같은 빈 수식어 대신 눈에 보이는 사실을 쓴다.',
+    '- 메모에 없는 숫자(가격·할인율·수량·시간)를 만들지 않는다.',
+    '',
+    '[카드 문구]',
+    '- badge: 카드 상단 짧은 배지 (예: TODAY, 1+1, NEW MENU, TODAY ONLY) 18자 이내',
+    '- title: 카드 큰 제목. 14자 이내. 상품명 중심.',
+    '- subtitle: 24자 이내. 혜택·상호·기간 중 있는 것만.',
+    '- menu: 대표 상품명(사진·메모에서 확인된 것, 없으면 빈 문자열)',
+    '',
+    '[해시태그] 업종·상품·동네 느낌으로 채널별로 만든다. "#"로 시작, 공백 없이, 중복 금지.',
+    '- tags.threads 8~10개, tags.instagram 12~14개, tags.place 6~8개, tags.blog 8~10개, tags.event 6~8개',
+    '',
+    '[출력] 아래 키를 가진 JSON 하나만. 코드블록·설명 금지.',
+    '{"channels":{"threads":"","instagram":"","place":"","event":""},"blog":{"titles":["","",""],"body":""},"card":{"badge":"","title":"","subtitle":"","menu":""},"tags":{"threads":[],"instagram":[],"place":[],"blog":[],"event":[]}}'
+  );
+  return L.join('\n');
+}
+function sanitizeBody(t) {
+  var s = String(t || '').replace(/\r/g, '');
+  s = s.replace(/\*\*|__|`/g, '').replace(/^\s*#{2,}\s*/gm, '');
+  s = s.replace(/^\s*[-•]\s+/gm, '· ');
+  var out = s.split('\n').filter(function (line) {
+    var l = line.trim();
+    if (!l) return true;
+    if (/^#[^\s#]+(\s+#[^\s#]+)+$/.test(l)) return false;
+    return true;
+  }).join('\n');
+  return out.replace(/\n{3,}/g, '\n\n').trim();
+}
+function normTags(raw, p) {
+  var fixed = parseCustomTags(p.tags || '');
+  var out = {};
+  var cap = { threads: 10, instagram: 14, place: 8, blog: 10, event: 8 };
+  ['threads', 'instagram', 'place', 'blog', 'event'].forEach(function (k) {
+    var arr = fixed.slice();
+    var list = Array.isArray(raw && raw[k]) ? raw[k] : [];
+    list.forEach(function (t) {
+      var tag = tagOf(String(t || ''));
+      if (tag && arr.indexOf(tag) < 0) arr.push(tag);
+    });
+    out[k] = arr.slice(0, cap[k]);
+  });
+  return out;
+}
+function geminiGenerateAll(p, memo, tone, seed, vision) {
+  return geminiCall([{ text: copyPrompt(p, memo, tone, seed, vision) }], {
+    temperature: 1.05, maxOutputTokens: 4096, responseMimeType: 'application/json'
+  }, 45000).then(function (res) {
+    var data = null;
+    try { data = parseJsonLoose(res.text); } catch (e) { throw geminiErr('parse'); }
+    if (!data || !data.channels || !data.channels.threads) throw geminiErr('shape');
+    return { data: data, model: res.model };
+  });
+}
+function geminiResult(p, memo, tone, seed, vision, data, model) {
+  var base = generate(p, memo, tone, seed);
+  var ch = data.channels || {};
+  var blog = data.blog || {};
+  var titles = [];
+  (Array.isArray(blog.titles) ? blog.titles : []).forEach(function (t) {
+    var v = cleanLine(t, 60);
+    if (v && titles.indexOf(v) < 0) titles.push(v);
+  });
+  base.blogTitles.forEach(function (t) { if (titles.length < 3 && titles.indexOf(t) < 0) titles.push(t); });
+  titles = titles.slice(0, 3);
+  var body = polish(sanitizeBody(blog.body || ''));
+  if (!body) body = base.blogBody;
+  var variants = {
+    threads: clip(polish(sanitizeBody(ch.threads || '')), 500) || base.variants.threads,
+    instagram: clip(polish(sanitizeBody(ch.instagram || '')), 2200) || base.variants.instagram,
+    place: clip(polish(sanitizeBody(ch.place || '')), 700) || base.variants.place,
+    event: clip(polish(sanitizeBody(ch.event || '')), 900) || base.variants.event
+  };
+  variants.blog = (titles[0] || '') + '\n\n' + body;
+  var tags = normTags(data.tags || {}, p);
+  if (!tags.instagram.length) tags = base.hashtags;
+  var card = data.card || {};
+  base.engine = 'gemini';
+  base.model = model || 'Gemini';
+  base.vision = vision || null;
+  base.style = 'AI 원고형';
+  base.variants = variants;
+  base.hashtags = tags;
+  base.blogTitles = titles;
+  base.blogBody = body;
+  base.cardOverride = {
+    badge: cleanLine(card.badge, 18),
+    title: cleanLine(card.title, 16),
+    subtitle: cleanLine(card.subtitle, 26),
+    menu: cleanLine(card.menu, 20)
+  };
+  if (base.cardOverride.menu) { base.analysis.menu = base.cardOverride.menu; base.analysis.menuAuto = false; }
+  return base;
+}
+function composeWithGemini(p0, memo, tone, seed, opts) {
+  var useVision = !(opts && opts.vision === false);
+  var visionP = useVision ? ensureVision(p0).then(function (v) { return v; }, function () { return null; }) : Promise.resolve(null);
+  return visionP
+    .then(function (vision) {
+      var p = profile(); /* 사진 인식으로 채워진 특징까지 반영 */
+      return geminiGenerateAll(p, memo, tone, seed, vision).then(function (res) {
+        return geminiResult(p, memo, tone, seed, vision, res.data, res.model);
+      });
+    });
+}
+function fallbackMsg(err) {
+  var c = (err && err.code) || '';
+  if (c === 'quota') return 'AI 무료 한도를 넘어 기본 엔진으로 만들었어요';
+  if (c === 'key') return 'AI 키가 확인되지 않아 기본 엔진으로 만들었어요 · 설정에서 연결 테스트를 해주세요';
+  if (c === 'network' || c === 'timeout') return 'AI 서버에 닿지 못해 기본 엔진으로 만들었어요';
+  if (c === 'blocked') return '사진·문구가 AI 검열에 걸려 기본 엔진으로 만들었어요';
+  return 'AI가 응답하지 않아 기본 엔진으로 만들었어요';
+}
+function applyCardOverride(copy) {
+  var o = S.result && S.result.cardOverride;
+  if (!o) return copy;
+  if (o.badge) copy.badge = o.badge;
+  if (o.title) copy.title = o.title;
+  if (o.subtitle) copy.subtitle = o.subtitle;
+  if (o.menu) copy.menu = o.menu;
+  return copy;
+}
+function paintEngineBadge() {
+  var box = $('#engineBadge');
+  if (!box) return;
+  var r = S.result || {};
+  var tx = $('#engineBadgeText'), sub = $('#engineBadgeSub'), ico = $('#engineBadgeIco');
+  if (r.engine === 'gemini') {
+    box.classList.add('ai');
+    if (ico) ico.textContent = '✦';
+    if (tx) tx.textContent = 'Gemini AI 생성';
+    if (sub) sub.textContent = (r.vision ? '사진 인식 · ' : '') + '5채널 원고 · ' + (r.model || 'Gemini');
+  } else {
+    box.classList.remove('ai');
+    if (ico) ico.textContent = '✎';
+    if (tx) tx.textContent = '기본 엔진 생성';
+    var why = '내장 문구 엔진';
+    if (r.fallback === 'quota') why = 'AI 무료 한도 초과';
+    else if (r.fallback === 'key') why = 'AI 키 확인 필요';
+    else if (r.fallback === 'network' || r.fallback === 'timeout') why = 'AI 연결 실패';
+    else if (r.fallback) why = 'AI 오류 · 자동 전환';
+    else if (geminiHasKey()) why = 'AI 미사용 · 기본 엔진';
+    if (sub) sub.textContent = why;
+  }
+  box.hidden = false;
+}
+
+/* =========================================================================
+   브랜딩 · 로고 워터마크 (PC v3.0 card_designer 와 같은 자리·투명도 규칙)
+   ========================================================================= */
+var WM_SLOTS = {
+  classic_dark: ['bottom_right', 1330, 'light'], magazine: ['bottom_right', 1330, 'light'],
+  polaroid: ['bottom_left', 1330, 'dark'], minimal_white: ['bottom_right', 1300, 'dark'],
+  menu_price: ['bottom_right', 1330, 'light'], sale_badge: ['bottom_right', 1330, 'light'],
+  split_bottom: ['bottom_right', 1330, 'light'], glass_card: ['bottom_right', 1330, 'light'],
+  poster_bold: ['bottom_right', 1322, 'light'], warm_film: ['bottom_right', 1322, 'light']
+};
+var WM_NO_TEXT = { classic_dark: 1 };
+var WM_POS_LABEL = { auto: '템플릿 추천', top_left: '좌상단', top_right: '우상단', bottom_right: '우하단', bottom_left: '좌하단', off: '끔' };
+function wmSlotFor(key, forceTone) {
+  var pos = S.wmPos || 'auto';
+  if (pos === 'off') return null;
+  var slot = WM_SLOTS[key] || WM_SLOTS.classic_dark;
+  if (pos === 'auto') return { pos: slot[0], baseline: slot[1], tone: forceTone || slot[2] };
+  return { pos: pos, baseline: pos.indexOf('top') === 0 ? 0 : slot[1], tone: forceTone || slot[2] };
+}
+function wmLogoLayer(op) {
+  var img = S.logoImg;
+  if (!img) return null;
+  var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  if (!iw || !ih) return null;
+  var s = Math.min(280 / iw, 88 / ih, 1);
+  var w = Math.max(8, Math.round(iw * s)), h = Math.max(8, Math.round(ih * s));
+  var cv = document.createElement('canvas');
+  cv.width = w + 30; cv.height = h + 30;
+  var c = cv.getContext('2d');
+  c.globalAlpha = op;
+  c.shadowColor = 'rgba(0,0,0,' + (0.5 * op).toFixed(3) + ')';
+  c.shadowBlur = 7;
+  c.shadowOffsetX = 1;
+  c.shadowOffsetY = 2;
+  c.drawImage(img, 15, 15, w, h);
+  c.globalAlpha = 1;
+  return { canvas: cv, w: cv.width, h: cv.height };
+}
+function wmTextLayer(store, op, tone) {
+  var label = String(store || '').slice(0, 20);
+  if (!label) return null;
+  var size = 22, track = 3;
+  var probe = document.createElement('canvas').getContext('2d');
+  probe.font = '700 ' + size + 'px ' + F_SANS;
+  setLetter(probe, track);
+  var tw = probe.measureText(label).width;
+  var cv = document.createElement('canvas');
+  cv.width = Math.ceil(tw + 38); cv.height = 52;
+  var c = cv.getContext('2d');
+  c.font = '700 ' + size + 'px ' + F_SANS;
+  setLetter(c, track);
+  c.textBaseline = 'alphabetic';
+  var alpha = 240 * op;
+  if (tone !== 'light') {
+    c.fillStyle = 'rgba(255,255,255,' + (alpha * 0.45 / 255).toFixed(3) + ')';
+    c.fillText(label, 34, 37);
+  }
+  c.beginPath();
+  c.arc(12, 26, 4, 0, Math.PI * 2);
+  c.fillStyle = hexA(ACCENT, op);
+  c.fill();
+  c.fillStyle = tone === 'light' ? 'rgba(255,255,255,' + (alpha / 255).toFixed(3) + ')' : 'rgba(58,53,47,' + (alpha / 255).toFixed(3) + ')';
+  c.fillText(label, 30, 33);
+  return { canvas: cv, w: cv.width, h: cv.height };
+}
+function wmLayerFor(key, forceTone) {
+  var slot = wmSlotFor(key, forceTone);
+  if (!slot) return null;
+  var op = S.wmOpacity;
+  if (typeof op !== 'number' || isNaN(op)) op = 0.55;
+  op = Math.max(0, Math.min(1, op));
+  if (op <= 0.02) return null;
+  var layer = wmLogoLayer(op);
+  if (!layer) {
+    if (!forceTone && WM_NO_TEXT[key]) return null;
+    var store = (S.store || '').trim();
+    if (!store) store = (S.industry && S.industry !== '기타') ? S.industry : '';
+    layer = wmTextLayer(store, op, slot.tone);
+  }
+  if (!layer) return null;
+  layer.slot = slot;
+  return layer;
+}
+function drawWatermark(ctx, key) {
+  var layer = wmLayerFor(key);
+  if (!layer) return;
+  var s = layer.slot, margin = 58;
+  var x = s.pos.indexOf('left') >= 0 ? margin - 15 : (CW - layer.w - margin + 15);
+  var y = s.pos.indexOf('top') === 0 ? margin : (s.baseline - 33);
+  y = Math.max(0, Math.min(y, CH - layer.h));
+  ctx.drawImage(layer.canvas, Math.round(x), Math.round(y));
+}
+function paintWmPreview() {
+  var cv = $('#wmPreview');
+  if (!cv) return;
+  var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.clearRect(0, 0, W, H);
+  var g = c.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#3A2C24'); g.addColorStop(0.55, '#7C5A44'); g.addColorStop(1, '#2A211C');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.globalAlpha = 0.18; c.fillStyle = '#FFD9A8';
+  c.beginPath(); c.arc(W * 0.74, H * 0.36, H * 0.2, 0, Math.PI * 2); c.fill();
+  c.globalAlpha = 0.14; c.fillStyle = '#000000';
+  c.fillRect(0, H * 0.7, W, H * 0.3);
+  c.globalAlpha = 1;
+  var key = (S.result && S.copy) ? currentTemplateKey() : 'classic_dark';
+  var layer = wmLayerFor(key, 'light');
+  if (layer) {
+    var sc = Math.min(1, (W - 40) / layer.w, (H - 28) / layer.h);
+    var w = layer.w * sc, h = layer.h * sc;
+    var s = layer.slot, m = 15;
+    var x = s.pos.indexOf('left') >= 0 ? m : W - w - m;
+    var y = s.pos.indexOf('top') === 0 ? m : H - h - m;
+    c.drawImage(layer.canvas, Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  }
+  var state = $('#wmState');
+  if (state) {
+    var posLabel = WM_POS_LABEL[S.wmPos || 'auto'] || '템플릿 추천';
+    state.innerHTML = (S.logoImg ? '<b>로고 워터마크</b>' : '<b>매장명 워터마크</b>') + ' · ' + posLabel +
+      ' · 투명도 ' + Math.round((S.wmOpacity || 0) * 100) + '%' +
+      (S.wmPos === 'off' ? ' · 카드에 넣지 않아요' : '');
+  }
+}
+function paintLogoBox() {
+  var box = $('#logoBox');
+  if (!box) return;
+  box.innerHTML = S.logo ? '<img src="' + S.logo + '" alt="가게 로고">' : '<span>로고 없음</span>';
+}
+function setLogoImage(src) {
+  S.logo = src || '';
+  if (!src) {
+    S.logoImg = null;
+    paintLogoBox(); paintWmPreview();
+    if (S.copy && S.flags.card) { drawCard(); updateSaveLinks(); }
+    return;
+  }
+  var im = new Image();
+  im.onload = function () {
+    S.logoImg = im;
+    paintLogoBox(); paintWmPreview();
+    if (S.copy && S.flags.card) { drawCard(); updateSaveLinks(); }
+  };
+  im.onerror = function () { toast('로고 이미지를 열지 못했어요'); };
+  im.src = src;
+}
+function shrinkLogo(dataUrl, max) {
+  max = max || 480;
+  return new Promise(function (resolve) {
+    var im = new Image();
+    im.onload = function () {
+      var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+      var s = Math.min(1, max / Math.max(iw, ih));
+      var cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(iw * s));
+      cv.height = Math.max(1, Math.round(ih * s));
+      cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+      var out = dataUrl;
+      try { out = cv.toDataURL('image/png'); } catch (e) { out = dataUrl; }
+      if (out.length > 900000 && max > 200) { shrinkLogo(dataUrl, 260).then(resolve); return; }
+      resolve(out);
+    };
+    im.onerror = function () { resolve(dataUrl); };
+    im.src = dataUrl;
+  });
+}
+function saveLogoFile(file) {
+  if (!file) return;
+  if (!/^image\//.test(file.type || '')) { toast('이미지 파일만 올릴 수 있어요'); return; }
+  if (file.size > 6 * 1024 * 1024) { toast('로고는 6MB까지 올릴 수 있어요'); return; }
+  readFileAsDataUrl(file).then(function (url) {
+    if (!url) { toast('로고를 읽지 못했어요'); return; }
+    return shrinkLogo(url, 480).then(function (src) {
+      if (!lsSet(K.logo, src)) { toast('로고를 저장하지 못했어요 · 더 작은 PNG로 올려주세요'); return; }
+      setLogoImage(src);
+      paintWmPreview();
+      toast('로고를 등록했어요 · 카드마다 함께 들어갑니다');
+    });
+  });
+}
+
 /* ------------------------------------------------------------- 카드 그리기 */
 var CW = 1080, CH = 1350;
 var ACCENT = '#E23A5A', ACCENT_DEEP = '#8F1F3C';
@@ -3523,6 +4436,7 @@ function drawCard() {
   ctx.clearRect(0, 0, CW, CH);
   var key = currentTemplateKey();
   drawCardInto(ctx, key, c, img);
+  drawWatermark(ctx, key);
 
   var cap = $('#cardCapRight');
   if (cap) cap.textContent = ((S.cardTemplate || 'auto') === 'auto' ? '자동 · ' : '') + TEMPLATE_LABELS[key];
@@ -4016,6 +4930,8 @@ function addMediaFiles(files) {
             item2.thumb = makeThumb(im);
             finished();
             if (S.media.length === 1 && !S.result) toast('사진을 넣었어요');
+            S.vision = null;
+            setTimeout(function () { maybeVision(); }, 120);
           };
           im.onerror = function () { finished(); };
           im.src = src;
@@ -4051,7 +4967,11 @@ function loadSample(src, name) {
   S.cardIndex = 0;
   var item = mediaUrlItem(src, name || '사진');
   var im = new Image();
-  im.onload = function () { item.img = im; item.thumb = makeThumb(im); paintMedia(); };
+  im.onload = function () {
+    item.img = im; item.thumb = makeThumb(im); paintMedia();
+    S.vision = null;
+    setTimeout(function () { maybeVision(); }, 120);
+  };
   im.onerror = function () { toast('사진을 열지 못했어요'); paintMedia(); };
   im.src = src;
   S.media.push(item);
@@ -4064,6 +4984,8 @@ function removeMedia(idx) {
   if (item.src && item.src.indexOf('blob:') === 0) { try { URL.revokeObjectURL(item.src); } catch (e) {} }
   S.media.splice(idx, 1);
   if ((S.cardIndex || 0) >= S.media.length) S.cardIndex = 0;
+  if (S.vision && S.vision.src === item.src) clearAutoFeatures();
+  S.vision = null; paintVisionNote(null);
   paintMedia();
   if (S.result) { drawCard(); updateSaveLinks(); }
 }
@@ -4071,6 +4993,8 @@ function clearMedia(notice) {
   S.media.forEach(function (m) { if (m.src && m.src.indexOf('blob:') === 0) { try { URL.revokeObjectURL(m.src); } catch (e) {} } });
   S.media = [];
   S.cardIndex = 0;
+  clearAutoFeatures();
+  S.vision = null; paintVisionNote(null);
   paintMedia();
   if (S.result) { drawCard(); updateSaveLinks(); }
   if (notice) toast('사진을 모두 뺐어요. 글자만으로 만들게요');
@@ -4198,7 +5122,11 @@ function useLibrary(item) {
     } else {
       var m = mediaUrlItem(item.src, item.name);
       var im = new Image();
-      im.onload = function () { m.img = im; m.thumb = item.thumb; paintMedia(); };
+      im.onload = function () {
+        m.img = im; m.thumb = item.thumb; paintMedia();
+        S.vision = null;
+        setTimeout(function () { maybeVision(); }, 120);
+      };
       im.src = item.src;
       S.media.push(m);
     }
@@ -4399,7 +5327,7 @@ function renderResult() {
   $('#resultEmpty').hidden = true;
   $('#resultBody').hidden = false;
   var p = profile();
-  S.copy = cardCopy(S.result.analysis, p, $('#memo').value || '');
+  S.copy = applyCardOverride(cardCopy(S.result.analysis, p, $('#memo').value || ''));
   S.posted = false;
   S.blogPick = 0;
   $('#posted').hidden = true;
@@ -4423,8 +5351,17 @@ function renderResult() {
     S.slot = slotTimes(S.industry)[0];
     renderSlots();
   }
+  paintEngineBadge();
+}
+var makeBusy = false;
+function setMakeBusy(on) {
+  makeBusy = !!on;
+  var btn = $('#makeBtn'), sub = $('#makeSub');
+  if (btn) { btn.disabled = !!on; btn.classList.toggle('busy', !!on); }
+  if (sub) sub.textContent = on ? 'AI가 쓰고 있어요…' : LENGTHS[S.length];
 }
 function doMake() {
+  if (makeBusy) return;
   S.autoMemo = false;
   var memo = ($('#memo').value || '').trim();
   if (!memo) {
@@ -4437,26 +5374,78 @@ function doMake() {
   S.tone = S.tone || 'friendly';
   S.seed = (S.seed + 1) % 97;
   S.slot = null;
-  S.result = generate(profile(), memo, S.tone, S.seed);
-  renderResult();
-  show('result');
-  if (S.result.style) {
-    toast('완성됐어요 · ' + S.result.style + ' · ' + LENGTHS[S.result.length] + (inputNow && inputNow.industry ? ' · ' + inputNow.industry + ' 기준' : ''));
+
+  if (!geminiHasKey()) {
+    S.result = generate(profile(), memo, S.tone, S.seed);
+    S.result.engine = 'local';
+    renderResult();
+    show('result');
+    if (S.result.style) {
+      toast('완성됐어요 · ' + S.result.style + ' · ' + LENGTHS[S.result.length] + (inputNow && inputNow.industry ? ' · ' + inputNow.industry + ' 기준' : ''));
+    }
+    return;
   }
+  runGeminiMake(memo, inputNow);
+}
+function runGeminiMake(memo, inputNow) {
+  setMakeBusy(true);
+  var tone = S.tone, seed = S.seed;
+  composeWithGemini(profile(), memo, tone, seed).then(function (r) {
+    S.result = r;
+    renderResult();
+    show('result');
+    toast('완성됐어요 · Gemini AI' + (r.vision ? ' · 사진 인식' : '') + ' · 5채널 원고');
+  }).catch(function (err) {
+    var r = generate(profile(), memo, tone, seed);
+    r.engine = 'local';
+    r.fallback = (err && err.code) || 'error';
+    S.result = r;
+    renderResult();
+    show('result');
+    toast(fallbackMsg(err));
+    if (inputNow && inputNow.industry) { /* 업종은 이미 applyInputContext 가 저장 */ }
+  }).then(function () { setMakeBusy(false); });
 }
 function doRewrite() {
-  if (!S.result) return;
+  if (!S.result || makeBusy) return;
   S.autoMemo = false;
   S.seed += 1;
-  S.result = generate(profile(), $('#memo').value || '', S.tone, S.seed);
   S.posted = false;
   $('#posted').hidden = true;
-  S.copy = cardCopy(S.result.analysis, profile(), $('#memo').value || '');
   S.blogPick = 0;
-  renderCopy();
-  if (S.flags.card) { drawCard(); renderTplStrip(); updateSaveLinks(); }
-  renderSlots();
-  toast('다른 문장 조합으로 다시 썼어요');
+  var memo = $('#memo').value || '';
+
+  if (!geminiHasKey()) {
+    S.result = generate(profile(), memo, S.tone, S.seed);
+    S.result.engine = 'local';
+    S.copy = applyCardOverride(cardCopy(S.result.analysis, profile(), memo));
+    renderCopy();
+    if (S.flags.card) { drawCard(); renderTplStrip(); updateSaveLinks(); }
+    renderSlots();
+    paintEngineBadge();
+    toast('다른 문장 조합으로 다시 썼어요');
+    return;
+  }
+
+  var btn = $('#rewrite');
+  makeBusy = true;
+  if (btn) { btn.disabled = true; btn.classList.add('busy'); }
+  var tone = S.tone, seed = S.seed;
+  composeWithGemini(profile(), memo, tone, seed).then(function (r) {
+    S.result = r;
+    renderResult();
+    toast('Gemini AI로 다시 썼어요' + (r.vision ? ' · 사진 인식' : ''));
+  }).catch(function (err) {
+    var r = generate(profile(), memo, tone, seed);
+    r.engine = 'local';
+    r.fallback = (err && err.code) || 'error';
+    S.result = r;
+    renderResult();
+    toast(fallbackMsg(err));
+  }).then(function () {
+    makeBusy = false;
+    if (btn) { btn.disabled = false; btn.classList.remove('busy'); }
+  });
 }
 
 /* ------------------------------------------------------------------ 발행 */
@@ -5072,59 +6061,100 @@ function sendChat(text) {
   clearChatPhoto();
   chatWork(memo, photo, auto);
 }
+function chatBubbleFor(r, memo, auto) {
+  var indLabel = (r.analysis && r.analysis.industry && r.analysis.industry !== '기타') ? r.analysis.industry : '';
+  var head = auto
+    ? '사진만 보내서 오늘 요일·시간대·가게 설명으로 한 줄 메모를 자동으로 썼어요.\n"' + memo + '"'
+    : '메모 "' + memo + '"' + (indLabel ? ' → ' + indLabel + ' 기준' : '');
+  var aiLine;
+  if (r.engine === 'gemini') {
+    aiLine = '\n✦ Gemini AI가 ' + (r.vision ? '사진을 읽고 ' : '') + '5채널 원고를 썼어요.';
+  } else if (geminiHasKey()) {
+    aiLine = '\n' + fallbackMsg({ code: r.fallback }) + '.';
+  } else {
+    aiLine = '\n기본 엔진으로 만들었어요. 설정에서 Gemini 키를 넣으면 사진 인식 AI로 바뀝니다.';
+  }
+  var note = (r.engine === 'gemini' && auto && !r.vision)
+    ? '\n사진 속 물건은 사진이 잘 보이면 함께 읽어 드려요.'
+    : '';
+  return head + aiLine + '\n카드뉴스와 ' + LENGTHS[S.length] + ' 원고를 만들었어요. 마음에 들면 OK 발행을 눌러주세요.' + note;
+}
 function chatWork(memo, photo, auto) {
+  if (S.chatBusy) return;
   S.chatBusy = true;
   S.autoMemo = !!auto;
   var typing = $('#chatTyping');
   if (typing) typing.hidden = false;
-  setTimeout(function () {
-    try {
-      if (photo && photo.type === 'image' && photo.img) {
-        S.media = [];
-        S.cardIndex = 0;
-        S.media.push({ type: 'image', name: photo.name || '사진', src: photo.src, img: photo.img, thumb: photo.thumb || makeThumb(photo.img) });
-      } else if (photo && photo.type === 'video') {
-        S.media = [{ type: 'video', name: photo.name, src: photo.src, poster: photo.poster, thumb: photo.poster || '', file: photo.file }];
-        S.cardIndex = 0;
-      }
-      if (S.shopdesc && !$('#shopDesc').value) $('#shopDesc').value = S.shopdesc;
-      /* 이번에 적은 단어(예: "컨디션 파는 편의점")만으로 업종·상품을 잡습니다.
-         저장된 상호·영업시간은 업종이 같을 때만 함께 씁니다.
-         앞서 보낸 메시지의 업종은 남기지 않습니다(매번 이번 입력으로만). */
-      var inputNow = applyInputContext(memo);
-      $('#memo').value = memo;
-      paintMemoCount();
-      S.length = 'long';
-      paintLength();
-      S.tone = S.tone || 'friendly';
-      S.seed = (S.seed + 1) % 97;
-      S.result = generate(profile(), memo, S.tone, S.seed);
+
+  var ready = new Promise(function (resolve) { setTimeout(resolve, 450); });
+  ready.then(function () {
+    if (photo && photo.type === 'image' && photo.img) {
+      S.media = [];
+      S.cardIndex = 0;
+      S.media.push({ type: 'image', name: photo.name || '사진', src: photo.src, img: photo.img, thumb: photo.thumb || makeThumb(photo.img) });
+      S.vision = null;
+    } else if (photo && photo.type === 'video') {
+      S.media = [{ type: 'video', name: photo.name, src: photo.src, poster: photo.poster, thumb: photo.poster || '', file: photo.file }];
+      S.cardIndex = 0;
+      S.vision = null;
+    } else {
+      /* 이번 메시지에 사진이 없으면 앞서 쓰던 사진은 쓰지 않습니다 — 입력한 단어만으로 만듭니다 */
+      S.media = [];
+      S.cardIndex = 0;
+      clearAutoFeatures();
+      S.vision = null;
+      paintVisionNote(null);
+    }
+    if (S.shopdesc && !$('#shopDesc').value) $('#shopDesc').value = S.shopdesc;
+    /* 이번에 적은 단어(예: "컨디션 파는 편의점")만으로 업종·상품을 잡습니다.
+       저장된 상호·영업시간은 업종이 같을 때만 함께 씁니다.
+       앞서 보낸 메시지의 업종은 남기지 않습니다(매번 이번 입력으로만). */
+    applyInputContext(memo);
+    $('#memo').value = memo;
+    paintMemoCount();
+    S.length = 'long';
+    paintLength();
+    S.tone = S.tone || 'friendly';
+    S.seed = (S.seed + 1) % 97;
+
+    var p = profile(), tone = S.tone, seed = S.seed;
+    var sendBot = function (r) {
+      S.result = r;
       renderResult();
-      S.copy = cardCopy(S.result.analysis, profile(), memo);
+      S.copy = applyCardOverride(cardCopy(r.analysis, profile(), memo));
       drawCard();
-      var img = cardDataUrl();
-      var copy = S.result.variants.instagram || S.result.variants.threads || '';
-      var tags = (S.result.hashtags.instagram || []).join(' ');
-      var indLabel = (S.effective && S.effective.industry && S.effective.industry !== '기타') ? S.effective.industry : '';
-      var botHead = auto
-        ? '사진만 보내서 오늘 요일·시간대·가게 설명으로 한 줄 메모를 자동으로 썼어요.\n"' + memo + '"'
-        : '메모 "' + memo + '"' + (indLabel ? ' → ' + indLabel + ' 기준' : '');
-      /* 오프라인 미니앱은 사진 속 사물을 보지 못합니다 — 숨기지 않고 한 줄로 안내합니다. */
-      var botNote = auto
-        ? '\n오프라인 데모라 사진 속 물건은 직접 읽지 못해요. 상품명이나 한두 단어만 같이 적어 주시면 딱 맞춰 써드릴게요!'
-        : '';
       pushMsg({
         role: 'bot', ts: Date.now(),
-        text: botHead + '\n카드뉴스와 ' + LENGTHS[S.length] + ' 원고를 만들었어요. 마음에 들면 OK 발행을 눌러주세요.' + botNote,
-        card: { image: img, copy: copy, tags: tags, memo: memo }
+        text: chatBubbleFor(r, memo, auto),
+        card: {
+          image: cardDataUrl(),
+          copy: r.variants.instagram || r.variants.threads || '',
+          tags: (r.hashtags.instagram || []).join(' '),
+          memo: memo
+        }
       });
-    } catch (e) {
-      pushMsg({ role: 'bot', ts: Date.now(), text: '만드는 중에 문제가 생겼어요. 다시 한 번 보내주시겠어요?' });
-    } finally {
-      S.chatBusy = false;
-      if (typing) typing.hidden = true;
+    };
+
+    if (!geminiHasKey()) {
+      var r0 = generate(p, memo, tone, seed);
+      r0.engine = 'local';
+      sendBot(r0);
+      return null;
     }
-  }, 700);
+    return composeWithGemini(p, memo, tone, seed, { vision: !!photo }).then(function (r) {
+      sendBot(r);
+    }).catch(function (err) {
+      var r = generate(profile(), memo, tone, seed);
+      r.engine = 'local';
+      r.fallback = (err && err.code) || 'error';
+      sendBot(r);
+    });
+  }).catch(function () {
+    pushMsg({ role: 'bot', ts: Date.now(), text: '만드는 중에 문제가 생겼어요. 다시 한 번 보내주시겠어요?' });
+  }).then(function () {
+    S.chatBusy = false;
+    if (typing) typing.hidden = true;
+  });
 }
 function publishFromBot(m) {
   if (!S.result) return;
@@ -5419,6 +6449,7 @@ function bind() {
       S[id] = $('#' + id).value;
       S.effective = null;
       saveProfile(); paintStoreChip();
+      if (id === 'store') paintWmPreview();
     });
   });
   $('#tags').addEventListener('input', function () {
@@ -5503,21 +6534,151 @@ function bind() {
   $('#consentYes').addEventListener('click', function () { setConsent('yes'); hideConsent(); toast('동의하고 시작합니다'); });
   $('#consentNo').addEventListener('click', function () { setConsent('no'); hideConsent(); toast('동의하지 않아도 모든 기능을 쓸 수 있어요'); });
 
-  $('#geminiSave').addEventListener('click', function () {
-    var v = ($('#geminiKey').value || '').trim();
-    if (!v) {
-      lsDel(K.gemini); S.gemini = '';
-      paintGemini();
-      toast('키를 비웠어요. 기본 엔진으로 씁니다');
-      return;
-    }
-    if (!/^AIza[0-9A-Za-z_\-]{20,}$/.test(v)) { toast('AIza... 형태의 키인지 확인해 주세요'); return; }
-    S.gemini = v;
-    var ok = lsSet(K.gemini, v);
-    if (!ok) { toast('이 기기에 저장하지 못했어요'); return; }
-    paintGemini();
-    toast('이 기기에만 저장했어요');
+  $('#geminiSave').addEventListener('click', saveGeminiKey);
+  $('#geminiTest').addEventListener('click', testGeminiKey);
+  $('#geminiDel').addEventListener('click', deleteGeminiKey);
+  $('#geminiEye').addEventListener('click', function () {
+    var input = $('#geminiKey'), btn = $('#geminiEye');
+    if (!input || !btn) return;
+    var show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+    btn.textContent = show ? '숨기기' : '보기';
+    btn.setAttribute('aria-label', show ? '키 숨기기' : '키 보기');
   });
+  $('#geminiKey').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); saveGeminiKey(); }
+  });
+
+  $('#logoUpload').addEventListener('click', function () { $('#logoFile').click(); });
+  $('#logoFile').addEventListener('change', function (e) {
+    var file = (e.target.files || [])[0];
+    e.target.value = '';
+    if (file) saveLogoFile(file);
+  });
+  $('#logoDel').addEventListener('click', function () {
+    if (!S.logo) { toast('등록된 로고가 없어요'); return; }
+    lsDel(K.logo);
+    setLogoImage('');
+    paintWmPreview();
+    toast('로고를 지웠어요 · 매장명 워터마크로 대신합니다');
+  });
+  $('#wmPos').addEventListener('change', function () {
+    S.wmPos = this.value || 'auto';
+    lsSet(K.wmPos, S.wmPos);
+    paintWmPreview();
+    if (S.copy && S.flags.card) { drawCard(); updateSaveLinks(); }
+  });
+  var wmSlider = $('#wmOpacity');
+  function applyWmOpacity() {
+    var v = parseInt(wmSlider.value, 10);
+    if (isNaN(v)) v = 55;
+    S.wmOpacity = v / 100;
+    var val = $('#wmOpacityVal');
+    if (val) val.textContent = v + '%';
+    paintWmPreview();
+    if (S.copy && S.flags.card) { drawCard(); updateSaveLinks(); }
+  }
+  if (wmSlider) {
+    wmSlider.addEventListener('input', applyWmOpacity);
+    wmSlider.addEventListener('change', function () { applyWmOpacity(); lsSet(K.wmOpacity, String(Math.round(S.wmOpacity * 100))); });
+  }
+
+  $('#helpBtn').addEventListener('click', function () { openHelp('install'); });
+  $('#helpOpen2').addEventListener('click', function () { openHelp('install'); });
+  $('#helpClose').addEventListener('click', closeHelp);
+  $('#helpDone').addEventListener('click', closeHelp);
+  $('#helpBackdrop').addEventListener('click', closeHelp);
+  $$('#helpTabs button').forEach(function (b) {
+    b.addEventListener('click', function () { selectHelpTab(b.getAttribute('data-hp')); });
+  });
+  $('#helpCopyLink').addEventListener('click', function () {
+    copyText('https://zin3377.github.io/sns-boost-app/', '설치 링크를 복사했어요');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && $('#helpModal').classList.contains('on')) closeHelp();
+  });
+}
+
+/* ------------------------------------------------------------ AI 키 · 설명서 */
+function setGeminiState(kind, html) {
+  var el = $('#geminiState');
+  if (!el) return;
+  el.className = 'ai-state' + (kind ? ' ' + kind : '');
+  el.innerHTML = '<span class="dot2"></span><span id="geminiStateText">' + html + '</span>';
+}
+function saveGeminiKey() {
+  var input = $('#geminiKey');
+  if (!input) return;
+  var v = (input.value || '').trim();
+  if (!v) { toast('키를 입력해 주세요'); input.focus(); return; }
+  if (!/^AIza[0-9A-Za-z_\-]{20,}$/.test(v)) { toast('AIza… 형태의 키인지 확인해 주세요'); input.focus(); return; }
+  if (!lsSet(K.gemini, v)) { toast('이 기기에 저장하지 못했어요'); return; }
+  S.gemini = v;
+  input.value = '';
+  input.type = 'password';
+  var eye = $('#geminiEye');
+  if (eye) { eye.textContent = '보기'; eye.setAttribute('aria-pressed', 'false'); }
+  paintGemini();
+  setGeminiState('ok', '<b>이 기기에만 저장했어요</b> · 아래 <b>연결 테스트</b>로 확인해 보세요');
+  toast('키를 저장했어요 · 이 기기에만 있습니다');
+}
+function deleteGeminiKey() {
+  if (!S.gemini) { toast('저장된 키가 없어요'); return; }
+  lsDel(K.gemini);
+  S.gemini = '';
+  var input = $('#geminiKey');
+  if (input) input.value = '';
+  paintGemini();
+  toast('키를 지웠어요 · 기본 엔진으로 만듭니다');
+}
+function testGeminiKey() {
+  var btn = $('#geminiTest');
+  if (!geminiHasKey()) { toast('먼저 키를 저장해 주세요'); return; }
+  if (btn && btn.disabled) return;
+  var old = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
+  setGeminiState('', 'Google Gemini에 연결하는 중…');
+  geminiCall([{ text: '연결 확인입니다. 한국어로 "연결됨"이라고만 답하세요.' }], { temperature: 0, maxOutputTokens: 24 }, 15000)
+    .then(function (res) {
+      setGeminiState('ok', '<b>연결됨</b> · ' + escHtml(res.model) + ' 응답 확인 · 이제 사진 인식과 AI 원고가 켜집니다');
+      toast('Gemini 연결에 성공했어요');
+    })
+    .catch(function (err) {
+      var c = err && err.code;
+      if (c === 'key') setGeminiState('err', '<b>키가 올바르지 않아요</b> · 값을 다시 확인해 주세요');
+      else if (c === 'quota') setGeminiState('warn', '<b>무료 한도를 넘었어요</b> · 잠시 후 다시 시도해 주세요');
+      else if (c === 'network' || c === 'timeout') setGeminiState('warn', '<b>AI 서버에 닿지 못했어요</b> · 인터넷 연결을 확인해 주세요. 앱 안 화면에서 막히면 브라우저(설치한 웹앱)에서 시도해 보세요.');
+      else setGeminiState('warn', '<b>응답을 받지 못했어요</b> · 잠시 뒤 다시 시도해 주세요');
+    })
+    .then(function () {
+      if (btn) { btn.disabled = false; btn.textContent = old; }
+    });
+}
+function openHelp(tab) {
+  var m = $('#helpModal');
+  if (!m) return;
+  selectHelpTab(tab || 'install');
+  m.classList.add('on');
+  var card = m.querySelector('.sheet-card');
+  if (card) card.scrollTop = 0;
+}
+function closeHelp() {
+  var m = $('#helpModal');
+  if (m) m.classList.remove('on');
+}
+function selectHelpTab(name) {
+  if (!name) name = 'install';
+  $$('#helpTabs button').forEach(function (b) {
+    var on = b.getAttribute('data-hp') === name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  $$('#helpModal .help-pane').forEach(function (p) {
+    p.classList.toggle('on', p.getAttribute('data-hp-pane') === name);
+  });
+  var card = $('#helpModal .sheet-card');
+  if (card) card.scrollTop = 0;
 }
 
 function paintRange() {
@@ -5530,11 +6691,12 @@ function paintRange() {
 function paintGemini() {
   var el = $('#geminiState');
   var input = $('#geminiKey');
-  if (input) input.value = '';
+  if (input && document.activeElement !== input) input.value = '';
   if (!el) return;
-  el.innerHTML = S.gemini
-    ? '<b>키 저장됨</b> · 이 기기에만 있고 이 데모에서는 밖으로 보내지 않아요. PC 프로그램에서 사진 인식·장문 원고에 쓰여요.'
-    : '비워두면 유지비 0원 기본 엔진으로 씁니다.';
+  el.className = 'ai-state' + (S.gemini ? ' ok' : '');
+  el.innerHTML = '<span class="dot2"></span><span id="geminiStateText">' + (S.gemini
+    ? '<b>키 저장됨</b> — 사진 인식 + Gemini 원고로 만들어요. 키는 이 기기에만 있고, 원고를 만들 때만 Google로 갑니다.'
+    : '키를 넣으면 <b>사진 인식 + AI 원고</b>로 바뀝니다. 비워두면 유지비 0원 기본 엔진으로 만들어요.') + '</span>';
 }
 
 function restoreLastResult() {
@@ -5587,6 +6749,16 @@ function init() {
   paintStoreChip();
   paintConsent();
   paintGemini();
+  var wmSel = $('#wmPos');
+  if (wmSel) wmSel.value = S.wmPos || 'auto';
+  var wmPct = Math.round((S.wmOpacity == null ? 0.55 : S.wmOpacity) * 100);
+  var wmS = $('#wmOpacity');
+  if (wmS) wmS.value = String(wmPct);
+  var wmV = $('#wmOpacityVal');
+  if (wmV) wmV.textContent = wmPct + '%';
+  paintLogoBox();
+  setLogoImage(S.logo);
+  paintWmPreview();
   bind();
   restoreLastResult();
 
@@ -5602,7 +6774,6 @@ else init();
 
 })();
 </script>
-
 <!-- 홈 화면 설치 안내 -->
 <div id="installBar" role="region" aria-label="앱 설치" hidden>
   <div class="ib-txt"><b>SNS부스트를 홈 화면에?</b><span>앱처럼 한 번에 열려요</span></div>
