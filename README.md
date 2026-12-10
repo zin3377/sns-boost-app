@@ -49,6 +49,7 @@ index.html            웹앱 본체 (v3.2 단일 페이지)
 manifest.json         PWA 매니페스트 (standalone, 아이콘 192/512/maskable)
 sw.js                 Service Worker — 앱 껍데기 오프라인 캐시 (snsboost-v3.2.8)
 icons/                아이콘 (192 · 512 · maskable 512)
+intro/                소개·홍보 랜딩 페이지 — https://zin3377.github.io/sns-boost-app/intro/
 samples/              샘플 사진 3장 (따라 하기용)
 android/              Android WebView 앱 (Gradle, MainActivity)
 server/               자동발행 서버 (Cloudflare Worker · OAuth · 예약 Cron · 테스트)
