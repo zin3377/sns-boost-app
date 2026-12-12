@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자동 운행일지 개인정보 처리방침 | ㈜폼컴퍼니</title>
+<meta name="description" content="자동 운행일지(com.formcompany.autodrivelog) 앱의 개인정보 처리방침입니다. 모든 운행기록은 사용자 기기 안에서만 저장되며 서버로 전송되지 않습니다.">
+<meta name="robots" content="index, follow">
+<style>
+  :root{
+    --ink:#16202b;
+    --ink-soft:#43525f;
+    --line:#dfe5ea;
+    --bg:#ffffff;
+    --bg-soft:#f5f8fa;
+    --accent:#1f6feb;
+    --accent-soft:#eaf2fe;
+    --warn:#8a5a00;
+    --warn-bg:#fff8e6;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg-soft);
+    color:var(--ink);
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px}
+  .sheet{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:44px 44px 52px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -12px rgba(16,24,40,.10)}
+  header.doc{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:32px}
+  .eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:5px 12px;margin-bottom:14px}
+  h1{font-size:30px;line-height:1.3;margin:0 0 12px;letter-spacing:-.02em;font-weight:800}
+  .meta{font-size:14px;color:var(--ink-soft);margin:0}
+  .meta span{display:inline-block;margin-right:14px;white-space:nowrap}
+  h2{font-size:19.5px;line-height:1.45;margin:44px 0 6px;padding-top:6px;letter-spacing:-.01em;font-weight:800;scroll-margin-top:16px}
+  h2 .num{color:var(--accent);margin-right:8px;font-variant-numeric:tabular-nums}
+  h3{font-size:16px;margin:22px 0 4px;font-weight:700;color:var(--ink)}
+  p{margin:8px 0 0}
+  ul,ol{margin:8px 0 0;padding-left:20px}
+  li{margin:4px 0}
+  li::marker{color:#8b9aa8}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(31,111,235,.35)}
+  a:hover{border-bottom-color:var(--accent)}
+  strong{font-weight:700}
+  .summary{margin:0 0 6px;border:1px solid #cfe2ff;background:#f2f8ff;border-radius:12px;padding:20px 22px}
+  .summary h2{margin:0 0 10px;font-size:16px;padding:0;color:#0b4aa2}
+  .summary ol{counter-reset:s;list-style:none;padding:0;margin:0}
+  .summary li{counter-increment:s;position:relative;padding-left:26px;margin:7px 0;font-size:15px}
+  .summary li::before{content:counter(s);position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:#1f6feb;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+  .callout{border-left:3px solid var(--accent);background:var(--bg-soft);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0 0;font-size:15px}
+  .callout.warn{border-left-color:#e0a800;background:var(--warn-bg);color:#4a3a12}
+  .callout p{margin:0}
+  .callout p + p{margin-top:8px}
+  .toc{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0 0;background:#fcfdfe}
+  .toc h2{margin:0 0 8px;padding:0;font-size:14px;color:var(--ink-soft);letter-spacing:.02em;font-weight:700}
+  .toc ol{columns:2;column-gap:28px;margin:0;padding-left:18px;font-size:14.5px;line-height:1.9}
+  .toc li{break-inside:avoid}
+  .toc a{color:var(--ink-soft);border-bottom:none}
+  .toc a:hover{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:14.5px}
+  caption{caption-side:top;text-align:left;font-size:13px;color:var(--ink-soft);padding-bottom:6px}
+  th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+  th{background:#f4f7f9;font-weight:700;white-space:nowrap}
+  td ul{margin:0;padding-left:16px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px;background:#eef2f6;color:#43525f;white-space:nowrap}
+  .tag.ok{background:#e8f7ee;color:#15683c}
+  .tag.no{background:#fdecec;color:#a32626}
+  footer.doc{margin-top:52px;border-top:1px solid var(--line);padding-top:22px;font-size:14px;color:var(--ink-soft)}
+  footer.doc strong{color:var(--ink)}
+  .contact{background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0 0;font-size:15px}
+  @media (max-width:640px){
+    body{font-size:15.5px}
+    .wrap{padding:14px 12px 56px}
+    .sheet{padding:26px 20px 34px;border-radius:12px}
+    h1{font-size:24px}
+    h2{font-size:17.5px;margin-top:36px}
+    .toc ol{columns:1}
+    th,td{padding:8px 9px}
+    table{font-size:14px}
+    .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  }
+  @media print{
+    body{background:#fff;font-size:10.5pt;line-height:1.6}
+    .wrap{max-width:none;padding:0}
+    .sheet{border:0;box-shadow:none;border-radius:0;padding:0}
+    .toc{display:none}
+    h2{page-break-after:avoid;margin-top:20pt}
+    table,tr,td,th{page-break-inside:avoid}
+    a{color:var(--ink);border-bottom:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<article class="sheet">
+
+<header class="doc">
+  <span class="eyebrow">개인정보 처리방침 · PRIVACY POLICY</span>
+  <h1>자동 운행일지 개인정보 처리방침</h1>
+  <p class="meta">
+    <span>시행일 2026년 12월 12일</span>
+    <span>문서 버전 1.0</span>
+    <span>앱 패키지 com.formcompany.autodrivelog</span>
+  </p>
+</header>
+
+<div class="summary">
+  <h2>한눈에 보기</h2>
+  <ol>
+    <li><strong>서버가 없습니다.</strong> 운영자는 이용자의 운행기록을 받아 두는 서버를 두지 않으며, 계정 가입도 없습니다.</li>
+    <li><strong>운행기록은 기기 안에만 저장됩니다.</strong> 위치·주행거리·출발지·도착지·메일 주소·차량 정보는 모두 이용자 휴대폰의 앱 저장 공간에만 남습니다.</li>
+    <li><strong>광고·분석·추적 도구를 쓰지 않습니다.</strong> 광고 SDK, 분석 SDK, 위치 판매, 프로파일링이 없습니다.</li>
+    <li><strong>기기 밖으로 나가는 것은 세 가지뿐입니다.</strong> ① 공휴일 정보 내려받기(개인정보 없음) ② 주소 변환을 위한 운영체제(OS) 지오코더 질의 ③ 이용자가 직접 누를 때 열리는 메일·공유 화면.</li>
+    <li><strong>지우는 권한은 이용자에게 있습니다.</strong> 앱 안에서 기록을 삭제할 수 있고, 앱을 삭제하면 기기에 저장된 모든 자료가 함께 사라집니다.</li>
+  </ol>
+</div>
+
+<nav class="toc" aria-label="목차">
+  <h2>목차</h2>
+  <ol>
+    <li><a href="#s1">적용 범위와 운영자 정보</a></li>
+    <li><a href="#s2">처리하는 개인정보 항목</a></li>
+    <li><a href="#s3">개인정보 처리 목적</a></li>
+    <li><a href="#s4">보유 및 이용 기간, 파기</a></li>
+    <li><a href="#s5">제3자 제공 (없음)</a></li>
+    <li><a href="#s6">처리 위탁 (없음)</a></li>
+    <li><a href="#s7">국외 이전 (해당 없음)</a></li>
+    <li><a href="#s8">기기 밖으로 나가는 통신</a></li>
+    <li><a href="#s9">안전성 확보 조치</a></li>
+    <li><a href="#s10">이용자의 권리와 행사 방법</a></li>
+    <li><a href="#s11">위치정보 처리에 관한 사항</a></li>
+    <li><a href="#s12">앱 권한과 그 목적</a></li>
+    <li><a href="#s13">자동 수집 장치·광고 식별자</a></li>
+    <li><a href="#s14">아동의 개인정보</a></li>
+    <li><a href="#s15">보호책임자와 문의·구제</a></li>
+    <li><a href="#s16">방침의 변경</a></li>
+  </ol>
+</nav>
+
+<h2 id="s1"><span class="num">1.</span>적용 범위와 운영자 정보</h2>
+<p>이 개인정보 처리방침은 <strong>자동 운행일지</strong>(패키지 <code>com.formcompany.autodrivelog</code>, 이하 “앱”)에 적용됩니다. 앱은 업무용 승용차 운행일지를 자동으로 기록하고 국세청 고시 별지 서식의 엑셀(.xlsx) 파일을 만들어 주는 안드로이드 앱입니다.</p>
+<div class="contact">
+  <strong>운영자</strong> 정병진 (㈜폼컴퍼니 대표) · <strong>문의</strong> <a href="mailto:bbb.zin3377@gmail.com">bbb.zin3377@gmail.com</a><br>
+  <strong>주소</strong> 광주광역시 (상세 주소는 위 메일로 요청하시면 안내해 드립니다.)
+</div>
+<p>앱은 Google Play 스토어를 통해서만 배포되며, 이 방침은 앱 화면(설정 → 개인정보 처리방침)과 스토어 등록정보에서 같은 URL로 확인할 수 있습니다.</p>
+
+<h2 id="s2"><span class="num">2.</span>처리하는 개인정보 항목</h2>
+<p>앱이 <strong>이용자 기기 안에서</strong> 만들어 저장하는 정보는 아래와 같습니다. 운영자는 이 가운데 어느 항목도 서버로 전송받지 않습니다.</p>
+
+<div class="scroll">
+<table>
+  <caption>표 1. 앱이 기기 안에서 저장하는 정보</caption>
+  <thead>
+    <tr><th>구분</th><th>항목</th><th>만들어지는 시점</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>위치정보</td>
+      <td>GPS 좌표(위도·경도), 주행 중 이동 경로에서 계산한 주행거리. <strong>백그라운드 위치</strong> 포함 — 화면이 꺼져 있거나 앱이 앞에 없을 때도 기록</td>
+      <td>블루투스 자동 시작 또는 ‘주행 시작’을 누른 때부터 주행 종료까지</td>
+    </tr>
+    <tr>
+      <td>운행기록</td>
+      <td>주행 시작·종료 일시, 주행거리(km), 출발지·도착지 주소와 좌표, 운행 목적(일반 업무용·출퇴근용·비업무·미분류), 비고, 거래처명, 계기판 누적거리(주행 전·후), 자동 시작 여부</td>
+      <td>주행이 끝나 저장될 때</td>
+    </tr>
+    <tr>
+      <td>차량·사업자 정보<br>(이용자가 직접 입력)</td>
+      <td>차량명, 차량번호, 회사명, 사업자등록번호, 부서, 성명, 기준 계기판 누적거리</td>
+      <td>설정 화면에서 입력할 때</td>
+    </tr>
+    <tr>
+      <td>자주 가는 장소<br>(이용자가 직접 입력)</td>
+      <td>장소 이름, 주소, 좌표, 분류(거래처/현장·집·회사)</td>
+      <td>설정 화면에서 등록할 때</td>
+    </tr>
+    <tr>
+      <td>블루투스 기기 정보</td>
+      <td>‘내 차 블루투스’로 지정한 차량 기기의 이름·주소(MAC). 연결·해제 신호로 자동 기록을 시작·종료하는 데만 사용</td>
+      <td>차량 기기를 고를 때</td>
+    </tr>
+    <tr>
+      <td>이메일 주소</td>
+      <td>운행기록부를 보낼 주소 <strong>최대 3곳</strong>(세무사·본인·회사 등)</td>
+      <td>설정 화면에서 입력할 때</td>
+    </tr>
+    <tr>
+      <td>앱 설정값</td>
+      <td>주말·공휴일 동작 모드, 화면 테마, 알림 설정, 공휴일 피드 주소와 마지막 확인 결과·시각, 내장 공휴일 달력 캐시</td>
+      <td>설정을 바꾸거나 앱을 열 때</td>
+    </tr>
+    <tr>
+      <td>내보낸 파일</td>
+      <td>운행기록부 엑셀(.xlsx)·CSV 파일. 앱의 임시 폴더에 만들어지고, 이용자가 메일·공유로 보낼 때만 다른 앱에 전달</td>
+      <td>내보내기를 실행할 때</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout">
+  <p><strong>저장 위치:</strong> 위 정보는 안드로이드 앱 전용 저장 공간(SharedPreferences <code>drive_log_prefs</code>)과 앱 임시 폴더에만 저장됩니다. 다른 앱은 접근할 수 없고, 운영자도 볼 수 없습니다.</p>
+  <p><strong>수집하지 않는 것:</strong> 이름·전화번호·주소록·사진·통화기록·문자·결제정보·광고 식별자·기기 고유번호(IMEI 등)를 수집하지 않습니다. 회원가입·로그인이 없어 계정 정보도 없습니다.</p>
+</div>
+
+<h2 id="s3"><span class="num">3.</span>개인정보 처리 목적</h2>
+<ul>
+  <li><strong>업무용 승용차 운행일지 작성</strong> — 주행을 자동으로 기록하고 업무 사용 거리와 업무사용비율을 계산합니다.</li>
+  <li><strong>세무 증빙 서류 생성</strong> — 국세청 고시 별지 서식에 맞춘 엑셀(.xlsx)·CSV 운행기록부를 만듭니다.</li>
+  <li><strong>자동 기록 실행</strong> — 차량 블루투스 연결을 알아보고, 화면이 꺼져 있어도 주행을 시작·종료합니다.</li>
+  <li><strong>주말·공휴일 판정</strong> — 토·일요일과 법정 공휴일에는 기본값으로 자동 기록을 멈추고 이용자에게 묻습니다.</li>
+  <li><strong>메일 발행 보조</strong> — 저장한 주소로 보낼 메일 화면을 미리 채워 엽니다. 매월 1일 알림도 이용자가 누를 때만 발송 화면이 열립니다.</li>
+  <li><strong>주소 표시</strong> — 좌표를 “○○동” 형태의 주소로 바꿔 운행기록부에 적습니다.</li>
+</ul>
+<p>위 목적과 다른 용도로 이용하지 않으며, 목적이 바뀌면 이 방침을 고쳐 먼저 알립니다.</p>
+
+<h2 id="s4"><span class="num">4.</span>보유 및 이용 기간, 파기</h2>
+<ul>
+  <li><strong>보유 기간:</strong> 이용자가 앱에서 삭제하거나 앱을 삭제할 때까지. 운영자는 별도 사본을 갖지 않으므로 운영자 쪽의 보유 기간은 없습니다.</li>
+  <li><strong>이용자의 삭제:</strong> 주행 기록은 앱의 기록 목록에서 한 건씩 또는 기간 단위로 삭제할 수 있고, 설정 화면에서 저장한 장소·메일 주소·차량 정보를 지울 수 있습니다.</li>
+  <li><strong>앱 삭제 시:</strong> 안드로이드가 앱 전용 저장 공간을 함께 지우므로, 기기에 저장된 운행기록·설정·메일 주소가 모두 파기됩니다. 내보낸 파일도 앱 임시 폴더와 함께 사라집니다.</li>
+  <li><strong>이미 보낸 메일·파일:</strong> 이용자가 메일로 보냈거나 다른 앱으로 공유한 파일은 받는 사람의 메일함·저장소에 남습니다. 이 부분은 앱이 지울 수 없으므로, 필요하면 메일함에서 직접 삭제해 주세요.</li>
+  <li><strong>안드로이드 자동 백업:</strong> 기기 설정에서 ‘백업’이 켜져 있으면 앱의 설정·운행기록(SharedPreferences)이 이용자의 Google 계정 백업에 포함될 수 있습니다. 이는 안드로이드 운영체제의 기능이며, 기기 설정 → 시스템 → 백업에서 끌 수 있습니다. 앱은 내보낸 파일과 캐시는 백업 대상에서 제외합니다.</li>
+</ul>
+
+<h2 id="s5"><span class="num">5.</span>제3자 제공 (없음)</h2>
+<p>운영자는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 판매·대여·광고 목적 제공이 없으며, 제공을 요구받는 경우에도 이용자의 별도 동의 없이는 응하지 않습니다.</p>
+<p>다만 <strong>이용자가 직접 실행하는 전송</strong>은 있습니다. ‘메일 보내기’나 ‘공유’를 누르면 안드로이드 공유 화면이 열리고, 이용자가 고른 메일 앱·메신저로 운행기록부 파일이 전달됩니다. 이 전송은 이용자의 선택으로 이루어지며, 받는 곳의 개인정보 처리는 그 서비스의 방침을 따릅니다. 앱이 스스로 메일을 발송하는 기능은 없습니다.</p>
+
+<h2 id="s6"><span class="num">6.</span>처리 위탁 (없음)</h2>
+<p>운영자는 개인정보 처리 업무를 외부에 위탁하지 않습니다. 앱에는 광고·분석·결제·고객관리 SDK가 들어 있지 않습니다.</p>
+
+<h2 id="s7"><span class="num">7.</span>국외 이전 (해당 없음)</h2>
+<p>운영자가 개인정보를 국외로 이전하는 경우는 없습니다. 다만 8절의 공휴일 정보 내려받기는 공개 정적 호스팅(GitHub, 미국)에 접속하는 과정에서 <strong>접속 IP와 앱 이름이 담긴 요청 헤더</strong>가 그 서버의 접속 기록에 남을 수 있습니다. 앱은 이 값을 저장하거나 이용하지 않고, 요청 본문에 이용자의 어떤 정보도 담지 않습니다.</p>
+
+<h2 id="s8"><span class="num">8.</span>기기 밖으로 나가는 통신</h2>
+<p>앱이 네트워크를 쓰는 경우는 아래 세 가지가 전부입니다.</p>
+
+<div class="scroll">
+<table>
+  <caption>표 2. 네트워크 통신 내역</caption>
+  <thead>
+    <tr><th>통신</th><th>무엇을 보내나</th><th>언제</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>공휴일 정보 내려받기</strong><br><code>https://zin3377.github.io/sns-boost-app/feeds/auto-drive-log/holidays.json</code></td>
+      <td>파일을 받기만 합니다. 요청에는 이용자 정보가 없고, 앱을 구분하는 값(<code>AutoDriveLog/1.0 (Android)</code>)과 캐시 확인용 헤더(ETag·Last-Modified)만 붙습니다. 받은 내용은 공휴일 날짜 목록입니다.</td>
+      <td>앱을 열거나 설정에 들어올 때 마지막 확인에서 24시간이 지났으면 1회, 또는 이용자가 [지금 업데이트]를 누를 때</td>
+    </tr>
+    <tr>
+      <td><strong>주소 변환(역지오코딩)</strong><br>안드로이드 <code>Geocoder</code>(운영체제 기능)</td>
+      <td>주행이 끝난 지점의 좌표. “○○동” 같은 주소를 얻기 위해서입니다. 앱은 운영체제에 좌표를 넘기고 결과 주소만 받아 기기에 저장합니다. 좌표가 기기 밖으로 전달되는지는 기기의 운영체제·제조사 설정(위치 서비스)에 따르며, 앱이 별도 서버로 보내는 코드는 없습니다.</td>
+      <td>주행이 저장될 때</td>
+    </tr>
+    <tr>
+      <td><strong>메일·공유 화면 열기</strong><br>안드로이드 공유(ACTION_SEND)</td>
+      <td>운행기록부 파일과 미리 채운 제목·본문. 이용자가 고른 메일 앱이 실제 발송을 맡습니다.</td>
+      <td>이용자가 [메일 보내기]·[저장/공유]를 누를 때, 또는 매월 1일 알림을 눌러 [바로 보내기]를 고를 때</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout">
+  <p>모든 통신은 <strong>HTTPS</strong>만 허용하며, 앱은 평문(http) 통신을 차단합니다(<code>usesCleartextTraffic=false</code>). 공휴일 주소는 이용자가 설정에서 바꿀 수 있지만 <code>https://</code> 주소만 받습니다.</p>
+</div>
+
+<h2 id="s9"><span class="num">9.</span>안전성 확보 조치</h2>
+<ul>
+  <li><strong>서버 미보관:</strong> 개인정보를 모아 두는 서버가 없어 대량 유출 위험이 없습니다.</li>
+  <li><strong>앱 전용 저장 공간:</strong> 안드로이드 앱 샌드박스 안에 저장되어 다른 앱이 읽을 수 없습니다.</li>
+  <li><strong>전송 구간 보호:</strong> HTTPS만 허용하고, 받은 공휴일 자료는 형식 검사를 통과한 경우에만 반영합니다.</li>
+  <li><strong>기록 보호:</strong> 주행 저장 때마다 직전 정상본을 백업하고, 저장본이 손상되면 원본을 보존한 채 백업본으로 동작합니다. 진행 중 주행은 체크포인트로 남겨 앱이 꺼져도 기록을 잃지 않게 합니다.</li>
+  <li><strong>최소 권한:</strong> 기능에 필요한 권한만 요청하고, 위치 권한은 이용자가 언제든 회수할 수 있습니다.</li>
+</ul>
+
+<h2 id="s10"><span class="num">10.</span>이용자의 권리와 행사 방법</h2>
+<p>이용자는 개인정보 보호법 제35조부터 제37조에 따라 언제든지 자신의 개인정보를 열람·정정·삭제하고 처리 정지를 요구할 수 있습니다. 앱은 정보를 운영자 서버에 두지 않으므로, 아래처럼 <strong>앱 안에서 직접</strong> 행사하시면 즉시 반영됩니다.</p>
+<div class="scroll">
+<table>
+  <thead><tr><th>권리</th><th>앱에서 하는 방법</th></tr></thead>
+  <tbody>
+    <tr><td>열람</td><td>메인 화면의 오늘·이번 달 주행거리와 기록 목록, [운행기록부 내보내기]로 전체 기록을 파일로 확인</td></tr>
+    <tr><td>정정</td><td>기록을 눌러 시각·거리·목적·비고를 수정, 설정에서 차량·장소·메일 주소 변경</td></tr>
+    <tr><td>삭제</td><td>기록을 길게 눌러 삭제, 설정에서 저장 항목 삭제. 앱을 삭제하면 기기 내 모든 자료가 파기됩니다.</td></tr>
+    <tr><td>처리 정지</td><td>설정에서 자동 기록을 끄거나, 안드로이드 설정에서 위치·블루투스 권한을 회수하거나, 앱을 삭제</td></tr>
+  </tbody>
+</table>
+</div>
+<p>앱에서 처리되지 않거나 도움이 필요하면 <a href="mailto:bbb.zin3377@gmail.com">bbb.zin3377@gmail.com</a>으로 알려 주세요. 운영자는 확인 후 지체 없이(늦어도 10일 이내) 답하고 필요한 조치를 안내합니다. 대리인이 행사하는 경우 위임장을 요청할 수 있습니다.</p>
+
+<h2 id="s11"><span class="num">11.</span>위치정보 처리에 관한 사항</h2>
+<p>앱은 「위치정보의 보호 및 이용 등에 관한 법률」에 따라 아래 내용을 알립니다.</p>
+<div class="scroll">
+<table>
+  <thead><tr><th>알려야 하는 사항</th><th>내용</th></tr></thead>
+  <tbody>
+    <tr><td>수집·이용 목적</td><td>업무용 승용차 운행일지의 주행 경로·주행거리 기록, 출발지·도착지 주소 표시</td></tr>
+    <tr><td>수집하는 위치정보</td><td>GPS로 얻은 위도·경도(정확한 위치)와 이를 바탕으로 계산한 주행거리·주소. 앱이 화면에 없을 때(백그라운드)의 위치도 포함</td></tr>
+    <tr><td>보유 기간</td><td>이용자가 앱에서 삭제하거나 앱을 삭제할 때까지. 위치정보는 기기 안에만 저장되며 운영자에게 전송되지 않습니다.</td></tr>
+    <tr><td>제3자 제공</td><td>없음. 위치정보를 판매·제공하지 않습니다.</td></tr>
+    <tr><td>동의 거부 권리와 불이익</td><td>위치 권한을 허용하지 않아도 앱은 설치·실행되지만, 자동 기록과 운행일지 작성 기능은 동작하지 않습니다. ‘대략적 위치’만 허용하면 거리 정확도가 떨어집니다. ‘항상 허용’을 선택하지 않으면 화면이 꺼진 상태의 자동 기록이 되지 않습니다.</td></tr>
+    <tr><td>동의 철회 방법</td><td>안드로이드 설정 → 애플리케이션 → 자동 운행일지 → 권한 → 위치에서 언제든 변경·철회할 수 있습니다. 철회하면 그 시점부터 위치를 수집하지 않습니다.</td></tr>
+    <tr><td>통보 방법</td><td>앱 첫 실행 안내 화면과 이 방침으로 알리며, 권한 요청은 안드로이드 표준 화면으로 진행합니다.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>앱은 위치정보를 광고·마케팅·통계 목적으로 이용하지 않으며, 이용자의 위치를 실시간으로 제3자에게 보여 주는 기능이 없습니다. 만 8세 이하 아동 등의 보호의무자 동의가 필요한 이용자는 대상이 아닙니다(업무용 앱).</p>
+
+<h2 id="s12"><span class="num">12.</span>앱 권한과 그 목적</h2>
+<div class="scroll">
+<table>
+  <caption>표 3. 안드로이드 권한</caption>
+  <thead><tr><th>권한</th><th>목적</th><th>거부 시</th></tr></thead>
+  <tbody>
+    <tr><td>정확한 위치 / 대략적 위치<br><code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code></td><td>주행 경로와 거리 계산</td><td>주행 기록 불가</td></tr>
+    <tr><td>백그라운드 위치<br><code>ACCESS_BACKGROUND_LOCATION</code></td><td>화면이 꺼져 있거나 앱을 보고 있지 않을 때 블루투스로 시작된 주행 기록</td><td>수동 ‘주행 시작’으로만 기록</td></tr>
+    <tr><td>근처 기기(블루투스)<br><code>BLUETOOTH_CONNECT</code> (안드로이드 12+), <code>BLUETOOTH</code>·<code>BLUETOOTH_ADMIN</code> (8~11)</td><td>내 차 블루투스 연결·해제 감지로 자동 시작·종료</td><td>수동 기록만 가능</td></tr>
+    <tr><td>알림<br><code>POST_NOTIFICATIONS</code> (안드로이드 13+)</td><td>주행 중 상시 알림, 주말 운행 질문, 자동 시작 실패·월간 발행 안내</td><td>알림을 받지 못함</td></tr>
+    <tr><td>포그라운드 서비스(위치)<br><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_LOCATION</code></td><td>주행 중 위치 기록을 안드로이드 규격에 맞게 유지</td><td>백그라운드 기록 불가</td></tr>
+    <tr><td>재부팅 완료<br><code>RECEIVE_BOOT_COMPLETED</code></td><td>재부팅 뒤 중단된 주행을 부분 기록으로 정리</td><td>재부팅 시 진행 중 기록 정리 불가</td></tr>
+    <tr><td>배터리 최적화 예외<br><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td><td>화면이 꺼진 상태에서 자동 시작이 막히지 않게 함</td><td>자동 시작이 지연될 수 있음</td></tr>
+    <tr><td>인터넷, 네트워크 상태<br><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td><td>주소 변환, 공휴일 정보 확인</td><td>주소가 좌표로 표시, 공휴일은 내장 달력 사용</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="s13"><span class="num">13.</span>자동 수집 장치·광고 식별자</h2>
+<p>앱은 쿠키, 웹 비콘, 광고 식별자(GAID), 기기 고유 식별자를 사용하거나 수집하지 않습니다. 앱 안에 웹 화면(웹뷰)이나 광고 영역이 없습니다. 행태정보를 분석해 맞춤형 광고를 제공하는 기능도 없습니다.</p>
+
+<h2 id="s14"><span class="num">14.</span>아동의 개인정보</h2>
+<p>앱은 사업자의 업무용 차량 운행일지 작성을 위한 성인 사용자 대상 앱으로, 만 14세 미만 아동을 대상으로 하지 않습니다. 아동의 개인정보를 알면서 수집하지 않으며, 그런 사실을 알게 되면 지체 없이 파기합니다.</p>
+
+<h2 id="s15"><span class="num">15.</span>보호책임자와 문의·구제</h2>
+<div class="contact">
+  <strong>개인정보 보호책임자</strong> 정병진 (㈜폼컴퍼니 대표)<br>
+  <strong>문의 메일</strong> <a href="mailto:bbb.zin3377@gmail.com">bbb.zin3377@gmail.com</a>
+</div>
+<p>개인정보 처리에 관한 문의·불만·피해 구제는 위 메일로 접수해 주세요. 운영자는 접수일부터 10일 이내에 답변합니다. 아래 기관에도 도움을 요청할 수 있습니다.</p>
+<ul>
+  <li>개인정보 분쟁조정위원회 — 국번 없이 1833-6972, <a href="https://www.kopico.go.kr" target="_blank" rel="noopener">www.kopico.go.kr</a></li>
+  <li>개인정보침해 신고센터(한국인터넷진흥원) — 국번 없이 118, <a href="https://privacy.kisa.or.kr" target="_blank" rel="noopener">privacy.kisa.or.kr</a></li>
+  <li>대검찰청 사이버수사과 — 국번 없이 1301, <a href="https://www.spo.go.kr" target="_blank" rel="noopener">www.spo.go.kr</a></li>
+  <li>경찰청 사이버수사국 — 국번 없이 182, <a href="https://cyberbureau.police.go.kr" target="_blank" rel="noopener">cyberbureau.police.go.kr</a></li>
+</ul>
+<p>위치정보에 관한 문의는 방송미디어통신위원회 위치정보보호 관련 창구를 통해서도 접수할 수 있습니다.</p>
+
+<h2 id="s16"><span class="num">16.</span>방침의 변경</h2>
+<p>이 방침을 바꿀 때는 시행일 최소 7일 전에 앱 화면과 이 페이지에 공지합니다. 이용자에게 불리한 변경은 30일 전에 알립니다. 바뀐 방침은 시행일부터 적용됩니다.</p>
+<div class="scroll">
+<table>
+  <thead><tr><th>버전</th><th>시행일</th><th>주요 내용</th></tr></thead>
+  <tbody>
+    <tr><td>1.0</td><td>2026-12-12</td><td>최초 제정 — Google Play 출시에 맞춰 위치·블루투스·로컬 저장 구조와 통신 내역을 공개</td></tr>
+  </tbody>
+</table>
+</div>
+
+<footer class="doc">
+  <p><strong>자동 운행일지</strong> · 패키지 com.formcompany.autodrivelog · 운영자 정병진(㈜폼컴퍼니) · 문의 <a href="mailto:bbb.zin3377@gmail.com">bbb.zin3377@gmail.com</a></p>
+  <p>이 문서는 2026년 12월 12일부터 적용됩니다. · <a href="#top">맨 위로</a></p>
+</footer>
+
+</article>
+</div>
+</body>
+</html>
