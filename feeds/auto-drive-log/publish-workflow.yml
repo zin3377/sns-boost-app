@@ -1,0 +1,64 @@
+# 공휴일 피드(holidays.json) 생성·검증.
+#
+# 앱의 내장 달력(core/HolidayCalendar)에서 기준 데이터를 뽑고, GitHub Secret
+# DATA_GO_KR_SERVICE_KEY 가 있으면 한국천문연구원 특일정보 API 결과를 합친다.
+# 키가 없어도 내장 달력만으로 유효한 피드를 만들므로 파이프라인은 멈추지 않는다.
+#
+# 공개 배포본은 공개 저장소 zin3377/sns-boost-app 의 feeds/auto-drive-log/ 에서 같은 방식으로
+# 만들어 GitHub Pages 로 서빙한다(https://zin3377.github.io/sns-boost-app/feeds/auto-drive-log/holidays.json).
+# 이 워크플로는 그 파일이 될 결과를 미리 만들어 스키마 계약을 지키는지 검증한다.
+name: 공휴일 피드 갱신
+
+on:
+  schedule:
+    # 매일 06:00 KST (UTC 21:00 전날)
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/**'
+      - 'app/src/main/java/com/formcompany/autodrivelog/core/HolidayCalendar.java'
+      - 'app/src/main/java/com/formcompany/autodrivelog/core/Lunisolar.java'
+      - 'app/src/main/java/com/formcompany/autodrivelog/core/HolidayFeed.java'
+      - '.github/workflows/update-holidays.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: holiday-feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: JDK 17 준비
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 생성 스크립트 테스트
+        run: python3 -m unittest scripts/test_generate_holidays_json.py -v
+
+      - name: 피드 생성 · 검증
+        env:
+          DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          python3 scripts/generate_holidays_json.py --refresh-base --out build/holidays.json
+          python3 scripts/generate_holidays_json.py --check build/holidays.json
+          python3 scripts/generate_holidays_json.py --check app/src/main/assets/holidays.json
+
+      - name: 산출물 보관
+        uses: actions/upload-artifact@v4
+        with:
+          name: holidays-json
+          path: build/holidays.json
+          retention-days: 14

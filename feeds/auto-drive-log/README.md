@@ -4,7 +4,7 @@
 개인정보는 담지 않으며, 공개된 공휴일 정보만 게시합니다.
 
 - 배포 주소: <https://zin3377.github.io/sns-boost-app/feeds/auto-drive-log/holidays.json>
-- 갱신: 매일 06:00 KST (`.github/workflows/update-holidays-feed.yml`)
+- 갱신: 매일 06:00 KST (`.github/workflows/update-holidays-feed.yml` — 아래 설치 안내 참고)
 - 형식:
 
 ```json
@@ -41,3 +41,18 @@ python3 feeds/auto-drive-log/generate_holidays_json.py --check feeds/auto-drive-
 
 앱은 하루 한 번(24시간) 이 주소를 확인하고, 받은 내용이 형식을 통과할 때만 반영합니다.
 인터넷이 없거나 응답이 깨져 있으면 앱에 저장된 달력과 내장 달력으로 그대로 동작합니다.
+
+## 자동 갱신 워크플로 설치
+
+이 저장소에 연결된 GitHub 앱에 `workflows` 권한이 없어 `.github/workflows/` 경로의 파일은 푸시할 수
+없습니다. 준비된 워크플로는 같은 폴더의 `publish-workflow.yml` 이며, 권한이 생기면 아래처럼 옮겨
+활성화합니다.
+
+```bash
+mkdir -p .github/workflows
+cp feeds/auto-drive-log/publish-workflow.yml .github/workflows/update-holidays-feed.yml
+git add .github/workflows/update-holidays-feed.yml && git commit -m "ci: 공휴일 피드 갱신 활성화" && git push
+```
+
+활성화하면 매일 06:00 KST 에 이 폴더의 `holidays.json` 을 다시 만들고, 바뀐 경우에만 커밋합니다.
+GitHub Pages 가 main 브랜치를 서빙하므로 커밋이 곧 배포입니다.
